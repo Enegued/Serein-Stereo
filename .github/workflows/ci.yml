@@ -67,7 +67,7 @@ jobs:
       - name: Windows installer regression (offline)
         if: runner.os == 'Windows'
         timeout-minutes: 10
-        run: PYTHONDONTWRITEBYTECODE=1 python packaging/windows/test_installer.py
+        run: python -B packaging/windows/test_installer.py
       # Replay regression runs on main and on manual dispatch; pull requests stop at the
       # checks above. The release package is slow, so it runs only on manual dispatch
       # (release.yml builds its own package), keeping main pushes fast.
