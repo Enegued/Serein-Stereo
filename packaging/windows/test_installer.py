@@ -2,14 +2,12 @@
 import ctypes
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import time
 import uuid
-if os.name == "nt":
-    import winreg
+from pathlib import Path
 
 
 class GUID(ctypes.Structure):
@@ -52,6 +50,7 @@ def check_shortcut(shortcut, executable):
         try:
             assert ctypes.c_ushort.from_buffer(value).value == 31
             app_id = ctypes.c_void_p.from_buffer(value, 8).value
+            assert app_id is not None
             assert ctypes.wstring_at(app_id) == "cz.viceverse.serein"
         finally:
             ole.PropVariantClear(value)
@@ -73,6 +72,8 @@ def wait_for(predicate):
 def main():
     if os.name != "nt":
         raise SystemExit("This behavioral check requires Windows; it never runs the real app.")
+    import winreg
+
     repository = Path(__file__).resolve().parents[2]
     compiler = shutil.which("makensis") or r"C:\Program Files (x86)\NSIS\makensis.exe"
     programs = ctypes.create_unicode_buffer(1024)
@@ -108,7 +109,7 @@ def main():
             # NSIS's normal bootstrap detaches a temporary child and returns 0.
             # Run an external copy with _?= to wait for the actual uninstaller.
             shutil.copy2(uninstaller, copied_uninstaller)
-            result = subprocess.run(f'"{copied_uninstaller}" /S _?={installed}', timeout=30)
+            result = subprocess.run(f'"{copied_uninstaller}" /S _?={installed}', timeout=30, check=False)
             # Emulation/scanning can briefly retain the exited fixture's image.
             def remove_copy():
                 try:
@@ -129,7 +130,7 @@ def main():
             running = subprocess.Popen([str(running_exe), str(ready)])
             wait_for(ready.exists)
             # NSIS requires /D= last and unquoted, including paths with spaces.
-            result = subprocess.run(f'"{setup}" /S /D={installed}', timeout=30)
+            result = subprocess.run(f'"{setup}" /S /D={installed}', timeout=30, check=False)
             assert result.returncode == 1, result.returncode
             assert not installed.exists()
             running.terminate()

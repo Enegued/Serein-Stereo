@@ -13,6 +13,13 @@ ignore = [
     "RUSTSEC-2026-0370", # zvariant
     "RUSTSEC-2026-0371", # zbus_names
     "RUSTSEC-2026-0372", # zvariant_derive
+    # zbus 5.19.0 stops reading from the bus when a peer sends a message header with an
+    # unknown field (RUSTSEC-2026-0724, availability only, local session bus). The fix is
+    # zbus >= 6.9.0; the pinned Linux stack (accesskit_unix through the egui/winit pin,
+    # ashpd 0.13.13, ksni 0.3.6, notify-rust 4.18.0, secret-service 5.2.0 and
+    # zbus-secret-service-keyring-store 1.0.1) still requires zbus 5. Re-check when that
+    # stack supports zbus 6.9+.
+    "RUSTSEC-2026-0724",
     # crypto-bigint 0.5.5 has secret-dependent timing in operations meant to be constant-time.
     # It arrives only through elliptic-curve 0.13 (p256/p384/k256) under davey, openmls and
     # hpke-rs-rust-crypto, i.e. DAVE voice E2EE signing and key agreement. The fix (>= 0.7.6)
