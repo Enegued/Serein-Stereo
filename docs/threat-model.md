@@ -47,8 +47,17 @@ this acceptance until both paths use compatible patched releases. It also ignore
 `RUSTSEC-2026-0620`, an arithmetic bug in the AVX-512 backend of `curve25519-dalek` 4.1.3
 (via `openmls` -> `ed25519-dalek` / `x25519-dalek`). Version 4.x enables that backend only on
 nightly; Serein builds on the pinned stable toolchain, so the affected code is not compiled. The
-fix is 5.1.0, which the dalek 2.x crates do not accept yet. These are the only vulnerability
-exceptions. The other ignores in `.cargo/audit.toml` are informational "unmaintained" notices for
+fix is 5.1.0, which the dalek 2.x crates do not accept yet.
+It also accepts `RUSTSEC-2026-0724`, an availability flaw in `zbus` below 6.9.0: a peer
+that can send messages to the client can stop its D-Bus reader with an unknown header
+field, which the specification says to ignore. The affected paths are Linux session-bus
+features only (desktop portals, Secret Service, notifications, tray and accessibility);
+there is no confidentiality or integrity impact and the vector is local to the session
+bus. The fix requires zbus 6.9.0 or later, while the pinned stack still requires zbus 5:
+`accesskit_unix` through the pinned egui/winit revision, `ashpd` 0.13.13, `ksni` 0.3.6,
+`notify-rust` 4.18.0, `secret-service` 5.2.0 and `zbus-secret-service-keyring-store`
+1.0.1. These are the only vulnerability exceptions, and this one is reassessed when that
+stack supports zbus 6.9. The other ignores in `.cargo/audit.toml` are informational "unmaintained" notices for
 transitive crates without an independent update path: `ttf-parser` (RUSTSEC-2026-0192, via
 `winit` -> `sctk-adwaita` -> `ab_glyph` -> `owned_ttf_parser`, so a newer egui pin does not remove
 it) and `zvariant`, `zbus_names` and `zvariant_derive` (RUSTSEC-2026-0370 to -0372, via zbus 5). The audit also reports yanked crates, so a withdrawn release shows up as a warning.
