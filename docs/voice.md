@@ -269,8 +269,9 @@ call failure and a changed call/account still close the view. Synthetic lifecycl
 does not establish live Discord behavior.
 
 Received short Opus packets are combined into the normal 20 ms playback frame. The encoded
-reorder queue remains bounded to eight packets per speaker; a full queue starts playout early
-instead of overflowing while waiting for its usual two-tick startup delay.
+reorder queue remains bounded to sixteen packets per speaker (up to 960 ms of 60 ms packets); a
+full queue starts playout early instead of overflowing while waiting for its usual two-tick
+startup delay.
 
 These behaviors have synthetic regression coverage. Physical devices and Discord calls still
 require the owner-operated live gate above.

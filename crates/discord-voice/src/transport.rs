@@ -10,7 +10,7 @@ use crate::{
 };
 use client_core::voice::VoiceConnection;
 use futures_util::{SinkExt, StreamExt};
-use opus2::{Application, Bitrate, Channels, Encoder, SoftClip};
+use opus2::{Application, Bitrate, Channels, Encoder};
 use serde_json::{Value, json};
 use std::{
 	net::{IpAddr, SocketAddr},
@@ -498,36 +498,21 @@ async fn run_inner(
 	let mut silence = 0u8;
 	// Processed capture is mono; unprocessed capture from a stereo microphone keeps both
 	// channels. The default follows the channel bitrate with VBR and in-band FEC, as Discord's
-	// client does; Maximum sends stereo at 510 kb/s CBR (1,275-byte 20 ms packets, about
-	// 528 kb/s on the wire with RTP/DAVE/transport overhead).
-	let mut encoder = Encoder::new(48_000, Channels::Stereo, Application::Audio)
-		.map_err(|_| "Opus encoder initialization failed")?;
+	// client does. Maximum sends stereo at 510 kb/s CBR, and the Audio Panel groups 1..=3 20 ms
+	// frames into one 20/40/60 ms packet (up to 3,825 bytes for 60 ms).
 	let mut microphone = {
 		let control = *controls.borrow();
-		crate::microphone::Encoding::new(control.microphone, control.channel_bitrate, false)
-			.panel(control.audio_panel)
+		crate::microphone::Packetizer::new(
+			control.microphone,
+			control.channel_bitrate,
+			control.audio_panel,
+		)?
 	};
-	microphone.apply(&mut encoder)?;
-	// Capture is 32-bit float; the source carries at least 24 significant bits.
-	encoder
-		.set_lsb_depth(24)
-		.map_err(|_| "Opus LSB depth configuration failed")?;
-	encoder
-		.set_max_bandwidth(opus2::Bandwidth::Fullband)
-		.map_err(|_| "Opus bandwidth configuration failed")?;
-	encoder
-		.set_dtx(false)
-		.map_err(|_| "Opus DTX configuration failed")?;
 	let mut random = [0; 6];
 	getrandom::fill(&mut random).map_err(|_| "Voice random initialization failed")?;
 	let mut sequence = u16::from_be_bytes([random[0], random[1]]);
 	let mut timestamp = u32::from_be_bytes(random[2..].try_into().unwrap());
 	let mut packet = [0u8; MAX_PACKET + 1];
-	let mut encoded = [0u8; 1275];
-	let mut stereo = [0.0f32; 1_920];
-	// 8D rotation phase, advanced per sent frame; wrapped so it stays precise over a long call.
-	let mut pan_phase = 0.0f32;
-	let mut soft_clip = SoftClip::new(Channels::Stereo);
 	let mut tick = tokio::time::interval(Duration::from_millis(20));
 	tick.set_missed_tick_behavior(MissedTickBehavior::Skip);
 	let mut signal_window = Instant::now();
@@ -728,55 +713,37 @@ async fn run_inner(
 						   crate::activity::hold_at(latest.as_ref().map_or(0.0, |frame| frame.samples.iter().filter(|s| s.is_finite()).map(|s| s*s*0.5).sum()),local_activity,control.activity_threshold_db)
 					   } else {0};
 					   let active=enabled && !control.muted && !control.deafened && latest.is_some();
+					   if !enabled || control.muted || control.deafened || stalled {microphone.clear();}
 					   if active && !speaking {json_send(&mut ws,json!({"op":5,"d":{"speaking":1,"delay":0,"ssrc":ssrc}})).await?;speaking=true;}
 					   if !active && speaking && silence==0 {silence=5;}
 					   if enabled && (active || silence>0) {
 						   let start = metrics.start();
-						   let data=if active {
+						   // A packet may flush a pending group before a packet-size change or at the end of
+						   // speech, so one tick can carry more than one Opus packet.
+						   let mut outgoing: Vec<(Vec<u8>, u32, bool)> = Vec::new();
+						   if active {
 							   let frame=latest.unwrap();
-							   // The stream's channel layout follows the capture; Opus accepts the change between frames.
-							   let wanted=crate::microphone::Encoding::new(control.microphone,control.channel_bitrate,frame.stereo).panel(control.audio_panel);
-							   if wanted!=microphone {wanted.apply(&mut encoder)?;microphone=wanted;}
-							   // Buu's Audio Panel boost. The soft clipper below is the brick-wall
-							   // limiter: it bounds the boosted signal to full scale, so a high
-							   // boost sends a loud but limited frame, never a clipped distortion.
-							   let gain=control.audio_panel.mic_gain();
-							   for (sample, out) in frame.samples.iter().zip(&mut stereo) {
-								   *out = if sample.is_finite() {sample*gain} else {0.0};
+							   for packet in microphone.push(frame,control.microphone,control.channel_bitrate,control.audio_panel)? {
+								   outgoing.push((packet.bytes,packet.samples,true));
 							   }
-							   // Buu's Audio Panel placeable 3D speaker / 8D. Positions the voice in the
-							   // cube with equal-power left/right gains and a bounded distance roll-off,
-							   // so it only moves or quietens, never gets louder; the limiter below still
-							   // bounds the result. Only runs when asked.
-							   if control.audio_panel.panning() {
-								   let position = if control.audio_panel.spatial_8d {
-																  let step = std::f32::consts::TAU / control.audio_panel.rotate_seconds().max(0.1)
-																								 * (control.audio_panel.frame.millis() as f32 / 1000.0);
-																  pan_phase = (pan_phase + step).rem_euclid(std::f32::consts::TAU);
-																  { let height = control.audio_panel.pan_position()[1]; [pan_phase.sin(), height, pan_phase.cos()] }
-								   } else {
-																  control.audio_panel.pan_position()
-								   };
-								   let [left, right] = model::voice_settings::AudioPanel::spatial_gains(position);
-								   for pair in stereo.as_chunks_mut::<2>().0 {
-																  let mono = (pair[0] + pair[1]) * 0.5;
-																  pair[0] = mono * left;
-																  pair[1] = mono * right;
-								   }
+						   } else {
+							   if !control.muted && !control.deafened {
+								   if let Some(packet)=microphone.flush()? {outgoing.push((packet.bytes,packet.samples,true));}
 							   }
-							   soft_clip.apply(&mut stereo);
-							   let length=encoder.encode_float(&stereo,&mut encoded).map_err(|_|"Opus encoding failed")?;
-							   dave.session.encrypt_opus(&encoded[..length]).map_err(|_|"DAVE audio encryption failed")?.into_owned()
-						   } else {silence-=1;davey::OPUS_SILENCE_PACKET.to_vec()};
-						   let mut header=[0;12];header[0]=0x80;header[1]=120;header[2..4].copy_from_slice(&sequence.to_be_bytes());header[4..8].copy_from_slice(&timestamp.to_be_bytes());header[8..12].copy_from_slice(&ssrc.to_be_bytes());
-						   let wire=encryption.as_mut().ok_or("Missing voice transport key")?.seal(&header,&data)?;
+							   if silence>0 {silence-=1;outgoing.push((davey::OPUS_SILENCE_PACKET.to_vec(),960,false));}
+						   }
+						   for (bytes,samples,is_opus) in outgoing {
+							   let data=if is_opus {dave.session.encrypt_opus(&bytes).map_err(|_|"DAVE audio encryption failed")?.into_owned()} else {bytes};
+							   let mut header=[0;12];header[0]=0x80;header[1]=120;header[2..4].copy_from_slice(&sequence.to_be_bytes());header[4..8].copy_from_slice(&timestamp.to_be_bytes());header[8..12].copy_from_slice(&ssrc.to_be_bytes());
+							   let wire=encryption.as_mut().ok_or("Missing voice transport key")?.seal(&header,&data)?;
+							   if let Some(socket)=&udp {udp_failures.send(socket,&wire,"Voice UDP send failed")?;}
+							   sequence=sequence.wrapping_add(1);
+							   timestamp=timestamp.wrapping_add(samples);
+						   }
 						   metrics.finish(crate::diagnostics::Stage::Encode, start);
-						   if let Some(socket)=&udp {udp_failures.send(socket,&wire,"Voice UDP send failed")?;}
-						   sequence=sequence.wrapping_add(1);
 						   if !active && silence==0 {json_send(&mut ws,json!({"op":5,"d":{"speaking":0,"delay":0,"ssrc":ssrc}})).await?;speaking=false;}
 						   if active {silence=0;}
 					   }
-					   timestamp=timestamp.wrapping_add(960);
 					   let mut drops = 0;
 					   if enabled && !control.deafened {
 						   if stalled {mixer.clear();output.reset();}
