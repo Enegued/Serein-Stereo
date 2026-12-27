@@ -444,7 +444,7 @@ impl Audio {
 					}
 					// Unprocessed capture keeps the microphone's two channels. Every processing
 					// stage is mono, so any of them folds the capture down first.
-					let stereo = active.input_stereo && processing == Processing::studio();
+					let stereo = active.input_stereo && processing.preserves_stereo();
 					for _ in 0..8 {
 						let Ok(captured) = active.input.pop() else {
 							break;

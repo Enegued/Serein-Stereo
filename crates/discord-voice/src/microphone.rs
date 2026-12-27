@@ -220,7 +220,7 @@ impl Packetizer {
 	}
 }
 
-/// Applies the Audio Panel boost and placement to one 20 ms frame without limiting.
+/// Applies the Audio Panel boost, placement and mono switch to one 20 ms frame without limiting.
 fn apply_panel(frame: &CaptureFrame, panel: AudioPanel, pan_phase: &mut f32) -> StereoFrame {
 	let gain = panel.mic_gain();
 	let mut stereo = [0.0f32; FRAME_SAMPLES];
@@ -247,6 +247,9 @@ fn apply_panel(frame: &CaptureFrame, panel: AudioPanel, pan_phase: &mut f32) -> 
 			pair[0] = mono * left;
 			pair[1] = mono * right;
 		}
+	}
+	if panel.mono {
+		fold_mono(&mut stereo);
 	}
 	stereo
 }
@@ -301,9 +304,6 @@ impl PreviewProcessor {
 	) -> StereoFrame {
 		let panel = panel.sanitized();
 		let mut heard = apply_panel(frame, panel, &mut self.pan_phase);
-		if panel.mono {
-			fold_mono(&mut heard);
-		}
 		self.gain.apply(&mut heard, output_gain);
 		self.limiter.apply(&mut heard, 2);
 		heard
@@ -696,5 +696,43 @@ mod tests {
 			delayed[1].abs() > delayed[0].abs(),
 			"right pan must favour the right channel"
 		);
+	}
+
+	#[test]
+	fn panning_downmixes_stereo_and_mono_folds_both_channels() {
+		let stereo = CaptureFrame {
+			samples: std::array::from_fn(|index| if index % 2 == 0 { 0.4 } else { 0.0 }),
+			stereo: true,
+		};
+		let mut phase = 0.0;
+		let mut limiter = Limiter::with_ceiling(limiter_ceiling());
+		let panned = processed_frame(
+			&stereo,
+			AudioPanel {
+				pan_x_centi: 100,
+				..Default::default()
+			},
+			&mut phase,
+			&mut limiter,
+		);
+		let delayed = &panned[crate::limiter::BLOCK * 2..];
+		assert!(
+			delayed[1] > delayed[0] + 0.1,
+			"right pan must favour the right channel"
+		);
+		let mut phase = 0.0;
+		let mut limiter = Limiter::with_ceiling(limiter_ceiling());
+		let mono = processed_frame(
+			&stereo,
+			AudioPanel {
+				mono: true,
+				..Default::default()
+			},
+			&mut phase,
+			&mut limiter,
+		);
+		let delayed = &mono[crate::limiter::BLOCK * 2..];
+		assert!((delayed[0] - delayed[1]).abs() < 1e-6);
+		assert!(delayed[0].abs() > 0.1);
 	}
 }

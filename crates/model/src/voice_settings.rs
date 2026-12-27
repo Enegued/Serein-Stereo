@@ -107,6 +107,14 @@ impl Processing {
 			sensitivity_db: None,
 		}
 	}
+	/// True when no processing stage changes the capture, so a stereo microphone can keep both
+	/// channels instead of folding to mono.
+	pub fn preserves_stereo(self) -> bool {
+		self.suppression == NoiseSuppression::Off
+			&& !self.echo_cancellation
+			&& !self.automatic_gain
+			&& self.sensitivity_db.is_none()
+	}
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -280,15 +288,14 @@ impl AudioPanel {
 		[theta.cos(), theta.sin()]
 	}
 	/// Left/right gains for a speaker placed at `[x, y, z]` in the cube (right, up, front),
-	/// listener at the centre. The left/right balance is equal-power from `x` (the only axis
-	/// stereo localises honestly); height and depth only pull the speaker away from the listener,
-	/// attenuating it. Every gain is in 0..=1, so placement can only move or quieten the voice,
-	/// never boost it past the limiter.
+	/// listener at the centre. The left/right balance is equal-power from `x`; height and depth
+	/// only pull the speaker away from the listener, attenuating both channels. Every gain is in
+	/// 0..=1, so placement can only move or quieten the voice, never boost it past the limiter.
 	pub fn spatial_gains([x, y, z]: [f32; 3]) -> [f32; 2] {
 		let [left, right] = Self::pan_gains(x);
-		// Normalised distance of the speaker from the listener, 0 (centred) ..= 1 (a corner).
-		// The far corner of the unit cube is sqrt(3) away.
-		let distance = (x * x + y * y + z * z).sqrt() / 1.732_050_8;
+		// Height and depth move the speaker away from the listener; left/right only pans.
+		// Normalised distance in the y/z plane, 0 (centred) ..= 1 (the far height/depth corner).
+		let distance = (y * y + z * z).sqrt() / core::f32::consts::SQRT_2;
 		// A far placement drops to 0.4, never to silence, so the voice stays present.
 		let reach = (1.0 - 0.6 * distance.clamp(0.0, 1.0)).clamp(0.4, 1.0);
 		[left * reach, right * reach]
@@ -332,6 +339,12 @@ mod tests {
 		// the centre is full and unit-energy, and a far corner is attenuated but never silent.
 		let [l, r] = AudioPanel::spatial_gains([0.0, 0.0, 0.0]);
 		assert!((l * l + r * r - 1.0).abs() < 1e-4 && (l - r).abs() < 1e-4);
+		// Left/right panning alone is equal-power and never attenuated; height or depth alone
+		// pulls both channels down equally.
+		let [l, r] = AudioPanel::spatial_gains([1.0, 0.0, 0.0]);
+		assert!(l.hypot(r) > 0.999 && l < 0.01 && r > 0.99);
+		let [l, r] = AudioPanel::spatial_gains([0.0, 1.0, 0.0]);
+		assert!((l - r).abs() < 1e-4 && l.hypot(r) < 0.7);
 		// No gain exceeds unit (the placement never boosts); the tiny epsilon absorbs the
 		// floating-point sign of cos/sin at the exact hard-left/right endpoints.
 		for position in [[1.0, 1.0, 1.0], [-1.0, -1.0, -1.0], [0.3, -0.7, 0.5]] {
@@ -377,5 +390,25 @@ mod tests {
 		assert_eq!(MicrophoneQuality::Channel.bitrate(Some(1)), 8_000);
 		assert_eq!(MicrophoneQuality::Channel.bitrate(Some(u32::MAX)), 510_000);
 		assert_eq!(MicrophoneQuality::Maximum.bitrate(Some(64_000)), 510_000);
+	}
+
+	#[test]
+	fn stereo_is_kept_only_when_no_processing_stage_runs() {
+		assert!(Processing::studio().preserves_stereo());
+		assert!(
+			Processing {
+				suppression_level: 3,
+				..Processing::studio()
+			}
+			.preserves_stereo()
+		);
+		assert!(!Processing::default().preserves_stereo());
+		assert!(
+			!Processing {
+				sensitivity_db: Some(-55),
+				..Processing::studio()
+			}
+			.preserves_stereo()
+		);
 	}
 }
