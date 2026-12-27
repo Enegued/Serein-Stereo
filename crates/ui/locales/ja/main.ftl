@@ -4351,6 +4351,47 @@ voice-voice-processing-controls-removes-keyboard-fan-and-room-noise-from-your-mi
 voice-voice-processing-controls-start-the-microphone-test-or-join-a-call-to-see = マイクテストを開始するか、通話に参加して入力レベルを確認してください。
 # Context: voice_processing_controls
 voice-voice-processing-controls-suppression-strength = 抑制力
+
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation = ボイスアイソレーション
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation-help = 音声向けの自動ノイズ抑制、エコーキャンセル、自動ゲイン。
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio = スタジオ
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio-help = 抑制、エコーキャンセル、自動ゲインなしのオープンマイク。ステレオマイクはステレオのまま維持します。
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom = カスタム
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom-help = ノイズ抑制、感度、処理を選択します。
+# Context: voice_processing_controls
+voice-voice-processing-controls-rnnoise-fallback = RNNoiseが有効です：このデバイスはDeepFilterNetには負荷が高すぎます。
+# Context: voice_processing_controls
+voice-voice-processing-controls-input-level = 入力レベル：{ $level } dBFS
+# Context: voice_processing_controls
+voice-voice-processing-controls-automatic = 自動
+# Context: voice_processing_controls
+voice-voice-processing-controls-uses-deepfilternet = DeepFilterNetを使用し、このデバイスに負荷が高すぎる場合はRNNoiseを使用します。
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-low = 低
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-moderate = 中
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-high = 高
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-very-high = 非常に高
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality = マイク品質
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-help = 通話中に他の人があなたのマイクから受け取る内容です。すぐに反映されます。
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard = Discord標準
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard-help = チャンネルのビットレート（サーバーが上げていない場合は64 kb/s）で、失われたパケットを回復します。Discordアプリと同様で、Wi-Fiやモバイル接続に最適です。
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum = 最大
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum-help = 510 kb/sのステレオ、通話中は約0.5 Mb/sのアップロードで、損失回復なし。安定した有線接続で音楽や楽器向け。
 # Context: voice_settings_content
 # Context: voice_settings_content
 voice-voice-settings-content-camera = カメラ

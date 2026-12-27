@@ -4427,6 +4427,47 @@ voice-voice-processing-controls-removes-keyboard-fan-and-room-noise-from-your-mi
 voice-voice-processing-controls-start-the-microphone-test-or-join-a-call-to-see = 입력 레벨을 보려면 마이크 테스트를 시작하거나 통화에 참가하세요.
 # Context: voice_processing_controls
 voice-voice-processing-controls-suppression-strength = 억제 강도
+
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation = 음성 격리
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation-help = 음성용 자동 잡음 억제, 에코 제거, 자동 게인.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio = 스튜디오
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio-help = 억제, 에코 제거, 자동 게인 없이 마이크를 열어 둡니다. 스테레오 마이크는 스테레오로 유지합니다.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom = 사용자 지정
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom-help = 잡음 억제, 감도, 처리를 선택하세요.
+# Context: voice_processing_controls
+voice-voice-processing-controls-rnnoise-fallback = RNNoise가 활성화됨: 이 기기는 DeepFilterNet을 처리하기에 너무 바쁩니다.
+# Context: voice_processing_controls
+voice-voice-processing-controls-input-level = 입력 레벨: { $level } dBFS
+# Context: voice_processing_controls
+voice-voice-processing-controls-automatic = 자동
+# Context: voice_processing_controls
+voice-voice-processing-controls-uses-deepfilternet = DeepFilterNet을 사용하며, 이 기기가 처리하기에 너무 바쁘면 RNNoise를 사용합니다.
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-low = 낮음
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-moderate = 보통
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-high = 높음
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-very-high = 매우 높음
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality = 마이크 품질
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-help = 통화 중 다른 사람들이 내 마이크에서 받는 내용입니다. 즉시 적용됩니다.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard = Discord 표준
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard-help = 채널 비트레이트(서버에서 올리지 않은 경우 64 kb/s)이며, 손실된 패킷을 복구합니다. Discord 앱과 같으며 Wi-Fi나 모바일 연결에 가장 적합합니다.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum = 최대
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum-help = 510 kb/s 스테레오, 말하는 동안 약 0.5 Mb/s 업로드, 손실 복구 없음. 안정적인 유선 연결에서 음악이나 악기용.
 # Context: voice_settings_content
 # Context: voice_settings_content
 voice-voice-settings-content-camera = 카메라

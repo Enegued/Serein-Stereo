@@ -4536,6 +4536,47 @@ voice-voice-processing-controls-removes-keyboard-fan-and-room-noise-from-your-mi
 voice-voice-processing-controls-start-the-microphone-test-or-join-a-call-to-see = Bắt đầu kiểm tra micrô hoặc tham gia cuộc gọi để xem mức đầu vào của bạn.
 # Context: voice_processing_controls
 voice-voice-processing-controls-suppression-strength = Sức mạnh đàn áp
+
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation = Cô lập giọng nói
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation-help = Tự động khử tiếng ồn, hủy tiếng vang và tự động tăng âm cho giọng nói.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio = Phòng thu
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio-help = Micrô mở không khử tiếng ồn, không hủy tiếng vang và không tự động tăng âm. Giữ micrô âm thanh nổi ở dạng nổi.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom = Tùy chỉnh
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom-help = Chọn khử tiếng ồn, độ nhạy và xử lý.
+# Context: voice_processing_controls
+voice-voice-processing-controls-rnnoise-fallback = RNNoise đang hoạt động: thiết bị này quá bận cho DeepFilterNet.
+# Context: voice_processing_controls
+voice-voice-processing-controls-input-level = Mức đầu vào: { $level } dBFS
+# Context: voice_processing_controls
+voice-voice-processing-controls-automatic = Tự động
+# Context: voice_processing_controls
+voice-voice-processing-controls-uses-deepfilternet = Dùng DeepFilterNet và RNNoise khi thiết bị này quá bận cho nó.
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-low = Thấp
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-moderate = Vừa
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-high = Cao
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-very-high = Rất cao
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality = Chất lượng micrô
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-help = Những gì người khác nhận được từ micrô của bạn trong cuộc gọi. Áp dụng ngay.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard = Tiêu chuẩn Discord
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard-help = Tốc độ bit của kênh (64 kb/s trừ khi máy chủ đã tăng), có khôi phục gói bị mất. Giống ứng dụng Discord; tốt nhất trên Wi-Fi hoặc kết nối di động.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum = Tối đa
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum-help = Âm thanh nổi ở 510 kb/s, tải lên khoảng 0,5 Mb/s khi bạn nói, không khôi phục mất mát. Dành cho âm nhạc hoặc nhạc cụ trên kết nối có dây ổn định.
 # Context: voice_settings_content
 # Context: voice_settings_content
 voice-voice-settings-content-camera = Máy ảnh

@@ -4499,6 +4499,47 @@ voice-voice-processing-controls-removes-keyboard-fan-and-room-noise-from-your-mi
 voice-voice-processing-controls-start-the-microphone-test-or-join-a-call-to-see = 开始麦克风测试或加入通话，即可看到你的输入音量。
 # Context: voice_processing_controls
 voice-voice-processing-controls-suppression-strength = 抑制强度
+
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation = 语音隔离
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation-help = 自动噪音抑制、回声消除和语音自动增益。
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio = 录音室
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio-help = 开放麦克风，不进行抑制、回声消除或自动增益。保持立体声麦克风为立体声。
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom = 自定义
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom-help = 选择噪音抑制、灵敏度和处理方式。
+# Context: voice_processing_controls
+voice-voice-processing-controls-rnnoise-fallback = RNNoise 已启用：此设备过于繁忙，无法使用 DeepFilterNet。
+# Context: voice_processing_controls
+voice-voice-processing-controls-input-level = 输入电平：{ $level } dBFS
+# Context: voice_processing_controls
+voice-voice-processing-controls-automatic = 自动
+# Context: voice_processing_controls
+voice-voice-processing-controls-uses-deepfilternet = 使用 DeepFilterNet；当此设备过于繁忙时使用 RNNoise。
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-low = 低
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-moderate = 中
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-high = 高
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-very-high = 非常高
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality = 麦克风质量
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-help = 通话中其他人从你的麦克风听到的内容。立即生效。
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard = Discord 标准
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard-help = 声道比特率（除非服务器提高，否则为 64 kb/s），并恢复丢失的数据包。与 Discord 应用类似；最适合 Wi-Fi 或移动网络。
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum = 最大
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum-help = 510 kb/s 立体声，说话时上传约 0.5 Mb/s，不恢复丢失。适合稳定有线连接上的音乐或乐器。
 # Context: voice_settings_content
 # Context: voice_settings_content
 voice-voice-settings-content-camera = 摄像头

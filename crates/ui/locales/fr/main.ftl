@@ -4476,6 +4476,47 @@ voice-voice-processing-controls-removes-keyboard-fan-and-room-noise-from-your-mi
 voice-voice-processing-controls-start-the-microphone-test-or-join-a-call-to-see = Démarrez le test du microphone ou rejoignez un appel pour voir votre niveau d'entrée.
 # Context: voice_processing_controls
 voice-voice-processing-controls-suppression-strength = Force de suppression
+
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation = Isolement vocal
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation-help = Suppression automatique du bruit, annulation de l'écho et gain automatique pour la parole.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio = Studio
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio-help = Microphone ouvert sans suppression, annulation de l'écho ni gain automatique. Conserve un microphone stéréo en stéréo.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom = Personnalisé
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom-help = Choisissez votre suppression du bruit, votre sensibilité et votre traitement.
+# Context: voice_processing_controls
+voice-voice-processing-controls-rnnoise-fallback = RNNoise est actif : cet appareil est trop occupé pour DeepFilterNet.
+# Context: voice_processing_controls
+voice-voice-processing-controls-input-level = Niveau d'entrée : { $level } dBFS
+# Context: voice_processing_controls
+voice-voice-processing-controls-automatic = Automatique
+# Context: voice_processing_controls
+voice-voice-processing-controls-uses-deepfilternet = Utilise DeepFilterNet, et RNNoise lorsque cet appareil est trop occupé pour lui.
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-low = Faible
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-moderate = Modéré
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-high = Élevé
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-very-high = Très élevé
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality = Qualité du microphone
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-help = Ce que les autres reçoivent de votre microphone en appel. S'applique immédiatement.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard = Standard Discord
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard-help = Le débit du canal (64 kb/s sauf si le serveur l'a augmenté), avec récupération des paquets perdus. Comme l'application Discord ; idéal en Wi-Fi ou sur mobile.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum = Maximum
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum-help = Stéréo à 510 kb/s, environ 0,5 Mb/s d'envoi pendant que vous parlez, sans récupération des pertes. Pour la musique ou les instruments sur une connexion filaire stable.
 # Context: voice_settings_content
 # Context: voice_settings_content
 voice-voice-settings-content-camera = Caméra

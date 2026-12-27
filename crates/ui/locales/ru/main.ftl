@@ -4509,6 +4509,47 @@ voice-voice-processing-controls-removes-keyboard-fan-and-room-noise-from-your-mi
 voice-voice-processing-controls-start-the-microphone-test-or-join-a-call-to-see = Запустите проверку микрофона или присоединитесь к звонку, чтобы увидеть уровень входного сигнала.
 # Context: voice_processing_controls
 voice-voice-processing-controls-suppression-strength = Сила подавления
+
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation = Изоляция голоса
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation-help = Автоматическое шумоподавление, эхоподавление и автоматическое усиление для речи.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio = Студия
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio-help = Открытый микрофон без шумоподавления, эхоподавления и автоматического усиления. Сохраняет стереофонический микрофон стерео.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom = Пользовательский
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom-help = Выберите шумоподавление, чувствительность и обработку.
+# Context: voice_processing_controls
+voice-voice-processing-controls-rnnoise-fallback = Активен RNNoise: это устройство слишком занято для DeepFilterNet.
+# Context: voice_processing_controls
+voice-voice-processing-controls-input-level = Уровень входа: { $level } dBFS
+# Context: voice_processing_controls
+voice-voice-processing-controls-automatic = Автоматически
+# Context: voice_processing_controls
+voice-voice-processing-controls-uses-deepfilternet = Использует DeepFilterNet и RNNoise, когда это устройство слишком занято для него.
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-low = Низкая
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-moderate = Средняя
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-high = Высокая
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-very-high = Очень высокая
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality = Качество микрофона
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-help = Что другие получают с вашего микрофона во время звонков. Применяется сразу.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard = Стандарт Discord
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard-help = Битрейт канала (64 кбит/с, если сервер его не повысил), с восстановлением потерянных пакетов. Как в приложении Discord; лучше всего подходит для Wi-Fi или мобильных сетей.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum = Максимум
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum-help = Стерео на 510 кбит/с, около 0,5 Мбит/с отдачи во время речи, без восстановления потерь. Для музыки или инструментов на стабильном проводном соединении.
 # Context: voice_settings_content
 # Context: voice_settings_content
 voice-voice-settings-content-camera = Камера

@@ -4490,6 +4490,47 @@ voice-voice-processing-controls-removes-keyboard-fan-and-room-noise-from-your-mi
 voice-voice-processing-controls-start-the-microphone-test-or-join-a-call-to-see = Spusťte test mikrofonu nebo se připojte k hovoru, abyste viděli svou vstupní úroveň.
 # Context: voice_processing_controls
 voice-voice-processing-controls-suppression-strength = Síla potlačení
+
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation = Izolace hlasu
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation-help = Automatické potlačení hluku, zrušení echa a automatické zesílení pro řeč.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio = Studio
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio-help = Otevřený mikrofon bez potlačení, zrušení echa nebo automatického zesílení. Zachová stereofonní mikrofon jako stereo.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom = Vlastní
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom-help = Vyberte potlačení hluku, citlivost a zpracování.
+# Context: voice_processing_controls
+voice-voice-processing-controls-rnnoise-fallback = RNNoise je aktivní: toto zařízení je pro DeepFilterNet příliš vytížené.
+# Context: voice_processing_controls
+voice-voice-processing-controls-input-level = Úroveň vstupu: { $level } dBFS
+# Context: voice_processing_controls
+voice-voice-processing-controls-automatic = Automaticky
+# Context: voice_processing_controls
+voice-voice-processing-controls-uses-deepfilternet = Používá DeepFilterNet a RNNoise, když je toto zařízení pro něj příliš vytížené.
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-low = Nízká
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-moderate = Střední
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-high = Vysoká
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-very-high = Velmi vysoká
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality = Kvalita mikrofonu
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-help = Co ostatní v hovorech dostávají z vašeho mikrofonu. Projeví se okamžitě.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard = Standard Discord
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard-help = Přenosová rychlost kanálu (64 kb/s, pokud ji server nezvýšil), s obnovou ztracených paketů. Jako aplikace Discord; nejlepší na Wi-Fi nebo mobilním připojení.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum = Maximum
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum-help = Stereo při 510 kb/s, přibližně 0,5 Mb/s odesílání během řeči, bez obnovy ztrát. Pro hudbu nebo nástroje na stabilním kabelovém připojení.
 # Context: voice_settings_content
 # Context: voice_settings_content
 voice-voice-settings-content-camera = Fotoaparát

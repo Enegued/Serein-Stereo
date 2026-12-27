@@ -3367,19 +3367,18 @@ impl MessagingUi {
 		for (profile, label, detail) in [
 			(
 				InputProfile::VoiceIsolation,
-				"Voice Isolation",
-				"Automatic noise suppression, echo cancellation and automatic gain for speech.",
+				"voice-voice-processing-controls-profile-voice-isolation",
+				"voice-voice-processing-controls-profile-voice-isolation-help",
 			),
 			(
 				InputProfile::Studio,
-				"Studio",
-				"Open microphone without suppression, echo cancellation or automatic gain. \
-				 Keeps a stereo microphone in stereo.",
+				"voice-voice-processing-controls-profile-studio",
+				"voice-voice-processing-controls-profile-studio-help",
 			),
 			(
 				InputProfile::Custom,
-				"Custom",
-				"Choose your noise suppression, sensitivity and processing.",
+				"voice-voice-processing-controls-profile-custom",
+				"voice-voice-processing-controls-profile-custom-help",
 			),
 		] {
 			if design::radio_row(
@@ -3393,7 +3392,7 @@ impl MessagingUi {
 				self.voice_processing.profile = profile;
 			}
 		}
-		let fell_back = "RNNoise is active: this device is too busy for DeepFilterNet.";
+		let fell_back = "voice-voice-processing-controls-rnnoise-fallback";
 		if self.voice_processing.profile == InputProfile::VoiceIsolation
 			&& self.voice_suppression_fell_back
 		{
@@ -3422,9 +3421,13 @@ impl MessagingUi {
 				design::slider(ui, db, -80..=0, " dBFS");
 			}
 			if let Some(level) = self.voice_preview_level {
+				let level_text = format!("{level:.0}");
 				ui.add(
 					egui::ProgressBar::new(((level + 80.0) / 80.0).clamp(0.0, 1.0))
-						.text(format!("Input level: {level:.0} dBFS"))
+						.text(crate::i18n::translate_args(
+							"voice-voice-processing-controls-input-level",
+							&[("level", level_text.as_str())],
+						))
 						.fill(
 							if processing
 								.sensitivity_db
@@ -3446,8 +3449,11 @@ impl MessagingUi {
 			}
 			design::card_divider(ui);
 			let choices = [
-				(NoiseSuppression::Auto, "Automatic"),
-				(NoiseSuppression::Off, "Off"),
+				(
+					NoiseSuppression::Auto,
+					"voice-voice-processing-controls-automatic",
+				),
+				(NoiseSuppression::Off, "voice-voice-processing-controls-off"),
 				(NoiseSuppression::RnNoise, "RNNoise"),
 				(NoiseSuppression::WebRtc, "WebRTC"),
 				(NoiseSuppression::DeepFilterNet, "DeepFilterNet"),
@@ -3484,7 +3490,7 @@ impl MessagingUi {
 					if self.voice_suppression_fell_back {
 						fell_back
 					} else {
-						"Uses DeepFilterNet, and RNNoise when this device is too busy for it."
+						"voice-voice-processing-controls-uses-deepfilternet"
 					},
 				);
 			}
@@ -3495,7 +3501,12 @@ impl MessagingUi {
 				NoiseSuppression::Off | NoiseSuppression::RnNoise => false,
 			} {
 				ui.add_space(6.0);
-				let strength = ["Low", "Moderate", "High", "Very high"];
+				let strength = [
+					"voice-voice-processing-controls-strength-low",
+					"voice-voice-processing-controls-strength-moderate",
+					"voice-voice-processing-controls-strength-high",
+					"voice-voice-processing-controls-strength-very-high",
+				];
 				design::row(
 					ui,
 					"voice-voice-processing-controls-suppression-strength",
@@ -3564,21 +3575,19 @@ impl MessagingUi {
 		design::card_divider(ui);
 		design::section(
 			ui,
-			"Microphone quality",
-			Some("What others receive from your microphone in calls. Applies at once."),
+			"voice-voice-processing-controls-microphone-quality",
+			Some("voice-voice-processing-controls-microphone-quality-help"),
 		);
 		for (quality, label, detail) in [
 			(
 				MicrophoneQuality::Channel,
-				"Discord standard",
-				"The channel's bitrate (64 kb/s unless the server raised it), with recovery from \
-				 lost packets. Like the Discord app; best on Wi-Fi or mobile connections.",
+				"voice-voice-processing-controls-microphone-quality-discord-standard",
+				"voice-voice-processing-controls-microphone-quality-discord-standard-help",
 			),
 			(
 				MicrophoneQuality::Maximum,
-				"Maximum",
-				"Stereo at 510 kb/s, about 0.5 Mb/s upload while you talk, without loss \
-				 recovery. For music or instruments on a stable wired connection.",
+				"voice-voice-processing-controls-microphone-quality-maximum",
+				"voice-voice-processing-controls-microphone-quality-maximum-help",
 			),
 		] {
 			if design::radio_row(
