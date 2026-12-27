@@ -1,6 +1,6 @@
 //! Microphone Opus settings, packetization and peak limiting.
-use crate::limiter::Limiter;
-use crate::{CaptureFrame, MAX_OPUS_PACKET};
+use crate::limiter::{Limiter, Ramp};
+use crate::{CaptureFrame, MAX_OPUS_PACKET, StereoFrame};
 use model::voice_settings::{AudioPanel, FrameSize, LIMITER_CEILING_DB, MicrophoneQuality};
 use opus2::{Application, Bitrate, Channels, Encoder, Signal};
 
@@ -220,15 +220,8 @@ impl Packetizer {
 	}
 }
 
-/// Applies the Audio Panel boost and placement to one 20 ms frame, then bounds it with the
-/// lookahead limiter. The limiter runs per frame so its one-block delay is independent of how
-/// many frames are grouped into an Opus packet.
-fn processed_frame(
-	frame: &CaptureFrame,
-	panel: AudioPanel,
-	pan_phase: &mut f32,
-	limiter: &mut Limiter,
-) -> [f32; FRAME_SAMPLES] {
+/// Applies the Audio Panel boost and placement to one 20 ms frame without limiting.
+fn apply_panel(frame: &CaptureFrame, panel: AudioPanel, pan_phase: &mut f32) -> StereoFrame {
 	let gain = panel.mic_gain();
 	let mut stereo = [0.0f32; FRAME_SAMPLES];
 	for (sample, out) in frame.samples.iter().zip(&mut stereo) {
@@ -255,8 +248,66 @@ fn processed_frame(
 			pair[1] = mono * right;
 		}
 	}
+	stereo
+}
+
+/// Applies the Audio Panel boost and placement to one 20 ms frame, then bounds it with the
+/// lookahead limiter. The limiter runs per frame so its one-block delay is independent of how
+/// many frames are grouped into an Opus packet.
+fn processed_frame(
+	frame: &CaptureFrame,
+	panel: AudioPanel,
+	pan_phase: &mut f32,
+	limiter: &mut Limiter,
+) -> [f32; FRAME_SAMPLES] {
+	let mut stereo = apply_panel(frame, panel, pan_phase);
 	limiter.apply(&mut stereo, 2);
 	stereo
+}
+
+fn fold_mono(stereo: &mut StereoFrame) {
+	for pair in stereo.as_chunks_mut::<2>().0 {
+		let mono = (pair[0] + pair[1]) * 0.5;
+		pair[0] = mono;
+		pair[1] = mono;
+	}
+}
+
+/// Local microphone preview: the Audio Panel boost, placement, mono switch and limiter run on
+/// each 20 ms frame, then the speaker volume is ramped and bounded by the same ceiling.
+pub(crate) struct PreviewProcessor {
+	gain: Ramp,
+	limiter: Limiter,
+	pan_phase: f32,
+}
+impl PreviewProcessor {
+	pub(crate) fn new() -> Self {
+		Self {
+			gain: Ramp::default(),
+			limiter: Limiter::with_ceiling(limiter_ceiling()),
+			pan_phase: 0.0,
+		}
+	}
+	pub(crate) fn reset(&mut self) {
+		self.gain.reset();
+		self.limiter.reset();
+		self.pan_phase = 0.0;
+	}
+	pub(crate) fn process(
+		&mut self,
+		frame: &CaptureFrame,
+		panel: AudioPanel,
+		output_gain: f32,
+	) -> StereoFrame {
+		let panel = panel.sanitized();
+		let mut heard = apply_panel(frame, panel, &mut self.pan_phase);
+		if panel.mono {
+			fold_mono(&mut heard);
+		}
+		self.gain.apply(&mut heard, output_gain);
+		self.limiter.apply(&mut heard, 2);
+		heard
+	}
 }
 
 #[cfg(test)]
@@ -602,5 +653,48 @@ mod tests {
 		);
 		assert!(first > 0.0);
 		assert!((first - second).abs() < 1e-6);
+	}
+
+	#[test]
+	fn preview_processor_reflects_panel_boost_placement_mono_and_output_gain() {
+		let ceiling = limiter_ceiling();
+		let frame = CaptureFrame {
+			samples: [0.25; 1920],
+			stereo: true,
+		};
+		let mut preview = PreviewProcessor::new();
+		let loud = AudioPanel {
+			mic_gain_centidb: model::voice_settings::MAX_MIC_GAIN_CENTIDB,
+			mono: true,
+			..Default::default()
+		};
+		let heard = preview.process(&frame, loud, 2.0);
+		assert!(
+			heard
+				.iter()
+				.all(|sample| sample.is_finite() && sample.abs() <= ceiling + 1e-5)
+		);
+		for pair in heard.as_chunks::<2>().0 {
+			assert_eq!(pair[0], pair[1], "mono preview must fold both channels");
+		}
+		let mut panned = PreviewProcessor::new();
+		let panel = AudioPanel {
+			pan_x_centi: 100,
+			..Default::default()
+		};
+		let heard = panned.process(
+			&CaptureFrame {
+				samples: [0.25; 1920],
+				stereo: false,
+			},
+			panel,
+			1.0,
+		);
+		// The limiter delays one 1 ms block; compare the output after that delay.
+		let delayed = &heard[crate::limiter::BLOCK * 2..];
+		assert!(
+			delayed[1].abs() > delayed[0].abs(),
+			"right pan must favour the right channel"
+		);
 	}
 }
