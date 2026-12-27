@@ -727,9 +727,7 @@ async fn run_inner(
 								   outgoing.push((packet.bytes,packet.samples,true));
 							   }
 						   } else {
-							   if !control.muted && !control.deafened {
-								   if let Some(packet)=microphone.flush()? {outgoing.push((packet.bytes,packet.samples,true));}
-							   }
+							if !control.muted && !control.deafened && let Some(packet)=microphone.flush()? {outgoing.push((packet.bytes,packet.samples,true));}
 							   if silence>0 {silence-=1;outgoing.push((davey::OPUS_SILENCE_PACKET.to_vec(),960,false));}
 						   }
 						   for (bytes,samples,is_opus) in outgoing {

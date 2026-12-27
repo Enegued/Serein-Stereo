@@ -340,9 +340,11 @@ mod tests {
 		for _ in 0..120 {
 			let mut quiet = source;
 			limiter.apply(&mut quiet, 2);
+			// The limiter delays by one block, so the output from that point on matches the
+			// input shifted back by the delay rather than the same absolute sample index.
 			if quiet[2 * BLOCK..]
 				.iter()
-				.zip(&source[2 * BLOCK..])
+				.zip(&source[..source.len() - 2 * BLOCK])
 				.all(|(out, input)| (out - input).abs() < 1e-5)
 			{
 				recovered = true;
