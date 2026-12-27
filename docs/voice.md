@@ -36,7 +36,8 @@ The Audio menu provides saved Microphone gain and Speaker volume controls from 0
 without reopening devices and survive restart/logout through device preferences. Demo edits
 remain session-only. Zero silences that signal; values above 100% boost. Microphone gain
 above 100% may clip. Speaker volume is applied to call and stream audio before the playback
-limiter described below; the microphone test applies it on the audio worker.
+limiter described below; the microphone test applies it on the audio worker, together with Buu's
+Audio Panel boost, placement/8D, mono and −1 dBFS microphone limiter.
 These are software levels, not system mixer settings or automatic gain control. Existing mute,
 deafen, push-to-talk, permission and encrypted-readiness gates continue taking precedence.
 Opening settings or changing a level never starts a call or opens a microphone.
@@ -269,8 +270,9 @@ call failure and a changed call/account still close the view. Synthetic lifecycl
 does not establish live Discord behavior.
 
 Received short Opus packets are combined into the normal 20 ms playback frame. The encoded
-reorder queue remains bounded to eight packets per speaker; a full queue starts playout early
-instead of overflowing while waiting for its usual two-tick startup delay.
+reorder queue remains bounded to sixteen packets per speaker (up to 960 ms of 60 ms packets); a
+full queue starts playout early instead of overflowing while waiting for its usual two-tick
+startup delay.
 
 These behaviors have synthetic regression coverage. Physical devices and Discord calls still
 require the owner-operated live gate above.
@@ -490,7 +492,9 @@ RNNoise/Off choice, echo cancellation enabled, and gain control/sensitivity gati
 
 The worker processes AEC/WebRTC suppression, then optional RNNoise or DeepFilterNet,
 then digital automatic gain, manual gain, the local meter, and sensitivity gating.
-Calls and microphone preview share this path; playback audio is not denoised.
+Calls and microphone preview share this path; the preview then applies Buu's Audio Panel
+boost, placement/8D, mono and the −1 dBFS limiter before local playback. Playback audio is not
+denoised.
 No DSP runs in rendering or native audio callbacks. Settings replace one fixed-size
 worker snapshot and do not add a queue. Native PCM queues remain eight frames each.
 
@@ -1273,8 +1277,9 @@ Keep these local logs out of commits.
 
 Voice & Video settings has an explicit Start testing / Stop testing control, a live RMS
 input meter and local playback through the selected speaker. Use headphones to avoid feedback.
-The preview shares native device selection, microphone gain, speaker volume and the
-selected processing profile with calls. It opens no Discord transport and records nothing. Opening settings
+The preview shares native device selection, microphone gain, speaker volume, the selected
+processing profile and Buu's Audio Panel (boost, placement/8D, mono and the −1 dBFS limiter)
+with calls. It opens no Discord transport and records nothing. Opening settings
 alone never opens streams. Leaving the voice settings page, joining a call, logout and exit
 stop the preview. Testing is disabled during calls and in offline demo mode.
 The existing eight-frame rings bound loopback PCM; meter state is one atomic value and is not

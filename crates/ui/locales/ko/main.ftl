@@ -4427,6 +4427,47 @@ voice-voice-processing-controls-removes-keyboard-fan-and-room-noise-from-your-mi
 voice-voice-processing-controls-start-the-microphone-test-or-join-a-call-to-see = 입력 레벨을 보려면 마이크 테스트를 시작하거나 통화에 참가하세요.
 # Context: voice_processing_controls
 voice-voice-processing-controls-suppression-strength = 억제 강도
+
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation = 음성 격리
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation-help = 음성용 자동 잡음 억제, 에코 제거, 자동 게인.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio = 스튜디오
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio-help = 억제, 에코 제거, 자동 게인 없이 마이크를 열어 둡니다. 스테레오 마이크는 스테레오로 유지합니다.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom = 사용자 지정
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom-help = 잡음 억제, 감도, 처리를 선택하세요.
+# Context: voice_processing_controls
+voice-voice-processing-controls-rnnoise-fallback = RNNoise가 활성화됨: 이 기기는 DeepFilterNet을 처리하기에 너무 바쁩니다.
+# Context: voice_processing_controls
+voice-voice-processing-controls-input-level = 입력 레벨: { $level } dBFS
+# Context: voice_processing_controls
+voice-voice-processing-controls-automatic = 자동
+# Context: voice_processing_controls
+voice-voice-processing-controls-uses-deepfilternet = DeepFilterNet을 사용하며, 이 기기가 처리하기에 너무 바쁘면 RNNoise를 사용합니다.
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-low = 낮음
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-moderate = 보통
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-high = 높음
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-very-high = 매우 높음
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality = 마이크 품질
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-help = 통화 중 다른 사람들이 내 마이크에서 받는 내용입니다. 즉시 적용됩니다.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard = Discord 표준
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard-help = 채널 비트레이트(서버에서 올리지 않은 경우 64 kb/s)이며, 손실된 패킷을 복구합니다. Discord 앱과 같으며 Wi-Fi나 모바일 연결에 가장 적합합니다.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum = 최대
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum-help = 510 kb/s 스테레오, 말하는 동안 약 0.5 Mb/s 업로드, 손실 복구 없음. 안정적인 유선 연결에서 음악이나 악기용.
 # Context: voice_settings_content
 # Context: voice_settings_content
 voice-voice-settings-content-camera = 카메라
@@ -4450,6 +4491,53 @@ voice-voice-settings-popup-all-voice-settings = 모든 음성 설정
 voice-voice-settings-popup-input = 입력
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = 출력
+
+# Context: audio_panel
+voice-audio-panel-title = Buu의 오디오 패널
+# Context: audio_panel
+voice-audio-panel-subtitle = 이 기기의 마이크와 인코더입니다. 변경 사항은 즉시 적용됩니다.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = 마이크 부스트
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = 브릭월 리미터 앞의 추가 이득으로, 높은 설정에서도 왜곡 없이 풀 스케일 안에 머뭅니다. 헤드폰을 사용하세요.
+# Context: audio_panel
+voice-audio-panel-bitrate = 비트레이트
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Opus 비트레이트 상한.
+# Context: audio_panel
+voice-audio-panel-complexity = 복잡도
+# Context: audio_panel
+voice-audio-panel-complexity-help = Opus 인코딩 노력: 10이 최고 품질이며, 낮출수록 CPU를 절약합니다.
+# Context: audio_panel
+voice-audio-panel-packet-size = 패킷 크기
+# Context: audio_panel
+voice-audio-panel-packet-size-help = 패킷이 길수록 오버헤드가 줄고 지연 시간이 늘어납니다.
+# Context: audio_panel
+voice-audio-panel-channels = 채널
+# Context: audio_panel
+voice-audio-panel-channels-help = 마이크가 스테레오여도 단일 채널만 전송합니다.
+# Context: audio_panel
+voice-audio-panel-force-mono = 모노 강제
+# Context: audio_panel
+voice-audio-panel-spatial = 공간 (3D 큐브 / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = 스피커를 큐브 어디에든 배치하거나 8D로 청취자 주위를 회전하게 합니다. 좌/우는 목소리를 움직이고, 높이와 깊이는 목소리를 멀어지게 할 뿐 더 크게 하지 않습니다.
+# Context: audio_panel
+voice-audio-panel-mode-8d = 8D 모드
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = 목소리를 청취자 주위로 회전시킵니다.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = 회전당 초
+# Context: audio_panel
+voice-audio-panel-height = 높이 (바닥 – 천장)
+# Context: audio_panel
+voice-audio-panel-you = 나
+# Context: audio_panel
+voice-audio-panel-reset = 초기화
+# Context: audio_panel
+voice-audio-panel-reset-all = 모두 초기화
+# Context: audio_panel
+voice-audio-panel-done = 완료
 
 ## Audited indirect UI labels
 audio-control-cancel = 취소

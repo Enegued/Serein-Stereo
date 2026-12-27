@@ -135,6 +135,8 @@ mod dh_kem;
 pub(crate) mod kdf;
 mod kem;
 pub mod prelude;
+/// Serein SHAKE256 backport used by the KEM, exposed so the voice tests can exercise it.
+pub mod serein_sha3;
 
 mod util;
 

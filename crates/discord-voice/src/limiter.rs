@@ -1,4 +1,4 @@
-//! Volume curve and output limiter for remote speech and stream audio.
+//! Volume curve, output limiter and microphone peak limiter for remote speech and stream audio.
 //!
 //! The slider curve matches Discord's published `@discordapp/perceptual` defaults: 0-100% spans
 //! -50..0 dB and 100-200% adds up to +6 dB. Boosted voices can exceed full scale, so the mixed
@@ -7,7 +7,8 @@
 //! Playback is interleaved stereo, so the ramp and limiter work in sample-frames: one gain per
 //! sample-frame keeps left and right in step, and a block's peak spans both channels so a peak on
 //! either side takes the same reduction. The mono microphone preview passes `channels == 1` and
-//! reduces to the plain per-sample path.
+//! reduces to the plain per-sample path. The same limiter bounds the microphone boost at its
+//! configured ceiling (`-1 dBFS` for capture).
 use super::presentation::{Lead, StereoFrame};
 use crate::PlaybackFrame;
 
@@ -72,6 +73,7 @@ pub(crate) struct Limiter {
 	delayed: [f32; BLOCK * 2],
 	delayed_peak: f32,
 	gain: f32,
+	ceiling: f32,
 }
 impl Default for Limiter {
 	fn default() -> Self {
@@ -79,12 +81,23 @@ impl Default for Limiter {
 			delayed: [0.0; BLOCK * 2],
 			delayed_peak: 0.0,
 			gain: 1.0,
+			ceiling: CEILING,
 		}
 	}
 }
 impl Limiter {
+	pub(crate) fn with_ceiling(ceiling: f32) -> Self {
+		Self {
+			ceiling,
+			..Self::default()
+		}
+	}
 	pub fn reset(&mut self) {
-		*self = Self::default();
+		let ceiling = self.ceiling;
+		*self = Self {
+			ceiling,
+			..Self::default()
+		};
 	}
 	/// Ends playback after the last frame: the 1 ms still delayed fades out instead of
 	/// being dropped mid-waveform. The faded tail is returned as an interleaved stereo frame.
@@ -113,7 +126,8 @@ impl Limiter {
 			}
 		}
 		let step = BLOCK * channels;
-		let target = |peak: f32| if peak > CEILING { CEILING / peak } else { 1.0 };
+		let ceiling = self.ceiling;
+		let target = |peak: f32| if peak > ceiling { ceiling / peak } else { 1.0 };
 		let mut peaks = [0.0; BLOCKS + 1];
 		peaks[0] = self.delayed_peak;
 		// A block's peak covers every channel, so both sides take the same reduction.
@@ -309,5 +323,45 @@ mod tests {
 		assert_eq!(owner(&tail), Some(false));
 		assert_eq!(owner(&next), Some(false));
 		assert_eq!(owner(&output.process(None, 100).unwrap()), None);
+	}
+
+	#[test]
+	fn configurable_ceiling_limits_boost_without_overshoot_and_recovers() {
+		let ceiling = 10f32.powf(-1.0 / 20.0);
+		let mut limiter = Limiter::with_ceiling(ceiling);
+		let mut loud: StereoFrame = [4.0; 1920];
+		limiter.apply(&mut loud, 2);
+		assert!(loud.iter().all(|sample| sample.abs() <= ceiling + 1e-6));
+
+		// After a loud frame, quiet audio regains unity gain within a bounded release.
+		let source: StereoFrame =
+			std::array::from_fn(|index| ((index / 2) as f32 * 0.03).sin() * 0.1);
+		let mut recovered = false;
+		for _ in 0..120 {
+			let mut quiet = source;
+			limiter.apply(&mut quiet, 2);
+			// The limiter delays by one block, so the output from that point on matches the
+			// input shifted back by the delay rather than the same absolute sample index.
+			if quiet[2 * BLOCK..]
+				.iter()
+				.zip(&source[..source.len() - 2 * BLOCK])
+				.all(|(out, input)| (out - input).abs() < 1e-5)
+			{
+				recovered = true;
+				break;
+			}
+		}
+		assert!(recovered, "microphone limiter did not return to unity gain");
+
+		// Resetting clears delay and gain while keeping the configured microphone ceiling.
+		limiter.reset();
+		assert_eq!(limiter.ceiling, ceiling);
+		let mut after_reset: StereoFrame = [4.0; 1920];
+		limiter.apply(&mut after_reset, 2);
+		assert!(
+			after_reset
+				.iter()
+				.all(|sample| sample.abs() <= ceiling + 1e-6)
+		);
 	}
 }

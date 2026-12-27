@@ -58,6 +58,16 @@ jobs:
           - name: Linux package regression
             if: runner.os == 'Linux'
             run: PYTHONDONTWRITEBYTECODE=1 python3 packaging/linux/test_package.py
+      # The installer check installs a synthetic payload into the current user profile and
+      # writes the Start Menu shortcut and uninstall registry key, so it runs alone on a
+      # fresh runner rather than beside the parallel group above.
+      - name: Install NSIS
+        if: runner.os == 'Windows'
+        run: choco install nsis --no-progress -y
+      - name: Windows installer regression (offline)
+        if: runner.os == 'Windows'
+        timeout-minutes: 10
+        run: python -B packaging/windows/test_installer.py
       # Replay regression runs on main and on manual dispatch; pull requests stop at the
       # checks above. The release package is slow, so it runs only on manual dispatch
       # (release.yml builds its own package), keeping main pushes fast.

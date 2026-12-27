@@ -4476,6 +4476,47 @@ voice-voice-processing-controls-removes-keyboard-fan-and-room-noise-from-your-mi
 voice-voice-processing-controls-start-the-microphone-test-or-join-a-call-to-see = Démarrez le test du microphone ou rejoignez un appel pour voir votre niveau d'entrée.
 # Context: voice_processing_controls
 voice-voice-processing-controls-suppression-strength = Force de suppression
+
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation = Isolement vocal
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation-help = Suppression automatique du bruit, annulation de l'écho et gain automatique pour la parole.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio = Studio
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio-help = Microphone ouvert sans suppression, annulation de l'écho ni gain automatique. Conserve un microphone stéréo en stéréo.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom = Personnalisé
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom-help = Choisissez votre suppression du bruit, votre sensibilité et votre traitement.
+# Context: voice_processing_controls
+voice-voice-processing-controls-rnnoise-fallback = RNNoise est actif : cet appareil est trop occupé pour DeepFilterNet.
+# Context: voice_processing_controls
+voice-voice-processing-controls-input-level = Niveau d'entrée : { $level } dBFS
+# Context: voice_processing_controls
+voice-voice-processing-controls-automatic = Automatique
+# Context: voice_processing_controls
+voice-voice-processing-controls-uses-deepfilternet = Utilise DeepFilterNet, et RNNoise lorsque cet appareil est trop occupé pour lui.
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-low = Faible
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-moderate = Modéré
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-high = Élevé
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-very-high = Très élevé
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality = Qualité du microphone
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-help = Ce que les autres reçoivent de votre microphone en appel. S'applique immédiatement.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard = Standard Discord
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard-help = Le débit du canal (64 kb/s sauf si le serveur l'a augmenté), avec récupération des paquets perdus. Comme l'application Discord ; idéal en Wi-Fi ou sur mobile.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum = Maximum
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum-help = Stéréo à 510 kb/s, environ 0,5 Mb/s d'envoi pendant que vous parlez, sans récupération des pertes. Pour la musique ou les instruments sur une connexion filaire stable.
 # Context: voice_settings_content
 # Context: voice_settings_content
 voice-voice-settings-content-camera = Caméra
@@ -4499,6 +4540,53 @@ voice-voice-settings-popup-all-voice-settings = Tous les paramètres vocaux
 voice-voice-settings-popup-input = Saisir
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = Sortir
+
+# Context: audio_panel
+voice-audio-panel-title = Panneau audio de Buu
+# Context: audio_panel
+voice-audio-panel-subtitle = Votre microphone et l'encodeur, sur cet appareil. Les modifications s'appliquent immédiatement.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = Amplification du microphone
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = Gain supplémentaire avant un limiteur à seuil fixe, pour qu'un réglage fort reste dans la plage complète sans distorsion. Utilisez un casque.
+# Context: audio_panel
+voice-audio-panel-bitrate = Débit binaire
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Limite supérieure du débit binaire Opus.
+# Context: audio_panel
+voice-audio-panel-complexity = Complexité
+# Context: audio_panel
+voice-audio-panel-complexity-help = Effort d'encodage Opus : 10 offre la meilleure qualité, une valeur plus basse économise du CPU.
+# Context: audio_panel
+voice-audio-panel-packet-size = Taille des paquets
+# Context: audio_panel
+voice-audio-panel-packet-size-help = Des paquets plus longs réduisent les surcoûts et augmentent la latence.
+# Context: audio_panel
+voice-audio-panel-channels = Canaux
+# Context: audio_panel
+voice-audio-panel-channels-help = Envoyer un seul canal même lorsque le microphone est stéréo.
+# Context: audio_panel
+voice-audio-panel-force-mono = Forcer le mono
+# Context: audio_panel
+voice-audio-panel-spatial = Spatial (cube 3D / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = Placez le haut-parleur n'importe où dans le cube, ou laissez le mode 8D le faire tourner autour de l'auditeur. Gauche/droite déplace votre voix ; la hauteur et la profondeur ne font que l'éloigner, jamais l'amplifier.
+# Context: audio_panel
+voice-audio-panel-mode-8d = Mode 8D
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = Faire tourner ma voix autour de l'auditeur.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = Secondes par tour
+# Context: audio_panel
+voice-audio-panel-height = Hauteur (plancher – plafond)
+# Context: audio_panel
+voice-audio-panel-you = Vous
+# Context: audio_panel
+voice-audio-panel-reset = Réinitialiser
+# Context: audio_panel
+voice-audio-panel-reset-all = Tout réinitialiser
+# Context: audio_panel
+voice-audio-panel-done = Terminé
 
 ## Libellés indirects de l’interface vérifiés
 audio-control-cancel = Annuler

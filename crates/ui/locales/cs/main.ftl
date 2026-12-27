@@ -4490,6 +4490,47 @@ voice-voice-processing-controls-removes-keyboard-fan-and-room-noise-from-your-mi
 voice-voice-processing-controls-start-the-microphone-test-or-join-a-call-to-see = Spusťte test mikrofonu nebo se připojte k hovoru, abyste viděli svou vstupní úroveň.
 # Context: voice_processing_controls
 voice-voice-processing-controls-suppression-strength = Síla potlačení
+
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation = Izolace hlasu
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation-help = Automatické potlačení hluku, zrušení echa a automatické zesílení pro řeč.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio = Studio
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio-help = Otevřený mikrofon bez potlačení, zrušení echa nebo automatického zesílení. Zachová stereofonní mikrofon jako stereo.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom = Vlastní
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom-help = Vyberte potlačení hluku, citlivost a zpracování.
+# Context: voice_processing_controls
+voice-voice-processing-controls-rnnoise-fallback = RNNoise je aktivní: toto zařízení je pro DeepFilterNet příliš vytížené.
+# Context: voice_processing_controls
+voice-voice-processing-controls-input-level = Úroveň vstupu: { $level } dBFS
+# Context: voice_processing_controls
+voice-voice-processing-controls-automatic = Automaticky
+# Context: voice_processing_controls
+voice-voice-processing-controls-uses-deepfilternet = Používá DeepFilterNet a RNNoise, když je toto zařízení pro něj příliš vytížené.
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-low = Nízká
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-moderate = Střední
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-high = Vysoká
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-very-high = Velmi vysoká
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality = Kvalita mikrofonu
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-help = Co ostatní v hovorech dostávají z vašeho mikrofonu. Projeví se okamžitě.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard = Standard Discord
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard-help = Přenosová rychlost kanálu (64 kb/s, pokud ji server nezvýšil), s obnovou ztracených paketů. Jako aplikace Discord; nejlepší na Wi-Fi nebo mobilním připojení.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum = Maximum
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum-help = Stereo při 510 kb/s, přibližně 0,5 Mb/s odesílání během řeči, bez obnovy ztrát. Pro hudbu nebo nástroje na stabilním kabelovém připojení.
 # Context: voice_settings_content
 # Context: voice_settings_content
 voice-voice-settings-content-camera = Fotoaparát
@@ -4513,6 +4554,53 @@ voice-voice-settings-popup-all-voice-settings = Všechna nastavení hlasu
 voice-voice-settings-popup-input = Vstup
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = Výstup
+
+# Context: audio_panel
+voice-audio-panel-title = Buuův audio panel
+# Context: audio_panel
+voice-audio-panel-subtitle = Váš mikrofon a kodér na tomto zařízení. Změny se projeví okamžitě.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = Zesílení mikrofonu
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = Dodatečné zesílení před limiterem s pevným stropem, aby hlasité nastavení zůstalo v plném rozsahu bez zkreslení. Použijte sluchátka.
+# Context: audio_panel
+voice-audio-panel-bitrate = Přenosová rychlost
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Horní limit přenosové rychlosti Opus.
+# Context: audio_panel
+voice-audio-panel-complexity = Složitost
+# Context: audio_panel
+voice-audio-panel-complexity-help = Náročnost kódování Opus: 10 je nejlepší kvalita, nižší hodnoty šetří CPU.
+# Context: audio_panel
+voice-audio-panel-packet-size = Velikost paketu
+# Context: audio_panel
+voice-audio-panel-packet-size-help = Delší pakety snižují režii a zvyšují latenci.
+# Context: audio_panel
+voice-audio-panel-channels = Kanály
+# Context: audio_panel
+voice-audio-panel-channels-help = Odesílat jeden kanál, i když je mikrofon stereo.
+# Context: audio_panel
+voice-audio-panel-force-mono = Vynutit mono
+# Context: audio_panel
+voice-audio-panel-spatial = Prostorové (3D krychle / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = Umístěte reproduktor kamkoli do krychle nebo nechte 8D, aby se otáčel kolem posluchače. Vlevo/vpravo hýbe vaším hlasem; výška a hloubka ho jen vzdalují, nikdy nezesilují.
+# Context: audio_panel
+voice-audio-panel-mode-8d = Režim 8D
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = Otáčet můj hlas kolem posluchače.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = Sekundy na otáčku
+# Context: audio_panel
+voice-audio-panel-height = Výška (podlaha – strop)
+# Context: audio_panel
+voice-audio-panel-you = Vy
+# Context: audio_panel
+voice-audio-panel-reset = Obnovit
+# Context: audio_panel
+voice-audio-panel-reset-all = Obnovit vše
+# Context: audio_panel
+voice-audio-panel-done = Hotovo
 
 ## Zkontrolované nepřímé popisky rozhraní
 audio-control-cancel = Zrušit

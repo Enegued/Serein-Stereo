@@ -107,6 +107,14 @@ impl Processing {
 			sensitivity_db: None,
 		}
 	}
+	/// True when no processing stage changes the capture, so a stereo microphone can keep both
+	/// channels instead of folding to mono.
+	pub fn preserves_stereo(self) -> bool {
+		self.suppression == NoiseSuppression::Off
+			&& !self.echo_cancellation
+			&& !self.automatic_gain
+			&& self.sensitivity_db.is_none()
+	}
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -174,15 +182,15 @@ impl FrameSize {
 }
 
 /// Highest microphone boost the audio panel offers, in hundredths of a decibel. The boost
-/// always feeds a brick-wall limiter, so the transmitted signal stays within full scale and is
-/// never a clipped, distorted payload aimed at other participants.
-pub const MAX_MIC_GAIN_CENTIDB: i16 = 6_000;
-/// Fixed ceiling the limiter holds the boosted signal under, in dBFS. Not user-adjustable:
-/// it is what keeps a high boost from leaving as distortion.
+/// always feeds a lookahead peak limiter at [`LIMITER_CEILING_DB`], so the transmitted signal
+/// stays under full scale instead of hard clipping or distorting.
+pub const MAX_MIC_GAIN_CENTIDB: i16 = 5_000;
+/// Fixed ceiling the microphone limiter holds the boosted signal under, in dBFS. This is what
+/// keeps a high boost from leaving as distortion; it is not user-adjustable.
 pub const LIMITER_CEILING_DB: f32 = -1.0;
 
-/// Buu's Audio Panel: device-local microphone boost and Opus encoder controls. The boost is
-/// bounded and always limited; there is no distortion clipper and nothing here changes what
+/// Buu's Audio Panel: device-local microphone boost, placement and Opus encoder controls. The
+/// boost and placement feed a −1 dBFS lookahead peak limiter, and nothing here changes what
 /// other people's clients decide to play. Gain is stored in hundredths of a decibel so the whole
 /// panel compares and persists exactly.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -280,15 +288,14 @@ impl AudioPanel {
 		[theta.cos(), theta.sin()]
 	}
 	/// Left/right gains for a speaker placed at `[x, y, z]` in the cube (right, up, front),
-	/// listener at the centre. The left/right balance is equal-power from `x` (the only axis
-	/// stereo localises honestly); height and depth only pull the speaker away from the listener,
-	/// attenuating it. Every gain is in 0..=1, so placement can only move or quieten the voice,
-	/// never boost it past the limiter.
+	/// listener at the centre. The left/right balance is equal-power from `x`; height and depth
+	/// only pull the speaker away from the listener, attenuating both channels. Every gain is in
+	/// 0..=1, so placement can only move or quieten the voice, never boost it past the limiter.
 	pub fn spatial_gains([x, y, z]: [f32; 3]) -> [f32; 2] {
 		let [left, right] = Self::pan_gains(x);
-		// Normalised distance of the speaker from the listener, 0 (centred) ..= 1 (a corner).
-		// The far corner of the unit cube is sqrt(3) away.
-		let distance = (x * x + y * y + z * z).sqrt() / 1.732_050_8;
+		// Height and depth move the speaker away from the listener; left/right only pans.
+		// Normalised distance in the y/z plane, 0 (centred) ..= 1 (the far height/depth corner).
+		let distance = (y * y + z * z).sqrt() / core::f32::consts::SQRT_2;
 		// A far placement drops to 0.4, never to silence, so the voice stays present.
 		let reach = (1.0 - 0.6 * distance.clamp(0.0, 1.0)).clamp(0.4, 1.0);
 		[left * reach, right * reach]
@@ -332,6 +339,12 @@ mod tests {
 		// the centre is full and unit-energy, and a far corner is attenuated but never silent.
 		let [l, r] = AudioPanel::spatial_gains([0.0, 0.0, 0.0]);
 		assert!((l * l + r * r - 1.0).abs() < 1e-4 && (l - r).abs() < 1e-4);
+		// Left/right panning alone is equal-power and never attenuated; height or depth alone
+		// pulls both channels down equally.
+		let [l, r] = AudioPanel::spatial_gains([1.0, 0.0, 0.0]);
+		assert!(l.hypot(r) > 0.999 && l < 0.01 && r > 0.99);
+		let [l, r] = AudioPanel::spatial_gains([0.0, 1.0, 0.0]);
+		assert!((l - r).abs() < 1e-4 && l.hypot(r) < 0.7);
 		// No gain exceeds unit (the placement never boosts); the tiny epsilon absorbs the
 		// floating-point sign of cos/sin at the exact hard-left/right endpoints.
 		for position in [[1.0, 1.0, 1.0], [-1.0, -1.0, -1.0], [0.3, -0.7, 0.5]] {
@@ -342,7 +355,7 @@ mod tests {
 		assert!(cl.hypot(cr) < 1.0 && cl.hypot(cr) > 0.3);
 		assert!(!AudioPanel::default().panning());
 		assert_eq!(panel.mic_gain_centidb, MAX_MIC_GAIN_CENTIDB);
-		assert_eq!(panel.mic_gain_db(), 60.0);
+		assert_eq!(panel.mic_gain_db(), 50.0);
 		assert_eq!(panel.bitrate, 510_000);
 		assert_eq!(panel.complexity, 10);
 		assert_eq!(panel.frame.samples(), 1920);
@@ -359,13 +372,13 @@ mod tests {
 		// The maximum boost is large but finite; the limiter, not this number, bounds output.
 		assert!(
 			(AudioPanel {
-				mic_gain_centidb: 6_000,
+				mic_gain_centidb: 5_000,
 				..Default::default()
 			}
 			.mic_gain()
-				- 1000.0)
+				- 316.227_78)
 				.abs()
-				< 1.0
+				< 0.01
 		);
 	}
 
@@ -377,5 +390,25 @@ mod tests {
 		assert_eq!(MicrophoneQuality::Channel.bitrate(Some(1)), 8_000);
 		assert_eq!(MicrophoneQuality::Channel.bitrate(Some(u32::MAX)), 510_000);
 		assert_eq!(MicrophoneQuality::Maximum.bitrate(Some(64_000)), 510_000);
+	}
+
+	#[test]
+	fn stereo_is_kept_only_when_no_processing_stage_runs() {
+		assert!(Processing::studio().preserves_stereo());
+		assert!(
+			Processing {
+				suppression_level: 3,
+				..Processing::studio()
+			}
+			.preserves_stereo()
+		);
+		assert!(!Processing::default().preserves_stereo());
+		assert!(
+			!Processing {
+				sensitivity_db: Some(-55),
+				..Processing::studio()
+			}
+			.preserves_stereo()
+		);
 	}
 }

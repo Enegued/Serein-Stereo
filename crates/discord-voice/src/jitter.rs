@@ -4,7 +4,7 @@
 //! long clean run, always between [`MIN_DEPTH`] and [`MAX_DEPTH`]. Growth is fast and shrink is
 //! slow, so a brief burst of loss buys more buffering for a while without pinning latency high.
 
-/// Reorder window and buffer capacity, in packets (~320ms of 20ms frames). Also the far-jump
+/// Reorder window and buffer capacity, in packets (up to ~960 ms of 60 ms frames). Also the far-jump
 /// threshold: a sequence this far ahead of the expected one resyncs the stream.
 const CAP: usize = 16;
 /// Startup depth bounds, in 20ms ticks: 2 = 40ms, 5 = 100ms.
@@ -45,7 +45,7 @@ impl Jitter {
 		self.missing = 0;
 	}
 	pub fn push(&mut self, sequence: u16, opus: Vec<u8>) {
-		if opus.len() > 1275 {
+		if opus.len() > crate::MAX_OPUS_PACKET {
 			return;
 		}
 		if self.next.is_none() {
@@ -154,10 +154,10 @@ mod tests {
 
 		let mut jitter = Jitter::default();
 		for sequence in 0..1000u16 {
-			jitter.push(sequence, vec![1; 1275]);
+			jitter.push(sequence, vec![1; crate::MAX_OPUS_PACKET]);
 			assert!(jitter.packets.len() <= CAP);
 		}
-		jitter.push(1000, vec![0; 1276]); // oversized payload rejected
+		jitter.push(1000, vec![0; crate::MAX_OPUS_PACKET + 1]); // oversized payload rejected
 		assert!(jitter.packets.len() <= CAP);
 	}
 

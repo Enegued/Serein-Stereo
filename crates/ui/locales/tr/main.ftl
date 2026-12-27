@@ -4470,6 +4470,47 @@ voice-voice-processing-controls-removes-keyboard-fan-and-room-noise-from-your-mi
 voice-voice-processing-controls-start-the-microphone-test-or-join-a-call-to-see = Giriş seviyenizi görmek için mikrofon testini başlatın veya bir çağrıya katılın.
 # Context: voice_processing_controls
 voice-voice-processing-controls-suppression-strength = Bastırma gücü
+
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation = Ses izolasyonu
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation-help = Konuşma için otomatik gürültü bastırma, yankı iptali ve otomatik kazanç.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio = Stüdyo
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio-help = Bastırma, yankı iptali veya otomatik kazanç olmadan açık mikrofon. Stereo mikrofonu stereo olarak korur.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom = Özel
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom-help = Gürültü bastırmayı, hassasiyeti ve işlemeyi seçin.
+# Context: voice_processing_controls
+voice-voice-processing-controls-rnnoise-fallback = RNNoise etkin: bu cihaz DeepFilterNet için çok meşgul.
+# Context: voice_processing_controls
+voice-voice-processing-controls-input-level = Giriş düzeyi: { $level } dBFS
+# Context: voice_processing_controls
+voice-voice-processing-controls-automatic = Otomatik
+# Context: voice_processing_controls
+voice-voice-processing-controls-uses-deepfilternet = DeepFilterNet kullanır ve bu cihaz bunun için çok meşgulse RNNoise kullanır.
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-low = Düşük
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-moderate = Orta
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-high = Yüksek
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-very-high = Çok yüksek
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality = Mikrofon kalitesi
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-help = Aramalarda diğerlerinin mikrofonunuzdan aldığı ses. Hemen uygulanır.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard = Discord standardı
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard-help = Kanalın bit hızı (sunucu artırmadıysa 64 kb/s), kayıp paketlerin kurtarılmasıyla birlikte. Discord uygulaması gibi; Wi-Fi veya mobil bağlantılar için en iyisi.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum = Maksimum
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum-help = 510 kb/s'de stereo, konuşurken yaklaşık 0,5 Mb/s yükleme, kayıp kurtarma yok. Kararlı bir kablolu bağlantıda müzik veya enstrümanlar için.
 # Context: voice_settings_content
 # Context: voice_settings_content
 voice-voice-settings-content-camera = Kamera
@@ -4493,6 +4534,53 @@ voice-voice-settings-popup-all-voice-settings = Tüm ses ayarları
 voice-voice-settings-popup-input = Giriş
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = Çıkış
+
+# Context: audio_panel
+voice-audio-panel-title = Buu'nun Ses Paneli
+# Context: audio_panel
+voice-audio-panel-subtitle = Bu cihazdaki mikrofonunuz ve kodlayıcınız. Değişiklikler hemen uygulanır.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = Mikrofon yükseltme
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = Sert bir limiterdan önce ek kazanç; böylece yüksek bir ayar bozulmadan tam ölçek içinde kalır. Kulaklık kullanın.
+# Context: audio_panel
+voice-audio-panel-bitrate = Bit hızı
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Opus bit hızı için üst sınır.
+# Context: audio_panel
+voice-audio-panel-complexity = Karmaşıklık
+# Context: audio_panel
+voice-audio-panel-complexity-help = Opus kodlama çabası: 10 en iyi kalitedir, daha düşük değerler CPU tasarrufu sağlar.
+# Context: audio_panel
+voice-audio-panel-packet-size = Paket boyutu
+# Context: audio_panel
+voice-audio-panel-packet-size-help = Daha uzun paketler ek yükü azaltır ve gecikmeyi artırır.
+# Context: audio_panel
+voice-audio-panel-channels = Kanallar
+# Context: audio_panel
+voice-audio-panel-channels-help = Mikrofon stereo olsa bile tek kanal gönder.
+# Context: audio_panel
+voice-audio-panel-force-mono = Monoyu zorla
+# Context: audio_panel
+voice-audio-panel-spatial = Uzamsal (3B küp / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = Hoparlörü küpte herhangi bir yere yerleştirin veya 8D'nin dinleyicinin etrafında döndürmesine izin verin. Sol/sağ sesinizi hareket ettirir; yükseklik ve derinlik yalnızca uzaklaştırır, asla daha yüksek yapmaz.
+# Context: audio_panel
+voice-audio-panel-mode-8d = 8D modu
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = Sesimi dinleyicinin etrafında döndür.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = Tur başına saniye
+# Context: audio_panel
+voice-audio-panel-height = Yükseklik (zemin – tavan)
+# Context: audio_panel
+voice-audio-panel-you = Sen
+# Context: audio_panel
+voice-audio-panel-reset = Sıfırla
+# Context: audio_panel
+voice-audio-panel-reset-all = Tümünü sıfırla
+# Context: audio_panel
+voice-audio-panel-done = Tamam
 
 ## Denetlenen dolaylı arayüz etiketleri
 audio-control-cancel = İptal

@@ -1709,6 +1709,7 @@ impl Voice {
 		preview
 			.audio
 			.set_processing(ui.voice_processing.effective());
+		preview.audio.set_audio_panel(ui.voice_audio_panel);
 		preview.audio.set_ready(true);
 		let error = preview.failure.get().copied().or_else(|| {
 			if preview.audio.is_stopped() {

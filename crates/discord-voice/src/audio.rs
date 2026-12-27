@@ -3,7 +3,8 @@
 use crate::diagnostics::{Metrics, Scope, Stage};
 use crate::{Frame, StereoFrame};
 mod echo;
-use model::voice_settings::{NoiseSuppression, Processing, VoiceProcessing};
+use crate::microphone::PreviewProcessor;
+use model::voice_settings::{AudioPanel, NoiseSuppression, Processing, VoiceProcessing};
 #[cfg(target_os = "macos")]
 mod permission_macos;
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
@@ -165,6 +166,7 @@ pub struct Audio {
 	pub gate: Arc<Gate>,
 	settings: tokio::sync::watch::Sender<Devices>,
 	processing: tokio::sync::watch::Sender<Processing>,
+	panel: tokio::sync::watch::Sender<AudioPanel>,
 	thread: std::thread::Thread,
 	done: Option<mpsc::Receiver<()>>,
 }
@@ -204,6 +206,7 @@ impl Audio {
 		let (settings, mut selected) = tokio::sync::watch::channel(settings);
 		let (processing, mut selected_processing) =
 			tokio::sync::watch::channel(VoiceProcessing::from_legacy(false).effective());
+		let (panel, mut selected_panel) = tokio::sync::watch::channel(AudioPanel::default());
 		let (finished, done) = mpsc::sync_channel(1);
 		let thread = std::thread::Builder::new()
 			.name("voice-audio".into())
@@ -212,8 +215,7 @@ impl Audio {
 				let mut streams: Option<(u64, Streams)> = None;
 				let mut echo = echo::Echo::new();
 				// Calls apply speaker volume in the transport; the microphone test applies it here.
-				let mut preview_gain = crate::limiter::Ramp::default();
-				let mut preview_limiter = crate::limiter::Limiter::default();
+				let mut preview_processor = PreviewProcessor::new();
 				let mut opened_at: Option<Instant> = None;
 				let mut last_selection: Option<Devices> = None;
 				let mut opened_once = false;
@@ -397,8 +399,7 @@ impl Audio {
 					let mut noise_frames = 0;
 					if reset {
 						echo.reset();
-						preview_gain.reset();
-						preview_limiter.reset();
+						preview_processor.reset();
 						active.input_gate = crate::activity::InputGate::default();
 						for _ in 0..8 {
 							let _ = active.input.pop();
@@ -406,6 +407,7 @@ impl Audio {
 						}
 					}
 					let processing = *selected_processing.borrow_and_update();
+					let panel = *selected_panel.borrow_and_update();
 					if active.processing != processing {
 						active.input_gate = crate::activity::InputGate::default();
 						active.processing = processing;
@@ -442,7 +444,7 @@ impl Audio {
 					}
 					// Unprocessed capture keeps the microphone's two channels. Every processing
 					// stage is mono, so any of them folds the capture down first.
-					let stereo = active.input_stereo && processing == Processing::studio();
+					let stereo = active.input_stereo && processing.preserves_stereo();
 					for _ in 0..8 {
 						let Ok(captured) = active.input.pop() else {
 							break;
@@ -459,14 +461,19 @@ impl Audio {
 											as u16,
 										Ordering::Relaxed,
 									);
+									let frame = crate::CaptureFrame {
+										samples,
+										stereo: true,
+									};
 									if preview {
+										let output_gain = f32::from(
+											worker_gate.output_gain.load(Ordering::Relaxed),
+										) / 100.0;
+										let heard =
+											preview_processor.process(&frame, panel, output_gain);
 										drops +=
-											u64::from(active.output.push(samples.into()).is_err());
+											u64::from(active.output.push(heard.into()).is_err());
 									} else {
-										let frame = crate::CaptureFrame {
-											samples,
-											stereo: true,
-										};
 										drops += u64::from(capture.try_send(frame).is_err());
 									}
 								}
@@ -502,13 +509,12 @@ impl Audio {
 									.input_gate
 									.apply(&mut frame, processing.sensitivity_db);
 								if preview {
-									let mut heard = frame;
+									let capture_frame = crate::CaptureFrame::from(frame);
 									let gain =
 										f32::from(worker_gate.output_gain.load(Ordering::Relaxed))
 											/ 100.0;
-									preview_gain.apply(&mut heard, gain);
-									// The microphone preview is a single mono channel.
-									preview_limiter.apply(&mut heard, 1);
+									let heard =
+										preview_processor.process(&capture_frame, panel, gain);
 									drops += u64::from(active.output.push(heard.into()).is_err());
 								} else if audible {
 									drops += u64::from(capture.try_send(frame.into()).is_err());
@@ -552,6 +558,7 @@ impl Audio {
 			gate,
 			settings,
 			processing,
+			panel,
 			thread: thread.thread().clone(),
 			done: Some(done),
 		})
@@ -660,6 +667,19 @@ impl Audio {
 		self.gate
 			.output_gain
 			.store(output_percent.min(200), Ordering::Relaxed);
+	}
+	/// Applies Buu's Audio Panel to the local microphone preview without reopening devices.
+	pub fn set_audio_panel(&self, panel: AudioPanel) {
+		let panel = panel.sanitized();
+		if self.panel.send_if_modified(|current| {
+			if *current == panel {
+				return false;
+			}
+			*current = panel;
+			true
+		}) {
+			self.thread.unpark();
+		}
 	}
 }
 impl Drop for Audio {
@@ -1561,10 +1581,12 @@ mod tests {
 		let (settings, _) = tokio::sync::watch::channel(Devices::default());
 		let (processing, _) =
 			tokio::sync::watch::channel(VoiceProcessing::from_legacy(false).effective());
+		let (panel, _) = tokio::sync::watch::channel(AudioPanel::default());
 		Audio {
 			gate: Arc::new(Gate::default()),
 			settings,
 			processing,
+			panel,
 			thread: std::thread::current(),
 			done: None,
 		}

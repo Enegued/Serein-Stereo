@@ -4538,6 +4538,47 @@ voice-voice-processing-controls-removes-keyboard-fan-and-room-noise-from-your-mi
 voice-voice-processing-controls-start-the-microphone-test-or-join-a-call-to-see = Start the microphone test or join a call to see your input level.
 # Context: voice_processing_controls
 voice-voice-processing-controls-suppression-strength = Suppression strength
+
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation = Voice Isolation
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation-help = Automatic noise suppression, echo cancellation and automatic gain for speech.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio = Studio
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio-help = Open microphone without suppression, echo cancellation or automatic gain. Keeps a stereo microphone in stereo.
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom = Custom
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom-help = Choose your noise suppression, sensitivity and processing.
+# Context: voice_processing_controls
+voice-voice-processing-controls-rnnoise-fallback = RNNoise is active: this device is too busy for DeepFilterNet.
+# Context: voice_processing_controls
+voice-voice-processing-controls-input-level = Input level: { $level } dBFS
+# Context: voice_processing_controls
+voice-voice-processing-controls-automatic = Automatic
+# Context: voice_processing_controls
+voice-voice-processing-controls-uses-deepfilternet = Uses DeepFilterNet, and RNNoise when this device is too busy for it.
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-low = Low
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-moderate = Moderate
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-high = High
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-very-high = Very high
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality = Microphone quality
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-help = What others receive from your microphone in calls. Applies at once.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard = Discord standard
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard-help = The channel's bitrate (64 kb/s unless the server raised it), with recovery from lost packets. Like the Discord app; best on Wi-Fi or mobile connections.
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum = Maximum
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum-help = Stereo at 510 kb/s, about 0.5 Mb/s upload while you talk, without loss recovery. For music or instruments on a stable wired connection.
 # Context: voice_settings_content
 # Context: voice_settings_content
 voice-voice-settings-content-camera = Camera
@@ -4561,6 +4602,53 @@ voice-voice-settings-popup-all-voice-settings = All voice settings
 voice-voice-settings-popup-input = Input
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = Output
+
+# Context: audio_panel
+voice-audio-panel-title = Buu's Audio Panel
+# Context: audio_panel
+voice-audio-panel-subtitle = Your microphone and encoder, on this device. Changes apply at once.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = Microphone boost
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = Extra gain before a brick-wall limiter, so a loud setting stays within full scale instead of distorting. Use headphones.
+# Context: audio_panel
+voice-audio-panel-bitrate = Bitrate
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Upper limit on the Opus bitrate.
+# Context: audio_panel
+voice-audio-panel-complexity = Complexity
+# Context: audio_panel
+voice-audio-panel-complexity-help = Opus encoding effort: 10 is the best quality, lower saves CPU.
+# Context: audio_panel
+voice-audio-panel-packet-size = Packet size
+# Context: audio_panel
+voice-audio-panel-packet-size-help = Longer packets lower overhead and raise latency.
+# Context: audio_panel
+voice-audio-panel-channels = Channels
+# Context: audio_panel
+voice-audio-panel-channels-help = Send a single channel even when the microphone is stereo.
+# Context: audio_panel
+voice-audio-panel-force-mono = Force mono
+# Context: audio_panel
+voice-audio-panel-spatial = Spatial (3D cube / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = Place the speaker anywhere in the cube, or let 8D turn it around the listener. Left/right moves your voice; height and depth only pull it further away, never louder.
+# Context: audio_panel
+voice-audio-panel-mode-8d = 8D mode
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = Rotate my voice around the listener.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = Seconds per turn
+# Context: audio_panel
+voice-audio-panel-height = Height (floor – ceiling)
+# Context: audio_panel
+voice-audio-panel-you = You
+# Context: audio_panel
+voice-audio-panel-reset = Reset
+# Context: audio_panel
+voice-audio-panel-reset-all = Reset all
+# Context: audio_panel
+voice-audio-panel-done = Done
 
 ## Audited indirect UI labels
 audio-control-cancel = Cancel

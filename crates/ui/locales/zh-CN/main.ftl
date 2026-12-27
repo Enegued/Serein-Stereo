@@ -4499,6 +4499,47 @@ voice-voice-processing-controls-removes-keyboard-fan-and-room-noise-from-your-mi
 voice-voice-processing-controls-start-the-microphone-test-or-join-a-call-to-see = 开始麦克风测试或加入通话，即可看到你的输入音量。
 # Context: voice_processing_controls
 voice-voice-processing-controls-suppression-strength = 抑制强度
+
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation = 语音隔离
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-voice-isolation-help = 自动噪音抑制、回声消除和语音自动增益。
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio = 录音室
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-studio-help = 开放麦克风，不进行抑制、回声消除或自动增益。保持立体声麦克风为立体声。
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom = 自定义
+# Context: voice_processing_controls
+voice-voice-processing-controls-profile-custom-help = 选择噪音抑制、灵敏度和处理方式。
+# Context: voice_processing_controls
+voice-voice-processing-controls-rnnoise-fallback = RNNoise 已启用：此设备过于繁忙，无法使用 DeepFilterNet。
+# Context: voice_processing_controls
+voice-voice-processing-controls-input-level = 输入电平：{ $level } dBFS
+# Context: voice_processing_controls
+voice-voice-processing-controls-automatic = 自动
+# Context: voice_processing_controls
+voice-voice-processing-controls-uses-deepfilternet = 使用 DeepFilterNet；当此设备过于繁忙时使用 RNNoise。
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-low = 低
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-moderate = 中
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-high = 高
+# Context: voice_processing_controls
+voice-voice-processing-controls-strength-very-high = 非常高
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality = 麦克风质量
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-help = 通话中其他人从你的麦克风听到的内容。立即生效。
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard = Discord 标准
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-discord-standard-help = 声道比特率（除非服务器提高，否则为 64 kb/s），并恢复丢失的数据包。与 Discord 应用类似；最适合 Wi-Fi 或移动网络。
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum = 最大
+# Context: voice_processing_controls
+voice-voice-processing-controls-microphone-quality-maximum-help = 510 kb/s 立体声，说话时上传约 0.5 Mb/s，不恢复丢失。适合稳定有线连接上的音乐或乐器。
 # Context: voice_settings_content
 # Context: voice_settings_content
 voice-voice-settings-content-camera = 摄像头
@@ -4522,6 +4563,53 @@ voice-voice-settings-popup-all-voice-settings = 所有语音设置
 voice-voice-settings-popup-input = 输入
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = 输出
+
+# Context: audio_panel
+voice-audio-panel-title = Buu 的音频面板
+# Context: audio_panel
+voice-audio-panel-subtitle = 此设备上的麦克风和编码器。更改会立即生效。
+# Context: audio_panel
+voice-audio-panel-microphone-boost = 麦克风增强
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = 在硬限幅器之前增加增益，让较高的设置保持在全量程内而不失真。请使用耳机。
+# Context: audio_panel
+voice-audio-panel-bitrate = 比特率
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Opus 比特率的上限。
+# Context: audio_panel
+voice-audio-panel-complexity = 复杂度
+# Context: audio_panel
+voice-audio-panel-complexity-help = Opus 编码强度：10 为最佳质量，数值越低越节省 CPU。
+# Context: audio_panel
+voice-audio-panel-packet-size = 数据包大小
+# Context: audio_panel
+voice-audio-panel-packet-size-help = 较长的数据包可降低开销并增加延迟。
+# Context: audio_panel
+voice-audio-panel-channels = 声道
+# Context: audio_panel
+voice-audio-panel-channels-help = 即使麦克风为立体声，也只发送一个声道。
+# Context: audio_panel
+voice-audio-panel-force-mono = 强制单声道
+# Context: audio_panel
+voice-audio-panel-spatial = 空间（3D 立方体 / 8D）
+# Context: audio_panel
+voice-audio-panel-spatial-help = 将扬声器放在立方体中的任意位置，或让 8D 围绕听者旋转。左/右移动你的声音；高度和深度只会让它更远，绝不会更响。
+# Context: audio_panel
+voice-audio-panel-mode-8d = 8D 模式
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = 让我的声音围绕听者旋转。
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = 每圈秒数
+# Context: audio_panel
+voice-audio-panel-height = 高度（地板 – 天花板）
+# Context: audio_panel
+voice-audio-panel-you = 你
+# Context: audio_panel
+voice-audio-panel-reset = 重置
+# Context: audio_panel
+voice-audio-panel-reset-all = 全部重置
+# Context: audio_panel
+voice-audio-panel-done = 完成
 
 ## Audited indirect UI labels
 audio-control-cancel = 取消

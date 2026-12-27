@@ -40,6 +40,9 @@ pub use presentation::{PlaybackFrame, Presentation, StereoFrame};
 
 /// 20 ms of 48 kHz mono PCM: the microphone processing path.
 pub type Frame = [f32; 960];
+/// Largest Opus packet the microphone sends or receives: three 20 ms frames at the 510 kb/s
+/// maximum. A 60 ms packet at that rate is 3,825 bytes.
+pub(crate) const MAX_OPUS_PACKET: usize = 1_275 * 3;
 /// One processed microphone frame on its way to the encoder. Mono capture repeats each sample
 /// on both channels and leaves `stereo` unset, so the encoder can still send it as mono.
 #[derive(Clone, Copy)]
@@ -116,5 +119,4 @@ mod test_mls;
 
 // Exercise the exact vendored SHAKE adapter, without enabling unused HPKE backends.
 #[cfg(test)]
-#[path = "../../../vendor/hpke-rs/src/serein_sha3.rs"]
 mod hpke_sha3;
