@@ -133,7 +133,7 @@ terms. The full GPL text is `extensions/licenses/Equicord-GPL-3.0.txt`, and each
 records its safe adaptations. No Equicord JavaScript monkey patches or remote downloads are bundled.
 The ports are separately distributed WebAssembly packages rather than linked host dependencies.
 
-Original Serein code is MIT OR Apache-2.0. Dependencies retain their own copyrights and licenses. The full resolved host dependency/license inventory is in [docs/dependency-versions.md](docs/dependency-versions.md), derived from Cargo metadata. Cargo.lock includes target-specific packages too; final distributors must ship the license texts/notices for the exact binaries they build.
+Original Serein code is MIT OR Apache-2.0. Dependencies retain their own copyrights and licenses. The resolved dependency set and per-package license expressions are pinned by `Cargo.lock` and each crate's manifest; `cargo xtask licenses` checks them against `deny.toml`. Cargo.lock includes target-specific packages too; final distributors must ship the license texts/notices for the exact binaries they build.
 
 `cargo xtask licenses` enforces the declared-license policy in `deny.toml` with pinned
 cargo-deny 0.20.2, offline against locked sources for all features/platforms (including vendored
@@ -156,7 +156,7 @@ Its unmodified registry-release license is retained at
 checksum. The macro generates existing ICU lifetime bindings during compilation;
 its compiler implementation is not a runtime component of Serein.
 
-Core components include egui/eframe/wgpu (MIT OR Apache-2.0), Tokio (MIT), serde (MIT OR Apache-2.0), wreq and wreq-util (Apache-2.0, pinned upstream git revisions) over btls/tokio-btls/btls-sys (Apache-2.0, MIT OR Apache-2.0, MIT) with statically linked BoringSSL (its composite license is retained at `assets/licenses/dependencies/boringssl-LICENSE`), the Chromium Root Store via chromium-roots (BSD-3-Clause), tokio-tungstenite/tungstenite (MIT OR Apache-2.0 / MIT), Wry (MIT OR Apache-2.0), qrcodegen (MIT), keyring (MIT OR Apache-2.0), and rusqlite (MIT) with SQLite (public domain). Consult the resolved inventory for precise expressions and native transitive dependencies, including BoringSSL notices, Unicode data, and egui’s font licenses.
+Core components include egui/eframe/wgpu (MIT OR Apache-2.0), Tokio (MIT), serde (MIT OR Apache-2.0), wreq and wreq-util (Apache-2.0, pinned upstream git revisions) over btls/tokio-btls/btls-sys (Apache-2.0, MIT OR Apache-2.0, MIT) with statically linked BoringSSL (its composite license is retained at `assets/licenses/dependencies/boringssl-LICENSE`), the Chromium Root Store via chromium-roots (BSD-3-Clause), tokio-tungstenite/tungstenite (MIT OR Apache-2.0 / MIT), Wry (MIT OR Apache-2.0), qrcodegen (MIT), keyring (MIT OR Apache-2.0), and rusqlite (MIT) with SQLite (public domain). `Cargo.lock` and the pinned manifests give the precise expressions and native transitive dependencies, including BoringSSL notices, Unicode data, and egui’s font licenses.
 
 System frameworks and runtimes (Metal, WebKit/WKWebView, WebView2, GTK/WebKitGTK, OS credential stores) are supplied under their vendors’ terms and are not relicensed here. Text-mode packages contain no libdave, Opus, camera, or microphone implementation. No Discord logos, proprietary fonts, official client binaries/source, or emoji collection are redistributed. Abaddon and Discord Userdoccers were consulted as protocol evidence; no implementation source was copied.
 
@@ -178,7 +178,7 @@ The initial packaging command stages original licenses and this inventory notice
 
 Native Save As uses rfd 0.17.2 (MIT) and its pollster 0.4.0 dependency (MIT OR Apache-2.0). Their unmodified license texts are in `assets/licenses/files` and are staged in `licenses/files` in both package variants.
 
-Single-file upload streaming enables existing reqwest's `stream` feature and Tokio's `fs` feature. The native dependency addition is **tokio-util 0.7.19** (MIT, Tokio Contributors); its unmodified registry `LICENSE` is included as `assets/licenses/files/tokio-util-LICENSE-MIT` and staged in both package variants. Existing futures-util remains MIT OR Apache-2.0. Cargo.lock also gains wasm-streams 0.5.0 through reqwest's wasm-only target declaration; it is not selected by these native builds. See the dated addendum in [the dependency inventory](docs/dependency-versions.md).
+Single-file upload streaming enables existing reqwest's `stream` feature and Tokio's `fs` feature. The native dependency addition is **tokio-util 0.7.19** (MIT, Tokio Contributors); its unmodified registry `LICENSE` is included as `assets/licenses/files/tokio-util-LICENSE-MIT` and staged in both package variants. Existing futures-util remains MIT OR Apache-2.0. Cargo.lock also gains wasm-streams 0.5.0 through reqwest's wasm-only target declaration; it is not selected by these native builds.
 
 Twemoji 17.0.3 graphics © Twitter, Inc. and other contributors are licensed under **CC BY 4.0**, separately from Serein code. Source: https://github.com/jdecked/twemoji/tree/v17.0.3. The bundled images are resized and packed into an atlas; see [assets/twemoji/README.md](assets/twemoji/README.md) for provenance and modifications. The full license is `assets/twemoji/LICENSE-GRAPHICS`, staged in both packages as `licenses/Twemoji-CC-BY-4.0.txt`. No Twemoji JavaScript is bundled.
 
@@ -212,8 +212,7 @@ Xiph RNNoise, with the built-in model (BSD-3-Clause). Its original COPYING is
 New support crates are easyfft 0.4.2, anymap3 1.1.0, array-init 2.1.0,
 generic_singleton 0.5.3, primal-check 0.3.4, realfft 3.5.0, rustfft 6.4.1,
 strength_reduce 0.2.4 and transpose 0.2.3. Their license declarations and retained
-texts/notices are recorded in docs/dependency-versions.md and
-assets/licenses/voice/PROVENANCE.md and staged by the existing voice packager.
+texts/notices are recorded in assets/licenses/voice/PROVENANCE.md and staged by the existing voice packager.
 
 The optional DeepFilterNet microphone suppressor is `crates/deepfilternet`, Serein's Rust
 port of the real-time path of **DeepFilterNet** (MIT OR Apache-2.0, Hendrik Schröter and
@@ -298,9 +297,7 @@ with ab_glyph 0.2.32 / ab_glyph_rasterizer 0.1.10 / owned_ttf_parser 0.25.1
 (Apache-2.0), ttf-parser 0.25.1 (MIT OR Apache-2.0), arrayref 0.3.9
 (BSD-2-Clause), strict-num 0.1.1 (MIT), and tiny-skia / tiny-skia-path 0.11.4
 (BSD-3-Clause). Its embedded Cantarell fallback font is SIL OFL 1.1.
-Their notices and license texts are retained in
-[the Adwaita dependency notices](assets/licenses/dependencies/wayland-adwaita-LICENSES.txt)
-and copied by the existing dependency-notice packaging step.
+Their declared licenses are covered by the release-hardening gate above; per-artifact notice texts for these Linux-only crates are not bundled yet.
 
 Linux screen sharing reuses the already locked **gstreamer 0.25.3**,
 **gstreamer-app 0.25.2**, **gstreamer-video 0.25.3** Rust bindings
