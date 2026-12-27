@@ -4375,6 +4375,53 @@ voice-voice-settings-popup-input = 入力
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = 出力
 
+# Context: audio_panel
+voice-audio-panel-title = Buuのオーディオパネル
+# Context: audio_panel
+voice-audio-panel-subtitle = このデバイスのマイクとエンコーダーです。変更はすぐに反映されます。
+# Context: audio_panel
+voice-audio-panel-microphone-boost = マイクブースト
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = ブリックウォールリミッターの前段で追加ゲインをかけ、大きな設定でも歪まずにフルスケール内に収めます。ヘッドホンを使用してください。
+# Context: audio_panel
+voice-audio-panel-bitrate = ビットレート
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Opusビットレートの上限。
+# Context: audio_panel
+voice-audio-panel-complexity = 複雑さ
+# Context: audio_panel
+voice-audio-panel-complexity-help = Opusのエンコード負荷：10が最高品質で、下げるとCPUを節約できます。
+# Context: audio_panel
+voice-audio-panel-packet-size = パケットサイズ
+# Context: audio_panel
+voice-audio-panel-packet-size-help = パケットを長くするとオーバーヘッドが減り、レイテンシが増えます。
+# Context: audio_panel
+voice-audio-panel-channels = チャンネル
+# Context: audio_panel
+voice-audio-panel-channels-help = マイクがステレオでも1チャンネルだけ送信します。
+# Context: audio_panel
+voice-audio-panel-force-mono = モノラルを強制
+# Context: audio_panel
+voice-audio-panel-spatial = 空間 (3Dキューブ / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = スピーカーをキューブ内の好きな位置に置くか、8Dでリスナーの周りを回転させます。左右で声の位置が動き、高さと奥行きは声を遠ざけるだけで、大きくなることはありません。
+# Context: audio_panel
+voice-audio-panel-mode-8d = 8Dモード
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = 声をリスナーの周りで回転させます。
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = 1回転の秒数
+# Context: audio_panel
+voice-audio-panel-height = 高さ（床 – 天井）
+# Context: audio_panel
+voice-audio-panel-you = あなた
+# Context: audio_panel
+voice-audio-panel-reset = リセット
+# Context: audio_panel
+voice-audio-panel-reset-all = すべてリセット
+# Context: audio_panel
+voice-audio-panel-done = 完了
+
 ## 監査済みの間接 UI ラベル
 audio-control-cancel = キャンセル
 audio-control-pause = 一時停止

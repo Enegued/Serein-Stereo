@@ -4562,6 +4562,53 @@ voice-voice-settings-popup-input = Input
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = Output
 
+# Context: audio_panel
+voice-audio-panel-title = Buu's Audio Panel
+# Context: audio_panel
+voice-audio-panel-subtitle = Your microphone and encoder, on this device. Changes apply at once.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = Microphone boost
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = Extra gain before a brick-wall limiter, so a loud setting stays within full scale instead of distorting. Use headphones.
+# Context: audio_panel
+voice-audio-panel-bitrate = Bitrate
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Upper limit on the Opus bitrate.
+# Context: audio_panel
+voice-audio-panel-complexity = Complexity
+# Context: audio_panel
+voice-audio-panel-complexity-help = Opus encoding effort: 10 is the best quality, lower saves CPU.
+# Context: audio_panel
+voice-audio-panel-packet-size = Packet size
+# Context: audio_panel
+voice-audio-panel-packet-size-help = Longer packets lower overhead and raise latency.
+# Context: audio_panel
+voice-audio-panel-channels = Channels
+# Context: audio_panel
+voice-audio-panel-channels-help = Send a single channel even when the microphone is stereo.
+# Context: audio_panel
+voice-audio-panel-force-mono = Force mono
+# Context: audio_panel
+voice-audio-panel-spatial = Spatial (3D cube / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = Place the speaker anywhere in the cube, or let 8D turn it around the listener. Left/right moves your voice; height and depth only pull it further away, never louder.
+# Context: audio_panel
+voice-audio-panel-mode-8d = 8D mode
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = Rotate my voice around the listener.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = Seconds per turn
+# Context: audio_panel
+voice-audio-panel-height = Height (floor – ceiling)
+# Context: audio_panel
+voice-audio-panel-you = You
+# Context: audio_panel
+voice-audio-panel-reset = Reset
+# Context: audio_panel
+voice-audio-panel-reset-all = Reset all
+# Context: audio_panel
+voice-audio-panel-done = Done
+
 ## Audited indirect UI labels
 audio-control-cancel = Cancel
 audio-control-pause = Pause

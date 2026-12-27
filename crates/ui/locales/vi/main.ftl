@@ -4560,6 +4560,53 @@ voice-voice-settings-popup-input = đầu vào
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = đầu ra
 
+# Context: audio_panel
+voice-audio-panel-title = Bảng âm thanh của Buu
+# Context: audio_panel
+voice-audio-panel-subtitle = Micrô và bộ mã hóa của bạn trên thiết bị này. Các thay đổi được áp dụng ngay.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = Tăng cường micrô
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = Độ lợi bổ sung trước bộ giới hạn vách cứng, để cài đặt lớn vẫn nằm trong toàn thang mà không bị méo. Hãy dùng tai nghe.
+# Context: audio_panel
+voice-audio-panel-bitrate = Tốc độ bit
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Giới hạn trên của tốc độ bit Opus.
+# Context: audio_panel
+voice-audio-panel-complexity = Độ phức tạp
+# Context: audio_panel
+voice-audio-panel-complexity-help = Nỗ lực mã hóa Opus: 10 là chất lượng tốt nhất, thấp hơn sẽ tiết kiệm CPU.
+# Context: audio_panel
+voice-audio-panel-packet-size = Kích thước gói
+# Context: audio_panel
+voice-audio-panel-packet-size-help = Gói dài hơn giảm chi phí phụ và tăng độ trễ.
+# Context: audio_panel
+voice-audio-panel-channels = Kênh
+# Context: audio_panel
+voice-audio-panel-channels-help = Gửi một kênh duy nhất ngay cả khi micrô là âm thanh nổi.
+# Context: audio_panel
+voice-audio-panel-force-mono = Buộc mono
+# Context: audio_panel
+voice-audio-panel-spatial = Không gian (khối 3D / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = Đặt loa ở bất kỳ đâu trong khối hoặc để 8D xoay nó quanh người nghe. Trái/phải di chuyển giọng nói của bạn; độ cao và độ sâu chỉ đẩy nó ra xa hơn, không bao giờ to hơn.
+# Context: audio_panel
+voice-audio-panel-mode-8d = Chế độ 8D
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = Xoay giọng nói của tôi quanh người nghe.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = Giây mỗi vòng
+# Context: audio_panel
+voice-audio-panel-height = Độ cao (sàn – trần)
+# Context: audio_panel
+voice-audio-panel-you = Bạn
+# Context: audio_panel
+voice-audio-panel-reset = Đặt lại
+# Context: audio_panel
+voice-audio-panel-reset-all = Đặt lại tất cả
+# Context: audio_panel
+voice-audio-panel-done = Xong
+
 ## Audited indirect UI labels
 audio-control-cancel = Hủy bỏ
 audio-control-pause = Tạm dừng

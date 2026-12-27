@@ -4523,6 +4523,53 @@ voice-voice-settings-popup-input = 输入
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = 输出
 
+# Context: audio_panel
+voice-audio-panel-title = Buu 的音频面板
+# Context: audio_panel
+voice-audio-panel-subtitle = 此设备上的麦克风和编码器。更改会立即生效。
+# Context: audio_panel
+voice-audio-panel-microphone-boost = 麦克风增强
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = 在硬限幅器之前增加增益，让较高的设置保持在全量程内而不失真。请使用耳机。
+# Context: audio_panel
+voice-audio-panel-bitrate = 比特率
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Opus 比特率的上限。
+# Context: audio_panel
+voice-audio-panel-complexity = 复杂度
+# Context: audio_panel
+voice-audio-panel-complexity-help = Opus 编码强度：10 为最佳质量，数值越低越节省 CPU。
+# Context: audio_panel
+voice-audio-panel-packet-size = 数据包大小
+# Context: audio_panel
+voice-audio-panel-packet-size-help = 较长的数据包可降低开销并增加延迟。
+# Context: audio_panel
+voice-audio-panel-channels = 声道
+# Context: audio_panel
+voice-audio-panel-channels-help = 即使麦克风为立体声，也只发送一个声道。
+# Context: audio_panel
+voice-audio-panel-force-mono = 强制单声道
+# Context: audio_panel
+voice-audio-panel-spatial = 空间（3D 立方体 / 8D）
+# Context: audio_panel
+voice-audio-panel-spatial-help = 将扬声器放在立方体中的任意位置，或让 8D 围绕听者旋转。左/右移动你的声音；高度和深度只会让它更远，绝不会更响。
+# Context: audio_panel
+voice-audio-panel-mode-8d = 8D 模式
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = 让我的声音围绕听者旋转。
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = 每圈秒数
+# Context: audio_panel
+voice-audio-panel-height = 高度（地板 – 天花板）
+# Context: audio_panel
+voice-audio-panel-you = 你
+# Context: audio_panel
+voice-audio-panel-reset = 重置
+# Context: audio_panel
+voice-audio-panel-reset-all = 全部重置
+# Context: audio_panel
+voice-audio-panel-done = 完成
+
 ## Audited indirect UI labels
 audio-control-cancel = 取消
 audio-control-pause = 暂停

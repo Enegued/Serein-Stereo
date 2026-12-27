@@ -4500,6 +4500,53 @@ voice-voice-settings-popup-input = Eingang
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = Ausgabe
 
+# Context: audio_panel
+voice-audio-panel-title = Buus Audio-Panel
+# Context: audio_panel
+voice-audio-panel-subtitle = Dein Mikrofon und Encoder auf diesem Gerät. Änderungen werden sofort übernommen.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = Mikrofonverstärkung
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = Zusätzliche Verstärkung vor einem Brickwall-Limiter, damit eine hohe Einstellung im Vollausschlag bleibt und nicht verzerrt. Verwende Kopfhörer.
+# Context: audio_panel
+voice-audio-panel-bitrate = Bitrate
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Obergrenze der Opus-Bitrate.
+# Context: audio_panel
+voice-audio-panel-complexity = Komplexität
+# Context: audio_panel
+voice-audio-panel-complexity-help = Opus-Kodieraufwand: 10 ist die beste Qualität, niedrigere Werte sparen CPU.
+# Context: audio_panel
+voice-audio-panel-packet-size = Paketgröße
+# Context: audio_panel
+voice-audio-panel-packet-size-help = Längere Pakete senken den Overhead und erhöhen die Latenz.
+# Context: audio_panel
+voice-audio-panel-channels = Kanäle
+# Context: audio_panel
+voice-audio-panel-channels-help = Auch bei einem Stereomikrofon nur einen Kanal senden.
+# Context: audio_panel
+voice-audio-panel-force-mono = Mono erzwingen
+# Context: audio_panel
+voice-audio-panel-spatial = Räumlich (3D-Würfel / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = Platziere den Lautsprecher beliebig im Würfel oder lass 8D ihn um den Hörer drehen. Links/rechts bewegt deine Stimme; Höhe und Tiefe rücken sie nur weiter weg, nie lauter.
+# Context: audio_panel
+voice-audio-panel-mode-8d = 8D-Modus
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = Meine Stimme um den Hörer drehen.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = Sekunden pro Umdrehung
+# Context: audio_panel
+voice-audio-panel-height = Höhe (Boden – Decke)
+# Context: audio_panel
+voice-audio-panel-you = Du
+# Context: audio_panel
+voice-audio-panel-reset = Zurücksetzen
+# Context: audio_panel
+voice-audio-panel-reset-all = Alles zurücksetzen
+# Context: audio_panel
+voice-audio-panel-done = Fertig
+
 ## Geprüfte indirekte UI-Beschriftungen
 audio-control-cancel = Abbrechen
 audio-control-pause = Pause

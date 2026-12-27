@@ -4379,6 +4379,53 @@ voice-voice-settings-popup-input = Wejście
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = Wyjście
 
+# Context: audio_panel
+voice-audio-panel-title = Panel audio Buu
+# Context: audio_panel
+voice-audio-panel-subtitle = Twój mikrofon i koder na tym urządzeniu. Zmiany są stosowane od razu.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = Wzmocnienie mikrofonu
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = Dodatkowe wzmocnienie przed limiterem szczytowym, aby głośne ustawienie mieściło się w pełnej skali bez zniekształceń. Użyj słuchawek.
+# Context: audio_panel
+voice-audio-panel-bitrate = Przepływność
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Górny limit przepływności Opus.
+# Context: audio_panel
+voice-audio-panel-complexity = Złożoność
+# Context: audio_panel
+voice-audio-panel-complexity-help = Nakład kodowania Opus: 10 to najlepsza jakość, niższe wartości oszczędzają CPU.
+# Context: audio_panel
+voice-audio-panel-packet-size = Rozmiar pakietu
+# Context: audio_panel
+voice-audio-panel-packet-size-help = Dłuższe pakiety zmniejszają narzut i zwiększają opóźnienie.
+# Context: audio_panel
+voice-audio-panel-channels = Kanały
+# Context: audio_panel
+voice-audio-panel-channels-help = Wysyłaj jeden kanał, nawet gdy mikrofon jest stereofoniczny.
+# Context: audio_panel
+voice-audio-panel-force-mono = Wymuś mono
+# Context: audio_panel
+voice-audio-panel-spatial = Przestrzenne (sześcian 3D / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = Umieść głośnik w dowolnym miejscu sześcianu lub pozwól trybowi 8D obracać go wokół słuchacza. Lewo/prawo przesuwa Twój głos; wysokość i głębokość tylko go oddalają, nigdy nie wzmacniają.
+# Context: audio_panel
+voice-audio-panel-mode-8d = Tryb 8D
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = Obracaj mój głos wokół słuchacza.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = Sekundy na obrót
+# Context: audio_panel
+voice-audio-panel-height = Wysokość (podłoga – sufit)
+# Context: audio_panel
+voice-audio-panel-you = Ty
+# Context: audio_panel
+voice-audio-panel-reset = Resetuj
+# Context: audio_panel
+voice-audio-panel-reset-all = Resetuj wszystko
+# Context: audio_panel
+voice-audio-panel-done = Gotowe
+
 ## Sprawdzone pośrednie etykiety interfejsu
 audio-control-cancel = Anuluj
 audio-control-pause = Wstrzymaj

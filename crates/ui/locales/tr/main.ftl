@@ -4494,6 +4494,53 @@ voice-voice-settings-popup-input = Giriş
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = Çıkış
 
+# Context: audio_panel
+voice-audio-panel-title = Buu'nun Ses Paneli
+# Context: audio_panel
+voice-audio-panel-subtitle = Bu cihazdaki mikrofonunuz ve kodlayıcınız. Değişiklikler hemen uygulanır.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = Mikrofon yükseltme
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = Sert bir limiterdan önce ek kazanç; böylece yüksek bir ayar bozulmadan tam ölçek içinde kalır. Kulaklık kullanın.
+# Context: audio_panel
+voice-audio-panel-bitrate = Bit hızı
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Opus bit hızı için üst sınır.
+# Context: audio_panel
+voice-audio-panel-complexity = Karmaşıklık
+# Context: audio_panel
+voice-audio-panel-complexity-help = Opus kodlama çabası: 10 en iyi kalitedir, daha düşük değerler CPU tasarrufu sağlar.
+# Context: audio_panel
+voice-audio-panel-packet-size = Paket boyutu
+# Context: audio_panel
+voice-audio-panel-packet-size-help = Daha uzun paketler ek yükü azaltır ve gecikmeyi artırır.
+# Context: audio_panel
+voice-audio-panel-channels = Kanallar
+# Context: audio_panel
+voice-audio-panel-channels-help = Mikrofon stereo olsa bile tek kanal gönder.
+# Context: audio_panel
+voice-audio-panel-force-mono = Monoyu zorla
+# Context: audio_panel
+voice-audio-panel-spatial = Uzamsal (3B küp / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = Hoparlörü küpte herhangi bir yere yerleştirin veya 8D'nin dinleyicinin etrafında döndürmesine izin verin. Sol/sağ sesinizi hareket ettirir; yükseklik ve derinlik yalnızca uzaklaştırır, asla daha yüksek yapmaz.
+# Context: audio_panel
+voice-audio-panel-mode-8d = 8D modu
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = Sesimi dinleyicinin etrafında döndür.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = Tur başına saniye
+# Context: audio_panel
+voice-audio-panel-height = Yükseklik (zemin – tavan)
+# Context: audio_panel
+voice-audio-panel-you = Sen
+# Context: audio_panel
+voice-audio-panel-reset = Sıfırla
+# Context: audio_panel
+voice-audio-panel-reset-all = Tümünü sıfırla
+# Context: audio_panel
+voice-audio-panel-done = Tamam
+
 ## Denetlenen dolaylı arayüz etiketleri
 audio-control-cancel = İptal
 audio-control-pause = Duraklat

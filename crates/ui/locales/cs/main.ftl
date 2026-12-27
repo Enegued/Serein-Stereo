@@ -4514,6 +4514,53 @@ voice-voice-settings-popup-input = Vstup
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = Výstup
 
+# Context: audio_panel
+voice-audio-panel-title = Buuův audio panel
+# Context: audio_panel
+voice-audio-panel-subtitle = Váš mikrofon a kodér na tomto zařízení. Změny se projeví okamžitě.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = Zesílení mikrofonu
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = Dodatečné zesílení před limiterem s pevným stropem, aby hlasité nastavení zůstalo v plném rozsahu bez zkreslení. Použijte sluchátka.
+# Context: audio_panel
+voice-audio-panel-bitrate = Přenosová rychlost
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Horní limit přenosové rychlosti Opus.
+# Context: audio_panel
+voice-audio-panel-complexity = Složitost
+# Context: audio_panel
+voice-audio-panel-complexity-help = Náročnost kódování Opus: 10 je nejlepší kvalita, nižší hodnoty šetří CPU.
+# Context: audio_panel
+voice-audio-panel-packet-size = Velikost paketu
+# Context: audio_panel
+voice-audio-panel-packet-size-help = Delší pakety snižují režii a zvyšují latenci.
+# Context: audio_panel
+voice-audio-panel-channels = Kanály
+# Context: audio_panel
+voice-audio-panel-channels-help = Odesílat jeden kanál, i když je mikrofon stereo.
+# Context: audio_panel
+voice-audio-panel-force-mono = Vynutit mono
+# Context: audio_panel
+voice-audio-panel-spatial = Prostorové (3D krychle / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = Umístěte reproduktor kamkoli do krychle nebo nechte 8D, aby se otáčel kolem posluchače. Vlevo/vpravo hýbe vaším hlasem; výška a hloubka ho jen vzdalují, nikdy nezesilují.
+# Context: audio_panel
+voice-audio-panel-mode-8d = Režim 8D
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = Otáčet můj hlas kolem posluchače.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = Sekundy na otáčku
+# Context: audio_panel
+voice-audio-panel-height = Výška (podlaha – strop)
+# Context: audio_panel
+voice-audio-panel-you = Vy
+# Context: audio_panel
+voice-audio-panel-reset = Obnovit
+# Context: audio_panel
+voice-audio-panel-reset-all = Obnovit vše
+# Context: audio_panel
+voice-audio-panel-done = Hotovo
+
 ## Zkontrolované nepřímé popisky rozhraní
 audio-control-cancel = Zrušit
 audio-control-pause = Pozastavit

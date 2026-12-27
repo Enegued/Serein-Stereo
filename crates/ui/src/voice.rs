@@ -3604,18 +3604,16 @@ impl MessagingUi {
 		use model::voice_settings::{AudioPanel, FrameSize, MAX_MIC_GAIN_CENTIDB};
 		let defaults = AudioPanel::default();
 		let mut panel = self.voice_audio_panel;
-		let response = crate::dialog::Dialog::new("buus-audio-panel", "Buu's Audio Panel")
-			.subtitle("Your microphone and encoder, on this device. Changes apply at once.")
+		let title = crate::i18n::translate("voice-audio-panel-title");
+		let response = crate::dialog::Dialog::new("buus-audio-panel", title)
+			.subtitle(crate::i18n::translate("voice-audio-panel-subtitle"))
 			.width(440.0)
 			.show(ctx, |d| {
 				d.content(|ui| {
 					reset_section(
 						ui,
-						"Microphone boost",
-						Some(
-							"Extra gain before a brick-wall limiter, so a loud setting stays within \
-							 full scale instead of distorting. Use headphones.",
-						),
+						"voice-audio-panel-microphone-boost",
+						Some("voice-audio-panel-microphone-boost-help"),
 						panel.mic_gain_centidb != defaults.mic_gain_centidb,
 						|| panel.mic_gain_centidb = defaults.mic_gain_centidb,
 					);
@@ -3634,8 +3632,8 @@ impl MessagingUi {
 					design::card_divider(ui);
 					reset_section(
 						ui,
-						"Bitrate",
-						Some("Upper limit on the Opus bitrate."),
+						"voice-audio-panel-bitrate",
+						Some("voice-audio-panel-bitrate-help"),
 						panel.bitrate != defaults.bitrate,
 						|| panel.bitrate = defaults.bitrate,
 					);
@@ -3647,8 +3645,8 @@ impl MessagingUi {
 					design::card_divider(ui);
 					reset_section(
 						ui,
-						"Complexity",
-						Some("Opus encoding effort: 10 is the best quality, lower saves CPU."),
+						"voice-audio-panel-complexity",
+						Some("voice-audio-panel-complexity-help"),
 						panel.complexity != defaults.complexity,
 						|| panel.complexity = defaults.complexity,
 					);
@@ -3660,8 +3658,8 @@ impl MessagingUi {
 					design::card_divider(ui);
 					reset_section(
 						ui,
-						"Packet size",
-						Some("Longer packets lower overhead and raise latency."),
+						"voice-audio-panel-packet-size",
+						Some("voice-audio-panel-packet-size-help"),
 						panel.frame != defaults.frame,
 						|| panel.frame = defaults.frame,
 					);
@@ -3680,25 +3678,22 @@ impl MessagingUi {
 					design::card_divider(ui);
 					reset_section(
 						ui,
-						"Channels",
-						Some("Send a single channel even when the microphone is stereo."),
+						"voice-audio-panel-channels",
+						Some("voice-audio-panel-channels-help"),
 						panel.mono != defaults.mono,
 						|| panel.mono = defaults.mono,
 					);
 					let mut mono = panel.mono;
-					if design::switch(ui, "Force mono", None, &mut mono).changed() {
+					if design::switch(ui, "voice-audio-panel-force-mono", None, &mut mono).changed()
+					{
 						panel.mono = mono;
 					}
 
 					design::card_divider(ui);
 					reset_section(
 						ui,
-						"Spatial (3D cube / 8D)",
-						Some(
-							"Place the speaker anywhere in the cube, or let 8D turn it around the \
-							 listener. Left/right moves your voice; height and depth only pull it \
-							 further away, never louder.",
-						),
+						"voice-audio-panel-spatial",
+						Some("voice-audio-panel-spatial-help"),
 						panel.pan_x_centi != defaults.pan_x_centi
 							|| panel.pan_y_centi != defaults.pan_y_centi
 							|| panel.pan_z_centi != defaults.pan_z_centi
@@ -3715,8 +3710,8 @@ impl MessagingUi {
 					let mut eight_d = panel.spatial_8d;
 					if design::switch(
 						ui,
-						"8D mode",
-						Some("Rotate my voice around the listener."),
+						"voice-audio-panel-mode-8d",
+						Some("voice-audio-panel-mode-8d-help"),
 						&mut eight_d,
 					)
 					.changed()
@@ -3725,9 +3720,11 @@ impl MessagingUi {
 					}
 					if panel.spatial_8d {
 						ui.add(egui::Label::new(
-							RichText::new("Seconds per turn")
-								.size(13.0)
-								.color(design::palette(ui).muted),
+							RichText::new(crate::i18n::translate(
+								"voice-audio-panel-seconds-per-turn",
+							))
+							.size(13.0)
+							.color(design::palette(ui).muted),
 						));
 						let mut secs = f32::from(panel.rotate_decisec) / 10.0;
 						if design::slider(ui, &mut secs, 2.0..=60.0, " s").changed() {
@@ -3738,12 +3735,22 @@ impl MessagingUi {
 					}
 				});
 				d.footer(|ui| {
-					if crate::dialog::action(ui, "Reset all", crate::dialog::Action::Outline)
-						.clicked()
+					if crate::dialog::action(
+						ui,
+						"voice-audio-panel-reset-all",
+						crate::dialog::Action::Outline,
+					)
+					.clicked()
 					{
 						panel = AudioPanel::default();
 					}
-					if crate::dialog::action(ui, "Done", crate::dialog::Action::Primary).clicked() {
+					if crate::dialog::action(
+						ui,
+						"voice-audio-panel-done",
+						crate::dialog::Action::Primary,
+					)
+					.clicked()
+					{
 						self.voice_audio_panel_open = false;
 					}
 				});
@@ -5674,7 +5681,10 @@ fn reset_section(
 		design::section(ui, title, None);
 		ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
 			if ui
-				.add_enabled(changed, egui::Button::new("Reset").small())
+				.add_enabled(
+					changed,
+					egui::Button::new(crate::i18n::translate("voice-audio-panel-reset")).small(),
+				)
 				.clicked()
 			{
 				reset();
@@ -5767,7 +5777,7 @@ fn audio_cube(ui: &mut egui::Ui, panel: &mut model::voice_settings::AudioPanel) 
 	painter.text(
 		you + vec2(0.0, 12.0),
 		Align2::CENTER_TOP,
-		"You",
+		crate::i18n::translate("voice-audio-panel-you"),
 		FontId::proportional(10.0),
 		colors.muted,
 	);
@@ -5797,7 +5807,7 @@ fn audio_cube(ui: &mut egui::Ui, panel: &mut model::voice_settings::AudioPanel) 
 	// Height slider for the third axis.
 	ui.add_space(2.0);
 	ui.add(egui::Label::new(
-		RichText::new("Height (floor \u{2013} ceiling)")
+		RichText::new(crate::i18n::translate("voice-audio-panel-height"))
 			.size(13.0)
 			.color(colors.muted),
 	));

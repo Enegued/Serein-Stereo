@@ -4451,6 +4451,53 @@ voice-voice-settings-popup-input = 입력
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = 출력
 
+# Context: audio_panel
+voice-audio-panel-title = Buu의 오디오 패널
+# Context: audio_panel
+voice-audio-panel-subtitle = 이 기기의 마이크와 인코더입니다. 변경 사항은 즉시 적용됩니다.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = 마이크 부스트
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = 브릭월 리미터 앞의 추가 이득으로, 높은 설정에서도 왜곡 없이 풀 스케일 안에 머뭅니다. 헤드폰을 사용하세요.
+# Context: audio_panel
+voice-audio-panel-bitrate = 비트레이트
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Opus 비트레이트 상한.
+# Context: audio_panel
+voice-audio-panel-complexity = 복잡도
+# Context: audio_panel
+voice-audio-panel-complexity-help = Opus 인코딩 노력: 10이 최고 품질이며, 낮출수록 CPU를 절약합니다.
+# Context: audio_panel
+voice-audio-panel-packet-size = 패킷 크기
+# Context: audio_panel
+voice-audio-panel-packet-size-help = 패킷이 길수록 오버헤드가 줄고 지연 시간이 늘어납니다.
+# Context: audio_panel
+voice-audio-panel-channels = 채널
+# Context: audio_panel
+voice-audio-panel-channels-help = 마이크가 스테레오여도 단일 채널만 전송합니다.
+# Context: audio_panel
+voice-audio-panel-force-mono = 모노 강제
+# Context: audio_panel
+voice-audio-panel-spatial = 공간 (3D 큐브 / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = 스피커를 큐브 어디에든 배치하거나 8D로 청취자 주위를 회전하게 합니다. 좌/우는 목소리를 움직이고, 높이와 깊이는 목소리를 멀어지게 할 뿐 더 크게 하지 않습니다.
+# Context: audio_panel
+voice-audio-panel-mode-8d = 8D 모드
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = 목소리를 청취자 주위로 회전시킵니다.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = 회전당 초
+# Context: audio_panel
+voice-audio-panel-height = 높이 (바닥 – 천장)
+# Context: audio_panel
+voice-audio-panel-you = 나
+# Context: audio_panel
+voice-audio-panel-reset = 초기화
+# Context: audio_panel
+voice-audio-panel-reset-all = 모두 초기화
+# Context: audio_panel
+voice-audio-panel-done = 완료
+
 ## Audited indirect UI labels
 audio-control-cancel = 취소
 audio-control-pause = 일시 중지

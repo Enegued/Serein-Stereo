@@ -4533,6 +4533,53 @@ voice-voice-settings-popup-input = Ввод
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = Вывод
 
+# Context: audio_panel
+voice-audio-panel-title = Аудиопанель Buu
+# Context: audio_panel
+voice-audio-panel-subtitle = Ваш микрофон и кодировщик на этом устройстве. Изменения применяются сразу.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = Усиление микрофона
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = Дополнительное усиление перед лимитером с жёстким потолком, чтобы громкая настройка оставалась в пределах полной шкалы без искажений. Используйте наушники.
+# Context: audio_panel
+voice-audio-panel-bitrate = Битрейт
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Верхний предел битрейта Opus.
+# Context: audio_panel
+voice-audio-panel-complexity = Сложность
+# Context: audio_panel
+voice-audio-panel-complexity-help = Усилия кодирования Opus: 10 — лучшее качество, меньшие значения экономят ЦП.
+# Context: audio_panel
+voice-audio-panel-packet-size = Размер пакета
+# Context: audio_panel
+voice-audio-panel-packet-size-help = Более длинные пакеты снижают накладные расходы и повышают задержку.
+# Context: audio_panel
+voice-audio-panel-channels = Каналы
+# Context: audio_panel
+voice-audio-panel-channels-help = Отправлять один канал, даже если микрофон стереофонический.
+# Context: audio_panel
+voice-audio-panel-force-mono = Принудительно моно
+# Context: audio_panel
+voice-audio-panel-spatial = Пространственное (3D-куб / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = Разместите динамик в любом месте куба или позвольте режиму 8D вращать его вокруг слушателя. Влево/вправо перемещает ваш голос; высота и глубина только отдаляют его, но никогда не делают громче.
+# Context: audio_panel
+voice-audio-panel-mode-8d = Режим 8D
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = Вращать мой голос вокруг слушателя.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = Секунд на оборот
+# Context: audio_panel
+voice-audio-panel-height = Высота (пол – потолок)
+# Context: audio_panel
+voice-audio-panel-you = Вы
+# Context: audio_panel
+voice-audio-panel-reset = Сбросить
+# Context: audio_panel
+voice-audio-panel-reset-all = Сбросить всё
+# Context: audio_panel
+voice-audio-panel-done = Готово
+
 ## Проверенные косвенные подписи интерфейса
 audio-control-cancel = Отмена
 audio-control-pause = Пауза

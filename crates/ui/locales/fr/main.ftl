@@ -4500,6 +4500,53 @@ voice-voice-settings-popup-input = Saisir
 # Context: voice_settings_popup
 voice-voice-settings-popup-output = Sortir
 
+# Context: audio_panel
+voice-audio-panel-title = Panneau audio de Buu
+# Context: audio_panel
+voice-audio-panel-subtitle = Votre microphone et l'encodeur, sur cet appareil. Les modifications s'appliquent immédiatement.
+# Context: audio_panel
+voice-audio-panel-microphone-boost = Amplification du microphone
+# Context: audio_panel
+voice-audio-panel-microphone-boost-help = Gain supplémentaire avant un limiteur à seuil fixe, pour qu'un réglage fort reste dans la plage complète sans distorsion. Utilisez un casque.
+# Context: audio_panel
+voice-audio-panel-bitrate = Débit binaire
+# Context: audio_panel
+voice-audio-panel-bitrate-help = Limite supérieure du débit binaire Opus.
+# Context: audio_panel
+voice-audio-panel-complexity = Complexité
+# Context: audio_panel
+voice-audio-panel-complexity-help = Effort d'encodage Opus : 10 offre la meilleure qualité, une valeur plus basse économise du CPU.
+# Context: audio_panel
+voice-audio-panel-packet-size = Taille des paquets
+# Context: audio_panel
+voice-audio-panel-packet-size-help = Des paquets plus longs réduisent les surcoûts et augmentent la latence.
+# Context: audio_panel
+voice-audio-panel-channels = Canaux
+# Context: audio_panel
+voice-audio-panel-channels-help = Envoyer un seul canal même lorsque le microphone est stéréo.
+# Context: audio_panel
+voice-audio-panel-force-mono = Forcer le mono
+# Context: audio_panel
+voice-audio-panel-spatial = Spatial (cube 3D / 8D)
+# Context: audio_panel
+voice-audio-panel-spatial-help = Placez le haut-parleur n'importe où dans le cube, ou laissez le mode 8D le faire tourner autour de l'auditeur. Gauche/droite déplace votre voix ; la hauteur et la profondeur ne font que l'éloigner, jamais l'amplifier.
+# Context: audio_panel
+voice-audio-panel-mode-8d = Mode 8D
+# Context: audio_panel
+voice-audio-panel-mode-8d-help = Faire tourner ma voix autour de l'auditeur.
+# Context: audio_panel
+voice-audio-panel-seconds-per-turn = Secondes par tour
+# Context: audio_panel
+voice-audio-panel-height = Hauteur (plancher – plafond)
+# Context: audio_panel
+voice-audio-panel-you = Vous
+# Context: audio_panel
+voice-audio-panel-reset = Réinitialiser
+# Context: audio_panel
+voice-audio-panel-reset-all = Tout réinitialiser
+# Context: audio_panel
+voice-audio-panel-done = Terminé
+
 ## Libellés indirects de l’interface vérifiés
 audio-control-cancel = Annuler
 audio-control-pause = Pause
