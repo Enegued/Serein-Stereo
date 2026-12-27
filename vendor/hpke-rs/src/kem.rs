@@ -1,6 +1,4 @@
-#[path = "serein_sha3.rs"]
-mod serein_sha3;
-use serein_sha3::shake256;
+use crate::serein_sha3::shake256;
 
 use alloc::{vec, vec::Vec};
 
