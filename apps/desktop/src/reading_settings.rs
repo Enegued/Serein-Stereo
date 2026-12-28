@@ -160,6 +160,7 @@ mod tests {
 					scroll_speed_percent: 100,
 					hide_media_links: true,
 					confirm_external_links: true,
+					keep_deleted_messages: false,
 				}))
 				.is_none()
 		);

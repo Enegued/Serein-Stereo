@@ -166,6 +166,13 @@ impl MessagingUi {
 				&mut value.compact_messages,
 			);
 			design::card_divider(ui);
+			design::switch(
+				ui,
+				"reading-chat-reading-settings-keep-deleted-messages",
+				Some("reading-chat-reading-settings-keep-deleted-messages-description"),
+				&mut value.keep_deleted_messages,
+			);
+			design::card_divider(ui);
 			// Appearance › Server tags hides tags everywhere; this switch then shows that it is off.
 			let hidden_everywhere = self.cosmetics.hide_clan_tags;
 			ui.add_enabled_ui(!hidden_everywhere, |ui| {
@@ -259,6 +266,7 @@ impl MessagingUi {
 			self.hide_ignored_messages = false;
 			self.hide_chat_server_tags = false;
 			value.compact_messages = defaults.compact_messages;
+			value.keep_deleted_messages = defaults.keep_deleted_messages;
 			value.double_click_reaction_enabled = defaults.double_click_reaction_enabled;
 			value.double_click_reaction = defaults.double_click_reaction;
 			value.confirm_external_links = defaults.confirm_external_links;
@@ -387,6 +395,7 @@ mod tests {
 			scroll_speed_percent: 100,
 			hide_media_links: true,
 			confirm_external_links: true,
+			keep_deleted_messages: false,
 		};
 		view.apply_reading_preferences(&ctx, custom);
 		for _ in 0..3 {

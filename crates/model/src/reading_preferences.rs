@@ -46,6 +46,9 @@ pub struct ReadingPreferences {
 	pub scroll_speed_percent: u16,
 	pub hide_media_links: bool,
 	pub confirm_external_links: bool,
+	/// Keep deleted messages in session memory so their content, attachments and embeds
+	/// stay visible until the client restarts. Device-local and off by default.
+	pub keep_deleted_messages: bool,
 }
 impl Default for ReadingPreferences {
 	fn default() -> Self {
@@ -62,6 +65,7 @@ impl Default for ReadingPreferences {
 			scroll_speed_percent: 100,
 			hide_media_links: true,
 			confirm_external_links: true,
+			keep_deleted_messages: false,
 		}
 	}
 }
@@ -93,6 +97,7 @@ mod tests {
 		assert_eq!(defaults.zoom_percent, 100);
 		assert_eq!(defaults.sidebar_width, 236);
 		assert!(defaults.show_members && defaults.smooth_scrolling && defaults.is_valid());
+		assert!(!defaults.keep_deleted_messages);
 		for zoom_percent in [0, 49, 50, 79, 80, 150, 151, u16::MAX] {
 			for sidebar_width in [0, 189, 190, 360, 361, u16::MAX] {
 				for show_members in [false, true] {
@@ -109,6 +114,7 @@ mod tests {
 						scroll_speed_percent: 100,
 						hide_media_links: true,
 						confirm_external_links: true,
+						keep_deleted_messages: false,
 					};
 					assert_eq!(
 						preferences.is_valid(),

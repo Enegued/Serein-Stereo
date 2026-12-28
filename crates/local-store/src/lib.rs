@@ -717,6 +717,12 @@ impl LocalStore {
 		if !has_compact_messages {
 			transaction.execute_batch("ALTER TABLE reading_preferences ADD COLUMN compact_messages INTEGER NOT NULL DEFAULT 0 CHECK(typeof(compact_messages)='integer' AND compact_messages IN (0,1));")?;
 		}
+		let has_keep_deleted_messages: bool = transaction.query_row(
+			"SELECT EXISTS(SELECT 1 FROM pragma_table_info('reading_preferences') WHERE name='keep_deleted_messages')", [], |row| row.get(0),
+		)?;
+		if !has_keep_deleted_messages {
+			transaction.execute_batch("ALTER TABLE reading_preferences ADD COLUMN keep_deleted_messages INTEGER NOT NULL DEFAULT 0 CHECK(typeof(keep_deleted_messages)='integer' AND keep_deleted_messages IN (0,1));")?;
+		}
 		if version < 26 {
 			// SQLite cannot alter a CHECK constraint. Preserve all fixed-size settings
 			// in the same transaction that upgrades the schema.
@@ -731,8 +737,9 @@ impl LocalStore {
 				smooth_scrolling INTEGER NOT NULL DEFAULT 1 CHECK(typeof(smooth_scrolling)='integer' AND smooth_scrolling IN (0,1)),
 				scroll_speed_percent INTEGER NOT NULL DEFAULT 100 CHECK(typeof(scroll_speed_percent)='integer' AND scroll_speed_percent BETWEEN 25 AND 300),
 				show_members_dms INTEGER NOT NULL DEFAULT 1 CHECK(typeof(show_members_dms)='integer' AND show_members_dms IN (0,1)),
-				compact_messages INTEGER NOT NULL DEFAULT 0 CHECK(typeof(compact_messages)='integer' AND compact_messages IN (0,1))
-			); INSERT INTO reading_preferences_zoom SELECT singleton,zoom_percent,sidebar_width,show_members,animate_gifs,hide_media_links,confirm_external_links,smooth_scrolling,scroll_speed_percent,show_members_dms,compact_messages FROM reading_preferences;
+				compact_messages INTEGER NOT NULL DEFAULT 0 CHECK(typeof(compact_messages)='integer' AND compact_messages IN (0,1)),
+				keep_deleted_messages INTEGER NOT NULL DEFAULT 0 CHECK(typeof(keep_deleted_messages)='integer' AND keep_deleted_messages IN (0,1))
+			); INSERT INTO reading_preferences_zoom SELECT singleton,zoom_percent,sidebar_width,show_members,animate_gifs,hide_media_links,confirm_external_links,smooth_scrolling,scroll_speed_percent,show_members_dms,compact_messages,keep_deleted_messages FROM reading_preferences;
 			DROP TABLE reading_preferences; ALTER TABLE reading_preferences_zoom RENAME TO reading_preferences;")?;
 		}
 		let has_double_click_reaction: bool = transaction.query_row(
@@ -896,7 +903,7 @@ impl LocalStore {
 		let stored = self
 			.0
 			.query_row(
-				"SELECT zoom_percent,sidebar_width,show_members,animate_gifs,hide_media_links,confirm_external_links,smooth_scrolling,scroll_speed_percent,show_members_dms,compact_messages,double_click_reaction,double_click_reaction_enabled FROM reading_preferences WHERE singleton=1",
+				"SELECT zoom_percent,sidebar_width,show_members,animate_gifs,hide_media_links,confirm_external_links,smooth_scrolling,scroll_speed_percent,show_members_dms,compact_messages,double_click_reaction,double_click_reaction_enabled,keep_deleted_messages FROM reading_preferences WHERE singleton=1",
 				[],
 				|row| {
 					Ok(match (
@@ -912,6 +919,7 @@ impl LocalStore {
 						row.get_ref(9)?,
 						row.get_ref(10)?,
 						row.get_ref(11)?,
+						row.get_ref(12)?,
 					) {
 						(
 							ValueRef::Integer(zoom @ 50..=150),
@@ -926,6 +934,7 @@ impl LocalStore {
 							ValueRef::Integer(compact_messages @ 0..=1),
 							ValueRef::Integer(double_click_reaction @ 0..=5),
 							ValueRef::Integer(double_click_enabled @ 0..=1),
+							ValueRef::Integer(keep_deleted @ 0..=1),
 						) => Some(ReadingPreferences {
 							zoom_percent: zoom as u16,
 							sidebar_width: width as u16,
@@ -939,6 +948,7 @@ impl LocalStore {
 							confirm_external_links: confirm_external_links == 1,
 							smooth_scrolling: smooth_scrolling == 1,
 							scroll_speed_percent: scroll_speed_percent as u16,
+							keep_deleted_messages: keep_deleted == 1,
 						}),
 						_ => None,
 					})
@@ -960,10 +970,10 @@ impl LocalStore {
 			self.0
 				.execute("DELETE FROM reading_preferences WHERE singleton=1", [])?;
 		} else {
-			self.0.execute("INSERT INTO reading_preferences(singleton,zoom_percent,sidebar_width,show_members,animate_gifs,hide_media_links,confirm_external_links,smooth_scrolling,scroll_speed_percent,show_members_dms,compact_messages,double_click_reaction,double_click_reaction_enabled)
-				VALUES(1,?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12) ON CONFLICT(singleton) DO UPDATE SET
-				zoom_percent=excluded.zoom_percent,sidebar_width=excluded.sidebar_width,show_members=excluded.show_members,animate_gifs=excluded.animate_gifs,hide_media_links=excluded.hide_media_links,confirm_external_links=excluded.confirm_external_links,smooth_scrolling=excluded.smooth_scrolling,scroll_speed_percent=excluded.scroll_speed_percent,show_members_dms=excluded.show_members_dms,compact_messages=excluded.compact_messages,double_click_reaction=excluded.double_click_reaction,double_click_reaction_enabled=excluded.double_click_reaction_enabled",
-				params![preferences.zoom_percent, preferences.sidebar_width, preferences.show_members, preferences.animate_gifs, preferences.hide_media_links, preferences.confirm_external_links, preferences.smooth_scrolling, preferences.scroll_speed_percent, preferences.show_members_dms, preferences.compact_messages, preferences.double_click_reaction, preferences.double_click_reaction_enabled])?;
+			self.0.execute("INSERT INTO reading_preferences(singleton,zoom_percent,sidebar_width,show_members,animate_gifs,hide_media_links,confirm_external_links,smooth_scrolling,scroll_speed_percent,show_members_dms,compact_messages,double_click_reaction,double_click_reaction_enabled,keep_deleted_messages)
+				VALUES(1,?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13) ON CONFLICT(singleton) DO UPDATE SET
+				zoom_percent=excluded.zoom_percent,sidebar_width=excluded.sidebar_width,show_members=excluded.show_members,animate_gifs=excluded.animate_gifs,hide_media_links=excluded.hide_media_links,confirm_external_links=excluded.confirm_external_links,smooth_scrolling=excluded.smooth_scrolling,scroll_speed_percent=excluded.scroll_speed_percent,show_members_dms=excluded.show_members_dms,compact_messages=excluded.compact_messages,double_click_reaction=excluded.double_click_reaction,double_click_reaction_enabled=excluded.double_click_reaction_enabled,keep_deleted_messages=excluded.keep_deleted_messages",
+				params![preferences.zoom_percent, preferences.sidebar_width, preferences.show_members, preferences.animate_gifs, preferences.hide_media_links, preferences.confirm_external_links, preferences.smooth_scrolling, preferences.scroll_speed_percent, preferences.show_members_dms, preferences.compact_messages, preferences.double_click_reaction, preferences.double_click_reaction_enabled, preferences.keep_deleted_messages])?;
 		}
 		Ok(())
 	}
@@ -2777,6 +2787,7 @@ mod tests {
 			scroll_speed_percent: 100,
 			hide_media_links: true,
 			confirm_external_links: true,
+			keep_deleted_messages: false,
 		};
 		for (name, legacy, expected_kind, expected_markers, expected_preferences) in [
 			(
@@ -3135,6 +3146,7 @@ mod tests {
 			scroll_speed_percent: 100,
 			hide_media_links: true,
 			confirm_external_links: true,
+			keep_deleted_messages: false,
 		};
 		store.save_reading_preferences(preferences).unwrap();
 		drop(store);
@@ -3157,6 +3169,7 @@ mod tests {
 				scroll_speed_percent: 100,
 				hide_media_links: true,
 				confirm_external_links: true,
+				keep_deleted_messages: false,
 			},
 		] {
 			assert_eq!(
@@ -3350,6 +3363,7 @@ mod tests {
 			animate_gifs: true,
 			hide_media_links: false,
 			confirm_external_links: false,
+			keep_deleted_messages: false,
 			smooth_scrolling: false,
 			compact_messages: true,
 			double_click_reaction_enabled: false,
@@ -3412,6 +3426,22 @@ mod tests {
 	}
 
 	#[test]
+	fn keep_deleted_messages_persists_and_resets_with_defaults() {
+		let store = LocalStore::initialize(Connection::open_in_memory().unwrap()).unwrap();
+		assert!(!store.reading_preferences().unwrap().keep_deleted_messages);
+		let preferences = ReadingPreferences {
+			keep_deleted_messages: true,
+			..Default::default()
+		};
+		store.save_reading_preferences(preferences).unwrap();
+		assert!(store.reading_preferences().unwrap().keep_deleted_messages);
+		store
+			.save_reading_preferences(ReadingPreferences::default())
+			.unwrap();
+		assert!(!store.reading_preferences().unwrap().keep_deleted_messages);
+	}
+
+	#[test]
 	fn reading_preferences_validate_storage_types_bounds_and_atomic_replacement() {
 		let store = LocalStore::initialize(Connection::open_in_memory().unwrap()).unwrap();
 		for (zoom_percent, sidebar_width) in [(50, 190), (80, 190), (150, 360)] {
@@ -3429,6 +3459,7 @@ mod tests {
 					scroll_speed_percent: 100,
 					hide_media_links: true,
 					confirm_external_links: true,
+					keep_deleted_messages: false,
 				};
 				store.save_reading_preferences(preferences).unwrap();
 				assert_eq!(store.reading_preferences().unwrap(), preferences);
@@ -3458,6 +3489,7 @@ mod tests {
 					scroll_speed_percent: 100,
 					hide_media_links: true,
 					confirm_external_links: true,
+					keep_deleted_messages: false,
 				}),
 				Err(StoreError::Capacity)
 			);
@@ -3478,6 +3510,7 @@ mod tests {
 				scroll_speed_percent: 100,
 				hide_media_links: true,
 				confirm_external_links: true,
+				keep_deleted_messages: false,
 			}),
 			Err(StoreError::Unavailable)
 		);
