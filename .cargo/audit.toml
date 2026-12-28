@@ -15,10 +15,12 @@ ignore = [
     "RUSTSEC-2026-0372", # zvariant_derive
     # zbus 5.19.0 stops reading from the bus when a peer sends a message header with an
     # unknown field (RUSTSEC-2026-0724, availability only, local session bus). The fix is
-    # zbus >= 6.9.0; the pinned Linux stack (accesskit_unix through the egui/winit pin,
-    # ashpd 0.13.13, ksni 0.3.6, notify-rust 4.18.0, secret-service 5.2.0 and
-    # zbus-secret-service-keyring-store 1.0.1) still requires zbus 5. Re-check when that
-    # stack supports zbus 6.9+.
+    # zbus >= 6.9.0. The rest of the Linux stack has released zbus 6 versions (ashpd 0.14,
+    # ksni 0.4, notify-rust 4.19, secret-service 6 and zbus-secret-service-keyring-store 2),
+    # but accesskit_unix 0.24.2 - the latest release and the AccessKit main branch - still
+    # requires zbus 5.19, and it reaches this workspace through the pinned egui/winit
+    # revision. The migration is blocked on AccessKit; re-check when accesskit_unix
+    # supports zbus 6.
     "RUSTSEC-2026-0724",
     # crypto-bigint 0.5.5 has secret-dependent timing in operations meant to be constant-time.
     # It arrives only through elliptic-curve 0.13 (p256/p384/k256) under davey, openmls and

@@ -53,11 +53,12 @@ that can send messages to the client can stop its D-Bus reader with an unknown h
 field, which the specification says to ignore. The affected paths are Linux session-bus
 features only (desktop portals, Secret Service, notifications, tray and accessibility);
 there is no confidentiality or integrity impact and the vector is local to the session
-bus. The fix requires zbus 6.9.0 or later, while the pinned stack still requires zbus 5:
-`accesskit_unix` through the pinned egui/winit revision, `ashpd` 0.13.13, `ksni` 0.3.6,
-`notify-rust` 4.18.0, `secret-service` 5.2.0 and `zbus-secret-service-keyring-store`
-1.0.1. These are the only vulnerability exceptions, and this one is reassessed when that
-stack supports zbus 6.9. The other ignores in `.cargo/audit.toml` are informational "unmaintained" notices for
+bus. The fix requires zbus 6.9.0 or later. The portal, notification, tray and Secret
+Service crates have already released zbus 6 versions, but `accesskit_unix` 0.24.2 - the
+latest release and the AccessKit main branch - still requires zbus 5.19, and it reaches
+Serein through the pinned egui/winit revision, so the lockfile keeps zbus 5. These are
+the only vulnerability exceptions; the zbus one is reassessed when AccessKit migrates.
+The other ignores in `.cargo/audit.toml` are informational "unmaintained" notices for
 transitive crates without an independent update path: `ttf-parser` (RUSTSEC-2026-0192, via
 `winit` -> `sctk-adwaita` -> `ab_glyph` -> `owned_ttf_parser`, so a newer egui pin does not remove
 it) and `zvariant`, `zbus_names` and `zvariant_derive` (RUSTSEC-2026-0370 to -0372, via zbus 5). The audit also reports yanked crates, so a withdrawn release shows up as a warning.
