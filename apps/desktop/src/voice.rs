@@ -116,6 +116,9 @@ struct Pending {
 	session: Option<Secret>,
 	negotiation_revision: Option<u64>,
 	server: Option<(Secret, String)>,
+	/// This candidate restarts a call Discord moved, which names no server of its own when the
+	/// service keeps the old one.
+	moved: bool,
 	started: Instant,
 	failed_candidate: bool,
 }
@@ -568,6 +571,7 @@ impl Voice {
 			session: None,
 			negotiation_revision: None,
 			server: None,
+			moved: false,
 			started: Instant::now(),
 			failed_candidate: false,
 		});
@@ -869,6 +873,7 @@ impl Voice {
 			session: Some(session),
 			negotiation_revision: None,
 			server: None,
+			moved: true,
 			started: Instant::now(),
 			failed_candidate: false,
 		};
@@ -903,6 +908,16 @@ impl Voice {
 	/// Media for the active call failed. A call this device had joined rejoins automatically
 	/// within the attempt budget; anything else fails as before.
 	pub fn fail_or_rejoin(&mut self, state: &mut State, message: &'static str) -> Option<Command> {
+		self.fail_or_rejoin_joined(state, message, false)
+	}
+	/// `joined` marks a call this device had established whose media is gone even though no live
+	/// transport is left to prove it, as after a channel move.
+	fn fail_or_rejoin_joined(
+		&mut self,
+		state: &mut State,
+		message: &'static str,
+		joined: bool,
+	) -> Option<Command> {
 		// Discord closes the old voice socket when it moves a session; the server it names next
 		// carries the call on.
 		if message == discord_voice::DISCONNECTED_BY_DISCORD && self.follow_move(state) {
@@ -910,9 +925,10 @@ impl Voice {
 		}
 		let call = state.voice.active.as_ref()?;
 		let (channel, request, camera) = (call.channel, call.request, call.camera);
-		let joined = self.live.as_ref().is_some_and(|live| {
-			live.cues.joined && live.generation == state.generation && live.channel == channel
-		});
+		let joined = joined
+			|| self.live.as_ref().is_some_and(|live| {
+				live.cues.joined && live.generation == state.generation && live.channel == channel
+			});
 		note(
 			Level::Warn,
 			"media failure",
@@ -1218,7 +1234,16 @@ impl Voice {
 				.as_ref()
 				.and_then(|live| live.negotiation.as_ref())
 		}) {
-			if pending.started.elapsed() >= Duration::from_secs(30) {
+			// Discord moved this session but named no voice server for the destination, so media
+			// cannot restart on its own: rejoin inside the attempt budget instead of waiting out
+			// the join timeout and failing a call the account is still in.
+			let moved_without_server = pending.moved && pending.server.is_none();
+			let deadline = if moved_without_server {
+				MOVE_GRACE
+			} else {
+				Duration::from_secs(30)
+			};
+			if pending.started.elapsed() >= deadline {
 				// #826: this branch reported a timeout as a permission problem, and the wait that
 				// ran out started at the original join, so record both rather than guess.
 				note(
@@ -1230,16 +1255,23 @@ impl Voice {
 							(pending.started.elapsed().as_millis() as u64).into(),
 						),
 						("redial", pending.failed_candidate.into()),
+						("moved", pending.moved.into()),
+						("has_server", pending.server.is_some().into()),
 					],
 				);
+				if moved_without_server {
+					return self.fail_or_rejoin_joined(
+						state,
+						"A channel move named no voice server; rejoining",
+						true,
+					);
+				}
 				return self.fail_or_rejoin(
                     state,
                     "Discord did not answer the voice join within 30 seconds; the account may still be in the channel",
                 );
 			}
-			ctx.request_repaint_after(
-				Duration::from_secs(30).saturating_sub(pending.started.elapsed()),
-			);
+			ctx.request_repaint_after(deadline.saturating_sub(pending.started.elapsed()));
 		}
 		if self.retiring.is_none()
 			&& self.pending.as_ref().is_some_and(|p| {
@@ -2772,6 +2804,49 @@ mod tests {
 		// Switching away from PTT must not retain a stale held ring.
 		ui.voice_push_to_talk = false;
 		assert!(!lit(&state, &ui, true), "mode off, stale held");
+	}
+	#[test]
+	fn a_move_without_a_voice_server_rejoins_instead_of_failing_the_call() {
+		// Discord moved this session but named no voice server for the destination, so the call
+		// cannot restart media in place. It must rejoin within the attempt budget, not wait out
+		// the join timeout and fail a call the account is still in.
+		let runtime = Runtime::new().unwrap();
+		let mut state = test_support::voice_demo_state();
+		state.demo = false;
+		state.gateway_connected = true;
+		let call = state.voice.active.as_ref().unwrap();
+		let (channel, request, guild) = (call.channel, call.request, call.guild);
+		let own = state.user.as_ref().unwrap().id;
+		let mut manager = Voice::default();
+		manager.pending = Some(Pending {
+			generation: state.generation,
+			channel,
+			request,
+			ring: false,
+			user: own,
+			peer: None,
+			guild,
+			session: Some(Secret::new("synthetic-session".into()).unwrap()),
+			negotiation_revision: None,
+			server: None,
+			moved: true,
+			started: Instant::now() - MOVE_GRACE,
+			failed_candidate: false,
+		});
+		let mut ui = ui::MessagingUi::default();
+		let ctx = egui::Context::default();
+		manager.poll(&runtime, &mut state, &mut ui, &ctx);
+		assert!(manager.pending.is_none(), "the stuck move is not kept");
+		assert!(
+			state
+				.voice
+				.active
+				.as_ref()
+				.is_some_and(|call| call.phase != Phase::Failed),
+			"the call stays this account's"
+		);
+		let rejoin = manager.rejoin.as_ref().expect("rejoin scheduled");
+		assert_eq!((rejoin.channel, rejoin.attempt), (channel, 1));
 	}
 	#[test]
 	fn ptt_ring_demo_poll_lights_on_hold_and_clears_on_release() {
