@@ -301,10 +301,13 @@ fn rows_at<'a>(
 	let category_ids: BTreeSet<_> = categories.iter().map(|c| c.id).collect();
 	let mut groups: BTreeMap<Option<Id>, Vec<&Channel>> = BTreeMap::new();
 	let admitted = |c: &Channel| {
+		let viewable = state.can_view(c.id);
 		scope.admits(c, state)
-			&& (show_hidden || state.can_view(c.id))
+			&& (show_hidden || viewable)
 			&& !roster.lifted(c.id)
-			&& state.channel_listed(c)
+			// A channel this account cannot see is absent from Discord's opt-in list, so the
+			// reveal setting admits it instead of asking whether the account followed it.
+			&& ((show_hidden && !viewable) || state.channel_listed(c))
 	};
 	// Threads appear only beneath their parents, following Discord's relevance rules.
 	let mut threads = guild.map_or_else(BTreeMap::new, |guild| {
@@ -2209,6 +2212,41 @@ mod tests {
 		};
 		assert!(list(false).is_empty());
 		assert_eq!(list(true).len(), 1);
+	}
+	#[test]
+	fn unreachable_channels_stay_listed_in_opt_in_mode_when_they_are_shown() {
+		let mut state = State {
+			channels: vec![channel(4, 4, 0, None), channel(7, 0, 0, Some(Id(4)))],
+			..State::default()
+		};
+		// The account follows no channel and cannot view Id(7), as on a server using the
+		// opt-in channel list where the unreachable channel is absent from that list.
+		state
+			.apply_notification_preferences(client_core::notifications::Event::Settings {
+				entries: vec![client_core::notifications::Setting {
+					overrides_known: true,
+					guild: Some(Id(100)),
+					flags: Some(client_core::channel_list::OPT_IN_CHANNELS_ON),
+					..Default::default()
+				}],
+				replace: true,
+			})
+			.unwrap();
+		let list = |show_hidden| {
+			rows(
+				&state,
+				Scope::Guild(Id(100)),
+				&Roster::default(),
+				&BTreeSet::new(),
+				show_hidden,
+				false,
+			)
+		};
+		assert!(list(false).is_empty());
+		assert!(matches!(
+			list(true).as_slice(),
+			[Row::Category(c, 1), Row::Channel(d, Slot::Tree, false)] if c.id == Id(4) && d.id == Id(7)
+		));
 	}
 	#[test]
 	fn categories_without_visible_children_follow_hidden_visibility() {

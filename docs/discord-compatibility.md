@@ -1659,6 +1659,19 @@ out of the channel list unless it is viewable by permission. Synthetic tests onl
 This closes explicit visibility and stale-response paths, not the full role/overwrite permission
 mirror. Service permission failures remain authoritative; normal-user live behavior is unverified.
 
+**Show hidden channels** (Settings › Chat › Channel list, off by default, saved in device
+preferences) lists the loaded channels of a server even when this account lacks VIEW_CHANNEL
+for them, together with the names of their categories. The gateway already delivers those
+channel objects for user sessions; the official client simply hides them, and Serein now does
+the same unless the owner asks otherwise. A revealed row is dimmed with the eye-slash mark,
+keeps its channel-kind glyph and name, and reports no unread mark or notification count. It is
+presentation only: the row cannot be selected, opened, joined or preloaded, sends no request,
+shows no history, messages or member list, and the server's permission failures stay
+authoritative. On a server using Discord's opt-in channel list, a channel this account cannot
+see is absent from that list, so the setting admits it instead of requiring it to be followed;
+viewable channels keep following the opt-in list as before. Channels the service omits from
+the payload cannot be shown, and the setting changes nothing on Discord's side.
+
 ## Permission-aware actions (September 10, 2026)
 
 The session now mirrors the current account's guild owner, roles, self-member role IDs and
