@@ -2362,6 +2362,10 @@ reading-chat-reading-settings-compact-message-spacing = 緊湊訊息
 # Context: chat_reading_settings
 reading-chat-reading-settings-tighter-gaps-between-message-groups = 名稱顯示在訊息旁且不用頭像，訊息與分隔線間距更緊。
 # Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages = 保留已刪除訊息
+# Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages-description = 將本次工作階段中已刪除的訊息連同圖片與嵌入內容保存在記憶體中，直到用戶端重新啟動。
+# Context: chat_reading_settings
 reading-chat-reading-settings-visible-chat-gifs-play-automatically = 畫面中可見的 GIF 會自動播放。
 # Context: layout_settings
 reading-layout-settings-channel-and-conversation-list-width-in-wide-windows = 視窗寬敞時頻道與對話清單的寬度。

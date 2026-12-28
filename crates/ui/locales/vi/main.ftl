@@ -2407,6 +2407,10 @@ reading-chat-reading-settings-compact-message-spacing = Tin nhắn nhỏ gọn
 # Context: chat_reading_settings
 reading-chat-reading-settings-tighter-gaps-between-message-groups = Hiển thị tên bên cạnh tin nhắn không có hình đại diện, với khoảng cách giữa tin nhắn và dải phân cách chặt chẽ hơn.
 # Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages = Giữ tin nhắn đã xóa
+# Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages-description = Giữ trong bộ nhớ các tin nhắn đã xóa của phiên này, cùng hình ảnh và embed, cho đến khi khởi động lại ứng dụng.
+# Context: chat_reading_settings
 reading-chat-reading-settings-visible-chat-gifs-play-automatically = GIF trò chuyện hiển thị tự động phát.
 # Context: layout_settings
 reading-layout-settings-channel-and-conversation-list-width-in-wide-windows = Chiều rộng danh sách kênh và cuộc hội thoại trong cửa sổ rộng.

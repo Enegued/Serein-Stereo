@@ -2270,6 +2270,10 @@ reading-chat-reading-settings-compact-message-spacing = メッセージの間隔
 # Context: chat_reading_settings
 reading-chat-reading-settings-tighter-gaps-between-message-groups = メッセージグループ間の間隔を狭めて、より多くのメッセージを表示します。
 # Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages = 削除されたメッセージを保持
+# Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages-description = このセッションで削除されたメッセージを画像や埋め込みとともに、クライアントを再起動するまでメモリに保持します。
+# Context: chat_reading_settings
 reading-chat-reading-settings-visible-chat-gifs-play-automatically = 表示されるチャット GIF は自動的に再生されます。
 # Context: layout_settings
 reading-layout-settings-channel-and-conversation-list-width-in-wide-windows = ワイド ウィンドウでのチャネルと会話リストの幅。

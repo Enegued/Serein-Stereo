@@ -2350,6 +2350,10 @@ reading-chat-reading-settings-compact-message-spacing = Kompaktní zprávy
 # Context: chat_reading_settings
 reading-chat-reading-settings-tighter-gaps-between-message-groups = Jména vedle zpráv bez avatarů, s menšími mezerami mezi zprávami a oddělovači.
 # Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages = Ponechat smazané zprávy
+# Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages-description = Uchovat v paměti smazané zprávy z této relace včetně obrázků a embedů až do restartu klienta.
+# Context: chat_reading_settings
 reading-chat-reading-settings-visible-chat-gifs-play-automatically = Viditelné GIFy chatu se přehrávají automaticky.
 # Context: layout_settings
 reading-layout-settings-channel-and-conversation-list-width-in-wide-windows = Šířka seznamu kanálů a konverzací v širokých oknech.

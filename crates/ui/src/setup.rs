@@ -250,6 +250,13 @@ impl MessagingUi {
 			design::card_divider(ui);
 			design::switch(
 				ui,
+				"reading-chat-reading-settings-keep-deleted-messages",
+				Some("reading-chat-reading-settings-keep-deleted-messages-description"),
+				&mut value.keep_deleted_messages,
+			);
+			design::card_divider(ui);
+			design::switch(
+				ui,
 				"reading-chat-reading-settings-animate-gifs",
 				Some("reading-chat-reading-settings-visible-chat-gifs-play-automatically"),
 				&mut value.animate_gifs,

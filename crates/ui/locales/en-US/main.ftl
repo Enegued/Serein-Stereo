@@ -2401,6 +2401,10 @@ reading-chat-reading-settings-compact-message-spacing = Compact messages
 # Context: chat_reading_settings
 reading-chat-reading-settings-tighter-gaps-between-message-groups = Show names beside messages without avatars, with tighter message and divider spacing.
 # Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages = Keep deleted messages
+# Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages-description = Keep deleted messages from this session in memory, with their images and embeds, until the client restarts.
+# Context: chat_reading_settings
 reading-chat-reading-settings-visible-chat-gifs-play-automatically = Visible chat GIFs play automatically.
 # Context: layout_settings
 reading-layout-settings-channel-and-conversation-list-width-in-wide-windows = Channel and conversation list width in wide windows.

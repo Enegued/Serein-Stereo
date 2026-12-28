@@ -2362,6 +2362,10 @@ reading-chat-reading-settings-compact-message-spacing = 紧凑消息
 # Context: chat_reading_settings
 reading-chat-reading-settings-tighter-gaps-between-message-groups = 名称显示在消息旁且不用头像，消息与分隔线间距更紧。
 # Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages = 保留已删除消息
+# Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages-description = 将本次会话中已删除的消息连同图片和嵌入内容保存在内存中，直到客户端重启。
+# Context: chat_reading_settings
 reading-chat-reading-settings-visible-chat-gifs-play-automatically = 画面中可见的 GIF 会自动播放。
 # Context: layout_settings
 reading-layout-settings-channel-and-conversation-list-width-in-wide-windows = 窗口宽敞时频道与对话清单的宽度。

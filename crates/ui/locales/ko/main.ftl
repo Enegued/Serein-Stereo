@@ -2315,6 +2315,10 @@ reading-chat-reading-settings-compact-message-spacing = 간결한 메시지
 # Context: chat_reading_settings
 reading-chat-reading-settings-tighter-gaps-between-message-groups = 아바타 없이 메시지 옆에 이름을 표시하고 메시지와 구분선 간격을 줄입니다.
 # Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages = 삭제된 메시지 보관
+# Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages-description = 이 세션에서 삭제된 메시지를 이미지 및 임베드와 함께 클라이언트가 다시 시작될 때까지 메모리에 보관합니다.
+# Context: chat_reading_settings
 reading-chat-reading-settings-visible-chat-gifs-play-automatically = 화면에 보이는 채팅 GIF를 자동으로 재생합니다.
 # Context: layout_settings
 reading-layout-settings-channel-and-conversation-list-width-in-wide-windows = 넓은 창에서 채널 및 대화 목록의 너비입니다.

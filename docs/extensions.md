@@ -141,7 +141,7 @@ supports 61 capabilities, with at most 64 distinct declarations per manifest.
 | `composer_status` | Preview: read the draft after typing pauses and show short status text beside the composer | Needs `composer` and one `draft` action; at most 64 bytes of single-line text; cannot change the draft, send, store or propose actions; results for an old draft, channel or account are discarded |
 | `storage` | Read/replace one opaque local UTF-8 value | Per-account/plugin; 1 MiB disk limit and 256 KiB invocation budget |
 | `rich_presence` | Contribute one bounded custom activity and restore it during activation | Preview; explicit panel/activation actions only; separate activity-sharing preference; revoked on disable/account change |
-| `deleted_messages` | Enable host retention of already-loaded deleted messages | Activation only; bounded session memory, no deleted text sent to Wasm |
+| `deleted_messages` | Enable host retention of already-loaded deleted messages | Activation only; bounded session memory, no deleted text sent to Wasm; the device-local **Keep deleted messages** chat setting enables the same retention without a plugin |
 | `image_sharing` | Legacy compatibility capability | Activation output still validates, but emoji/sticker image fallback is now built in and cannot be controlled by a plugin |
 | `appearance` | Return a bounded declarative theme overlay | Native colors/control metrics; no arbitrary drawing |
 | `message_events` | Observe live create/update/delete events | Active accessible conversation; bounded best-effort delivery |
@@ -362,7 +362,10 @@ Forum tags remain unavailable. All three inspector/toolbox observers stay passiv
 Actions are invoked by a message context-menu item, composer tool or panel
 button. A plugin may also declare one `activation` action that runs in the worker
 on enable/account load. An enabled plugin with granted `deleted_messages` capability
-keeps already loaded deleted messages in the session window. Without that opt-in,
+keeps already loaded deleted messages in the session window. The device-local
+**Keep deleted messages** setting in Chat settings enables the same retention without a
+plugin, and the whole loaded message is kept, so its text, attachments and embeds stay
+rendered. Without either opt-in,
 deleted payloads are released. Deleted text is red by default. Hover and a
 local context menu can toggle that highlight or remove the retained row. They
 never call Discord. Live service actions stay unavailable. Tombstone

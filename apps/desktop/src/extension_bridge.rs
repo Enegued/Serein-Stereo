@@ -224,6 +224,11 @@ pub struct Bridge {
 	/// (deep-copied) every frame.
 	published_interface: Option<ui::PluginInterface>,
 }
+/// Retention is on when the device preference asks for it, or when a connected
+/// account has an enabled, healthy plugin that opted in.
+fn preserve_deleted_messages(keep_deleted: bool, plugin_opted_in: bool) -> bool {
+	keep_deleted || plugin_opted_in
+}
 impl Bridge {
 	fn tick_pending(&self, generation: u64, id: &str) -> bool {
 		self.pending
@@ -1431,14 +1436,16 @@ impl Bridge {
 				}
 			}
 		}
-		state.set_preserve_deleted_messages(
-			account.is_some()
-				&& self.installed.iter().any(|entry| {
-					entry.error.is_none()
-						&& !self.disabled.contains(&entry.manifest.id)
-						&& entry.preserve_deleted_messages
-				}),
-		);
+		let plugin_opted_in = account.is_some()
+			&& self.installed.iter().any(|entry| {
+				entry.error.is_none()
+					&& !self.disabled.contains(&entry.manifest.id)
+					&& entry.preserve_deleted_messages
+			});
+		state.set_preserve_deleted_messages(preserve_deleted_messages(
+			messaging.reading_preferences.keep_deleted_messages,
+			plugin_opted_in,
+		));
 		messaging.set_interface_tweaks(self.interface_tweaks());
 		let interface = self.plugin_interface();
 		if interface != self.published_interface {
@@ -2265,6 +2272,13 @@ fn alternative_origin_current(state: &State, input: &Invocation) -> bool {
 #[cfg(test)]
 mod tests {
 	use super::*;
+
+	#[test]
+	fn device_retention_preference_enables_retention_without_a_plugin() {
+		assert!(preserve_deleted_messages(true, false));
+		assert!(!preserve_deleted_messages(false, false));
+		assert!(preserve_deleted_messages(false, true));
+	}
 
 	#[test]
 	fn tick_pending_tracks_the_current_job_and_color_blending_is_continuous() {

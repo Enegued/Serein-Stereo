@@ -2340,6 +2340,10 @@ reading-chat-reading-settings-compact-message-spacing = Espaciado compacto de me
 # Context: chat_reading_settings
 reading-chat-reading-settings-tighter-gaps-between-message-groups = Espacios más reducidos entre grupos de mensajes muestran más mensajes en pantalla.
 # Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages = Conservar mensajes eliminados
+# Context: chat_reading_settings
+reading-chat-reading-settings-keep-deleted-messages-description = Mantener en memoria los mensajes eliminados de esta sesión, con sus imágenes e incrustaciones, hasta reiniciar el cliente.
+# Context: chat_reading_settings
 reading-chat-reading-settings-visible-chat-gifs-play-automatically = Los GIF de chat visibles se reproducen automáticamente.
 # Context: layout_settings
 reading-layout-settings-channel-and-conversation-list-width-in-wide-windows = Ancho de lista de canales y conversaciones en ventanas amplias.
