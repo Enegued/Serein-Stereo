@@ -4178,6 +4178,8 @@ voice-call-controls-disconnect = 切断する
 # Context: call_controls
 voice-call-controls-dismiss-call = 通話を終了する
 # Context: call_controls
+voice-call-controls-fake-deafen = 擬似スピーカーミュート
+# Context: call_controls
 voice-call-controls-leaving-is-unavailable-in-the-offline-preview = オフライン プレビューでは退席することはできません。
 # Context: call_failure
 voice-call-failure-copy-failure-reason = コピー失敗の理由

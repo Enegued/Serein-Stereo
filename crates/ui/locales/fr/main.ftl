@@ -4293,6 +4293,8 @@ voice-call-controls-disconnect = Déconnecter
 # Context: call_controls
 voice-call-controls-dismiss-call = Rejeter l'appel
 # Context: call_controls
+voice-call-controls-fake-deafen = Simuler le mode sourdine
+# Context: call_controls
 voice-call-controls-leaving-is-unavailable-in-the-offline-preview = Quitter n'est pas disponible dans l'aperçu hors ligne.
 # Context: call_failure
 voice-call-failure-copy-failure-reason = Raison de l'échec de la copie

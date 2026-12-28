@@ -4293,6 +4293,8 @@ voice-call-controls-disconnect = Disconnetti
 # Context: call_controls
 voice-call-controls-dismiss-call = Ignora chiamata
 # Context: call_controls
+voice-call-controls-fake-deafen = Simula sordina
+# Context: call_controls
 voice-call-controls-leaving-is-unavailable-in-the-offline-preview = L'uscita non è disponibile nell'anteprima offline.
 # Context: call_failure
 voice-call-failure-copy-failure-reason = Motivo dell'errore di copia

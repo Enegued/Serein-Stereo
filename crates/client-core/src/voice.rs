@@ -194,6 +194,13 @@ pub fn toggle_self_voice(muted: bool, deafened: bool, deafen: bool) -> (bool, bo
 		(false, false) => (!muted, false),
 	}
 }
+/// The `(mute, deaf)` pair this device reports for the local choices. A fake deafen is
+/// reported as deafened, and Discord reads a deafened account as muted too, so everyone else
+/// sees the headset muted while this device keeps playing audio and leaves the microphone
+/// choice to the user. Nothing here changes local playback or capture.
+pub fn reported_voice_state(muted: bool, deafened: bool, fake_deafen: bool) -> (bool, bool) {
+	(muted || deafened || fake_deafen, deafened || fake_deafen)
+}
 #[derive(Default)]
 pub struct State {
 	pub active: Option<Call>,
@@ -217,6 +224,9 @@ pub struct State {
 	/// The call Discord moved into its channel. Being connected is the access there (documented
 	/// for obfuscated channels), so the usual view and connect checks do not end that call.
 	placed: Option<(Id, u64)>,
+	/// Session-only pretend deafen: this account is reported as deafened (and so muted) while
+	/// this device keeps playing audio. Survives call switches and ends with the process.
+	pub fake_deafen: bool,
 	sequence: u64,
 }
 impl State {
@@ -731,12 +741,13 @@ impl ClientState {
 		if self.voice.incoming == Some(channel) {
 			self.voice.incoming = None;
 		}
+		let (mute, deaf) = reported_voice_state(muted, deafened, self.voice.fake_deafen);
 		Ok(crate::Command::Voice(Command::Join {
 			channel,
 			request,
 			ring,
-			mute: muted || deafened,
-			deaf: deafened,
+			mute,
+			deaf,
 		}))
 	}
 	/// Joined media for `request` dropped; keep the call (and Discord's voice state) while the
@@ -769,15 +780,17 @@ impl ClientState {
 		// The join puts this account back in the channel, so an earlier departure record must not
 		// let a later rejoin skip the leave that makes its join a real one.
 		self.voice.departed = None;
+		let fake_deafen = self.voice.fake_deafen;
 		let call = self.voice.active.as_mut()?;
 		call.request = request;
 		call.muted = muted;
+		let (mute, deaf) = reported_voice_state(muted, call.deafened, fake_deafen);
 		Some(crate::Command::Voice(Command::Join {
 			channel: call.channel,
 			request,
 			ring: false,
-			mute: muted || call.deafened,
-			deaf: call.deafened,
+			mute,
+			deaf,
 		}))
 	}
 	pub fn leave_call(&mut self) -> Option<crate::Command> {
@@ -824,18 +837,35 @@ impl ClientState {
 			return None;
 		}
 		let muted = muted || (!self.demo && !self.can_speak(channel));
+		let fake_deafen = self.voice.fake_deafen;
 		let call = self.voice.active.as_mut()?;
 		if call.phase == Phase::Failed {
 			return None;
 		}
 		call.muted = muted;
 		call.deafened = deafened;
+		let (mute, deaf) = reported_voice_state(muted, deafened, fake_deafen);
 		Some(crate::Command::Voice(Command::SetMute {
 			channel: call.channel,
 			request: call.request,
-			mute: muted || deafened,
-			deaf: deafened,
+			mute,
+			deaf,
 		}))
+	}
+	/// Pretend deafen for this session: Discord is told the account is deafened while local
+	/// playback and the microphone choice stay untouched. A call in progress reports the change
+	/// at once; with no call the choice applies to the next join.
+	pub fn set_call_fake_deafen(&mut self, fake: bool) -> Option<crate::Command> {
+		if self.voice.fake_deafen == fake {
+			return None;
+		}
+		self.voice.fake_deafen = fake;
+		let (muted, deafened) = self
+			.voice
+			.active
+			.as_ref()
+			.map(|call| (call.muted, call.deafened))?;
+		self.set_call_mute(muted, deafened)
 	}
 	pub fn decline_call(&mut self) -> Option<crate::Command> {
 		Some(crate::Command::Voice(Command::Decline {
@@ -1570,6 +1600,47 @@ mod tests {
 		assert_eq!(call.phase, Phase::Connecting);
 		assert_ne!(call.request, request, "the new attempt has its own request");
 		assert!(call.error.is_none());
+	}
+
+	#[test]
+	fn fake_deafen_reports_deafened_and_muted_without_touching_local_playback() {
+		let mut state = stream_preview_state();
+		assert!(state.start_call(Id(20), false).is_some());
+		// Reported as deafened, and so muted, while the call itself stays locally live.
+		assert!(matches!(
+			state.set_call_fake_deafen(true),
+			Some(crate::Command::Voice(Command::SetMute {
+				mute: true,
+				deaf: true,
+				..
+			}))
+		));
+		let call = state.voice.active.as_ref().unwrap();
+		assert!(
+			!call.deafened && !call.self_muted(),
+			"playback and the microphone choice stay untouched"
+		);
+		assert!(state.leave_call().is_some());
+		// The choice is session-wide: leaving sends nothing, and the next join reports it.
+		assert!(state.set_call_fake_deafen(true).is_none());
+		assert!(matches!(
+			state.start_call(Id(20), false),
+			Some(crate::Command::Voice(Command::Join {
+				mute: true,
+				deaf: true,
+				..
+			}))
+		));
+		assert!(matches!(
+			state.set_call_fake_deafen(false),
+			Some(crate::Command::Voice(Command::SetMute {
+				mute: false,
+				deaf: false,
+				..
+			}))
+		));
+		assert_eq!(reported_voice_state(false, false, true), (true, true));
+		assert_eq!(reported_voice_state(true, false, false), (true, false));
 	}
 
 	#[test]

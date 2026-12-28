@@ -4293,6 +4293,8 @@ voice-call-controls-disconnect = Desconectar
 # Context: call_controls
 voice-call-controls-dismiss-call = Dispensar chamada
 # Context: call_controls
+voice-call-controls-fake-deafen = Simular estar surdo
+# Context: call_controls
 voice-call-controls-leaving-is-unavailable-in-the-offline-preview = Sair não está disponível na visualização offline.
 # Context: call_failure
 voice-call-failure-copy-failure-reason = Motivo da falha na cópia

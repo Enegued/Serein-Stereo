@@ -4287,6 +4287,8 @@ voice-call-controls-disconnect = Bağlantıyı kes
 # Context: call_controls
 voice-call-controls-dismiss-call = Aramayı reddet
 # Context: call_controls
+voice-call-controls-fake-deafen = Sağır modunu taklit et
+# Context: call_controls
 voice-call-controls-leaving-is-unavailable-in-the-offline-preview = Çevrimdışı önizlemede ayrılmak mümkün değildir.
 # Context: call_failure
 voice-call-failure-copy-failure-reason = Kopyalama hatası nedeni

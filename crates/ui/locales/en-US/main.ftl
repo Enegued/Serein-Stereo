@@ -4354,6 +4354,8 @@ voice-call-controls-disconnect = Disconnect
 # Context: call_controls
 voice-call-controls-dismiss-call = Dismiss call
 # Context: call_controls
+voice-call-controls-fake-deafen = Fake deafen
+# Context: call_controls
 voice-call-controls-leaving-is-unavailable-in-the-offline-preview = Leaving is unavailable in the offline preview.
 # Context: call_failure
 voice-call-failure-copy-failure-reason = Copy failure reason

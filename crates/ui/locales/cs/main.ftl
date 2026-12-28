@@ -4307,6 +4307,8 @@ voice-call-controls-disconnect = Odpojit
 # Context: call_controls
 voice-call-controls-dismiss-call = Zrušit hovor
 # Context: call_controls
+voice-call-controls-fake-deafen = Předstírat ztišení sluchátek
+# Context: call_controls
 voice-call-controls-leaving-is-unavailable-in-the-offline-preview = Opuštění není v offline náhledu dostupné.
 # Context: call_failure
 voice-call-failure-copy-failure-reason = Důvod selhání kopírování

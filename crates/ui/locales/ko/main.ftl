@@ -4243,6 +4243,8 @@ voice-call-controls-disconnect = 연결 해제
 # Context: call_controls
 voice-call-controls-dismiss-call = 통화 닫기
 # Context: call_controls
+voice-call-controls-fake-deafen = 가짜 스피커 음소거
+# Context: call_controls
 voice-call-controls-leaving-is-unavailable-in-the-offline-preview = 오프라인 미리보기에서는 나갈 수 없습니다.
 # Context: call_failure
 voice-call-failure-copy-failure-reason = 실패 이유 복사
