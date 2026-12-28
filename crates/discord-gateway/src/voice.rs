@@ -48,6 +48,9 @@ pub(super) struct Calls {
 	session_confirmed: bool,
 	negotiation_revision: u64,
 	negotiation_server: Option<(Secret, Option<String>)>,
+	/// Channel and revision of credentials Discord named for a channel this device is being
+	/// moved to, held until the voice state that reports the move arrives.
+	move_server: Option<(Id, u64)>,
 	muted: bool,
 	deafened: bool,
 	camera: bool,
@@ -978,6 +981,22 @@ impl Calls {
 				channel,
 				request,
 			}))?;
+			// Credentials Discord named for this destination before the move was reported restate
+			// the call's voice server now that it belongs to the new channel.
+			if let Some((target, revision)) = self.move_server.take()
+				&& target == channel
+				&& revision == self.negotiation_revision
+				&& let Some((token, endpoint)) = self.negotiation_server.as_ref()
+				&& endpoint.is_some()
+			{
+				emit(Event::Voice(voice::Event::Server {
+					request,
+					channel,
+					negotiation_revision: Some(revision),
+					token: Some(Secret::new(token.expose().to_owned())?),
+					endpoint: endpoint.clone(),
+				}))?;
+			}
 		}
 		if own && matches_active {
 			// Discord has applied the join, so any earlier hangup was processed before it.
@@ -1164,8 +1183,13 @@ impl Calls {
 				let Some((channel, request)) = self.active else {
 					return Ok(());
 				};
+				// Discord names the channel these credentials belong to. A move's new credentials
+				// can arrive before the voice state that retargets the call, so they are held for
+				// that move instead of being tagged with the channel it leaves behind.
+				let target = server.channel_id.unwrap_or(channel);
 				if server.guild_id != self.active_guild
-					|| self.allowed.get(&channel) != Some(&self.active_guild)
+					|| self.allowed.get(&target) != Some(&self.active_guild)
+					// A private call's update must name its own channel, absent means unknown.
 					|| (self.active_guild.is_none() && server.channel_id != Some(channel))
 				{
 					return Ok(());
@@ -1186,12 +1210,19 @@ impl Calls {
 						server.endpoint.clone(),
 					));
 				}
+				let revision = self.negotiation_revision;
+				if target != channel {
+					// Restated by the move that reaches this channel; a later update replaces it.
+					self.move_server = Some((target, revision));
+					return Ok(());
+				}
+				self.move_server = None;
 				emit(Event::Voice(voice::Event::Server {
 					request,
 					channel,
-					negotiation_revision: Some(self.negotiation_revision),
-					token: Some(token),
+					negotiation_revision: Some(revision),
 					endpoint: server.endpoint,
+					token: Some(token),
 				}))?;
 			}
 			_ => {}
@@ -2379,6 +2410,95 @@ mod tests {
 			)
 			.unwrap();
 		assert!(!calls.has_call() && !calls.allowed.contains_key(&Id(22)));
+	}
+
+	#[test]
+	fn a_move_restates_credentials_discord_named_before_it() {
+		let mut calls = Calls::default();
+		calls.allowed.insert(Id(20), Some(Id(10)));
+		calls.allowed.insert(Id(21), Some(Id(10)));
+		let events = Mutex::new(Vec::new());
+		let emit = |event| {
+			events.lock().unwrap().push(event);
+			Ok(())
+		};
+		let update = |user: u64, channel: u64, session: &str| {
+			serde_json::to_vec(
+				&json!({"guild_id":Id(10),"channel_id":Id(channel),"user_id":Id(user),"session_id":session}),
+			)
+			.unwrap()
+		};
+		calls
+			.packet(Command::Join {
+				channel: Id(20),
+				request: 5,
+				ring: false,
+				mute: false,
+				deaf: false,
+			})
+			.unwrap();
+		calls
+			.dispatch(
+				"VOICE_STATE_UPDATE",
+				&update(1, 20, "local"),
+				Some(Id(1)),
+				&emit,
+			)
+			.unwrap();
+		confirm_transport(&mut calls, &emit);
+		events.lock().unwrap().clear();
+		// Discord names the destination's voice server before the move that reaches it.
+		let moved_server = serde_json::to_vec(&json!({"guild_id":Id(10),"channel_id":Id(21),"token":"moved-token","endpoint":"moved.discord.media:443"})).unwrap();
+		calls
+			.dispatch("VOICE_SERVER_UPDATE", &moved_server, Some(Id(1)), &emit)
+			.unwrap();
+		assert!(
+			!events
+				.lock()
+				.unwrap()
+				.iter()
+				.any(|event| matches!(event, Event::Voice(voice::Event::Server { .. }))),
+			"credentials for the destination must not restart media on the channel left behind"
+		);
+		assert_eq!(calls.move_server.map(|(channel, _)| channel), Some(Id(21)));
+		calls
+			.dispatch(
+				"VOICE_STATE_UPDATE",
+				&update(1, 21, "local"),
+				Some(Id(1)),
+				&emit,
+			)
+			.unwrap();
+		assert_eq!(calls.active, Some((Id(21), 5)));
+		assert!(calls.move_server.is_none());
+		let events = events.lock().unwrap();
+		assert_eq!(events.len(), 3);
+		assert!(matches!(
+			events[0],
+			Event::Voice(voice::Event::Moved {
+				from: Id(20),
+				channel: Id(21),
+				request: 5,
+			})
+		));
+		assert!(matches!(
+			&events[1],
+			Event::Voice(voice::Event::Server {
+				request: 5,
+				channel: Id(21),
+				token: Some(token),
+				endpoint: Some(endpoint),
+				..
+			}) if token.expose() == "moved-token" && endpoint == "moved.discord.media:443"
+		));
+		assert!(matches!(
+			&events[2],
+			Event::Voice(voice::Event::State {
+				channel: Some(Id(21)),
+				request: Some(5),
+				..
+			})
+		));
 	}
 
 	#[test]

@@ -1659,6 +1659,17 @@ out of the channel list unless it is viewable by permission. Synthetic tests onl
 This closes explicit visibility and stale-response paths, not the full role/overwrite permission
 mirror. Service permission failures remain authoritative; normal-user live behavior is unverified.
 
+**Move credentials** (December 28, 2026). A VOICE_SERVER_UPDATE names the channel its
+credentials belong to. A guild update for a channel other than the call's current one is
+now held and restated for that channel when the voice state reporting the move arrives,
+instead of restarting media on the channel being left; a later update for the current
+channel still supersedes it. A private call's update must still name the call's own
+channel, and one that omits the channel is ignored there as before. When a move is
+reported and the service names no voice server for the destination, the call rejoins
+within the existing attempt budget after two seconds rather than waiting out the thirty-second
+join deadline and failing a call the account is still in. Synthetic tests only; the arrival
+order and whether Discord always sends new credentials for a move are unverified.
+
 **Show hidden channels** (Settings › Chat › Channel list, off by default, saved in device
 preferences) lists the loaded channels of a server even when this account lacks VIEW_CHANNEL
 for them, together with the names of their categories. The gateway already delivers those
