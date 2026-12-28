@@ -4325,6 +4325,8 @@ voice-call-controls-disconnect = Отключить
 # Context: call_controls
 voice-call-controls-dismiss-call = Скрыть звонок
 # Context: call_controls
+voice-call-controls-fake-deafen = Имитировать режим «в наушниках»
+# Context: call_controls
 voice-call-controls-leaving-is-unavailable-in-the-offline-preview = Выход недоступен в офлайн-просмотре.
 # Context: call_failure
 voice-call-failure-copy-failure-reason = Копировать причину сбоя

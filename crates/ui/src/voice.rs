@@ -3959,6 +3959,7 @@ impl MessagingUi {
 			&& matches!(phase, Phase::Connected | Phase::Waiting);
 		let can_speak = state.can_speak(channel);
 		let deafened = self.voice_deafened;
+		let fake_deafen = state.voice.fake_deafen;
 		let muted = self.voice_muted || deafened || !can_speak;
 		let controls = self.controls_enabled(state);
 		let voice_toggles = controls || state.demo;
@@ -4006,6 +4007,7 @@ impl MessagingUi {
 		let mut camera_clicked = false;
 		let mut mute_clicked = false;
 		let mut deafen_clicked = false;
+		let mut fake_deafen_clicked = false;
 		let mut leave = false;
 		let mut stop_watching = false;
 		let mut row = ui.new_child(
@@ -4120,7 +4122,11 @@ impl MessagingUi {
 					crate::icons::Icon::More,
 					48.0,
 					true,
-					STAGE_TEXT,
+					if fake_deafen {
+						colors.accent
+					} else {
+						STAGE_TEXT
+					},
 					"More options",
 					"More call options",
 				);
@@ -4137,6 +4143,17 @@ impl MessagingUi {
 							.clicked()
 						{
 							deafen_clicked = true;
+							ui.close();
+						}
+						// Reported as deafened while this device keeps hearing; the microphone choice
+						// stays local, so a mute or push-to-talk still decides what others hear.
+						let mut fake = fake_deafen;
+						let checkbox = egui::Checkbox::new(
+							&mut fake,
+							crate::i18n::translate("voice-call-controls-fake-deafen"),
+						);
+						if ui.add_enabled(voice_toggles, checkbox).changed() {
+							fake_deafen_clicked = true;
 							ui.close();
 						}
 					});
@@ -4266,6 +4283,9 @@ impl MessagingUi {
 					commands.push(command);
 				}
 			}
+		}
+		if fake_deafen_clicked && let Some(command) = state.set_call_fake_deafen(!fake_deafen) {
+			commands.push(command);
 		}
 		if leave && let Some(command) = state.leave_call() {
 			commands.push(command);
@@ -5550,8 +5570,8 @@ pub(super) fn shown_participant(state: &State, entry: &RosterEntry) -> Participa
 			.as_ref()
 			.is_some_and(|own| own.id == participant.user)
 	{
-		participant.deafened = call.deafened;
-		participant.muted = call.self_muted();
+		participant.deafened = call.deafened || state.voice.fake_deafen;
+		participant.muted = call.self_muted() || state.voice.fake_deafen;
 		participant.server_muted |= call.server_muted;
 		participant.server_deafened |= call.server_deafened;
 	}

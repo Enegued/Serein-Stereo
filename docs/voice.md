@@ -148,6 +148,21 @@ Mute/deafen, saved input/output selection and focused V push-to-talk are impleme
 
 One-to-one DM calls accept only their expected peer. Group DM and server calls support up to 64 total participants, with independent bounded decoder/jitter state and mixed stereo playback. Only DAVE version 1 is accepted; encryption downgrades and group identities outside the authenticated participant roster fail closed. Stage channels and recording are unsupported. Outgoing screen sharing and macOS camera support is described below. Voice WebSocket resumption has a finite retry budget; an established call can then attempt bounded rejoining after media failure. A resumable main Gateway disconnect preserves the call; a fresh Gateway session invalidates it. Exhausted recovery requires an explicit new call. Voice credentials, ephemeral DAVE identities and audio stay in bounded session memory. The displayed privacy code applies to the current group epoch; identities are not remembered across calls. Comparing codes does not establish long-term identity verification or text-message encryption.
 
+**Fake deafen** (`voice-call-controls-fake-deafen`) is an optional session switch in the
+call bar's **More options** menu. While it is on, this account is reported to Discord as
+deafened — and therefore muted, since Discord reads a deafened account as muted — while the
+local playback gate stays open, so received audio keeps playing. It is presentation only:
+the microphone choice, push-to-talk, push-to-mute, permission and server-mute gates are
+untouched, so the local microphone keeps transmitting whenever those gates allow it and the
+user must mute or use push-to-talk to stay unheard. The switch is session-only, survives
+call switches and ends with the process; it is never saved to device preferences and no
+plugin is involved. The own voice row shows the reported deafened/muted state, matching what
+other participants see. Whether Discord keeps streaming audio to an account that reports
+`self_deaf` is service behavior this project does not control: the owner-controlled live gate
+below must confirm that audio still arrives, that other clients show the account as deafened
+and that the microphone stays silent when the user mutes or holds push-to-talk. It is not
+verified by synthetic tests.
+
 ## Group DM calls
 
 Connected one-to-one and group DM stages also show recipients who have not joined,

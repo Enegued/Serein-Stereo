@@ -4352,6 +4352,8 @@ voice-call-controls-disconnect = Ngắt kết nối
 # Context: call_controls
 voice-call-controls-dismiss-call = Loại bỏ cuộc gọi
 # Context: call_controls
+voice-call-controls-fake-deafen = Giả lập tắt tai nghe
+# Context: call_controls
 voice-call-controls-leaving-is-unavailable-in-the-offline-preview = Rời khỏi không có sẵn trong bản xem trước ngoại tuyến.
 # Context: call_failure
 voice-call-failure-copy-failure-reason = Sao chép lý do thất bại

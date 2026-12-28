@@ -4186,6 +4186,8 @@ voice-call-controls-disconnect = Rozłącz
 # Context: call_controls
 voice-call-controls-dismiss-call = Odrzuć połączenie
 # Context: call_controls
+voice-call-controls-fake-deafen = Symuluj wyciszenie słuchawek
+# Context: call_controls
 voice-call-controls-leaving-is-unavailable-in-the-offline-preview = Nie można opuścić rozmowy w podglądzie offline.
 # Context: call_failure
 voice-call-failure-copy-failure-reason = Skopiuj przyczynę błędu

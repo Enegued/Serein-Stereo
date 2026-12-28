@@ -4316,6 +4316,8 @@ voice-call-controls-disconnect = 断开连接
 # Context: call_controls
 voice-call-controls-dismiss-call = 关闭通话
 # Context: call_controls
+voice-call-controls-fake-deafen = 伪装耳机静音
+# Context: call_controls
 voice-call-controls-leaving-is-unavailable-in-the-offline-preview = 离线预览中无法离开通话。
 # Context: call_failure
 voice-call-failure-copy-failure-reason = 复制失败原因
