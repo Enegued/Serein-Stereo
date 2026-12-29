@@ -137,6 +137,22 @@ impl Language {
 		self.lookup(key, None)
 	}
 
+	/// The lower-case text of every message whose key starts with one of `prefixes`,
+	/// joined with spaces. The Settings search reads it so a page is found by the words
+	/// its rows show in the app language, not only by its own name.
+	pub(crate) fn searchable_text(self, prefixes: &[&str]) -> String {
+		let mut text = String::new();
+		for key in message_keys(self.source()) {
+			if prefixes.iter().any(|prefix| key.starts_with(prefix))
+				&& let Some(value) = self.try_text(key)
+			{
+				text.push_str(&value.to_lowercase());
+				text.push(' ');
+			}
+		}
+		text
+	}
+
 	fn text_with_args(self, key: &str, values: &[(&'static str, &str)]) -> String {
 		self.text_with_count(key, None, values)
 	}
@@ -284,6 +300,23 @@ impl Language {
 			_ => &ENGLISH,
 		}
 	}
+}
+
+/// Message keys declared in a Fluent catalog, without comments, terms, attributes or
+/// continuation lines.
+fn message_keys(source: &str) -> impl Iterator<Item = &str> {
+	source.lines().filter_map(|line| {
+		if line.is_empty() || line.starts_with([' ', '\t', '#', '-', '[', '.']) {
+			return None;
+		}
+		let (key, _) = line.split_once('=')?;
+		let key = key.trim();
+		(!key.is_empty()
+			&& key
+				.bytes()
+				.all(|byte| byte.is_ascii_alphanumeric() || byte == b'-' || byte == b'_'))
+		.then_some(key)
+	})
 }
 
 #[cfg(test)]
