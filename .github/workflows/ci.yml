@@ -16,7 +16,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest, windows-11-arm, ubuntu-latest]
+        # GitHub-hosted macOS runners (arm64 and x86_64) have not been handed out since
+        # 2026-12-23: jobs are cancelled before acquiring a runner. Re-add macos-15-intel
+        # here once GitHub restores capacity; release.yml already excludes macOS.
+        os: [windows-latest, windows-11-arm, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7.0.1
