@@ -478,6 +478,11 @@ impl MessagingUi {
 					.into_iter()
 					.find(|candidate| candidate.matches(page, Language::English))
 			}) {
+			// A fixture preview names the page it wants; advanced pages stay reachable
+			// there instead of being silently redirected to Appearance.
+			if page.advanced() {
+				self.show_advanced_settings = true;
+			}
 			self.settings.page = page;
 		}
 	}
