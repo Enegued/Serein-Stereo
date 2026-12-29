@@ -646,6 +646,20 @@ impl Voice {
 				pending.negotiation_revision = None;
 				pending.failed_candidate = false;
 				pending.started = Instant::now();
+			} else if let Some(rejoin) = self
+				.rejoin
+				.as_mut()
+				.filter(|rejoin| rejoin.generation == state.generation && rejoin.channel == *from)
+			{
+				// Media dropped before the move was reported, so the rejoin was scheduled for the
+				// channel this account just left: retarget it so the leave and the join name the
+				// destination instead of a channel Discord will not confirm leaving.
+				rejoin.channel = *channel;
+				rejoin.departed = false;
+				rejoin.departure_confirmed = false;
+				rejoin.camera = false;
+				rejoin.at = Some(Instant::now());
+				note(Level::Info, "rejoin retargeted after a move", &[]);
 			}
 			return None;
 		}
@@ -3078,6 +3092,50 @@ mod tests {
 			matches!(command, Some(Command::Voice(voice::Command::Leave { channel: Id(25), request: left })) if left == request)
 		);
 		assert!(!manager.rejoin.as_ref().unwrap().departure_confirmed);
+	}
+
+	#[test]
+	fn a_move_after_the_rejoin_was_scheduled_retargets_it_to_the_new_channel() {
+		let mut state = test_support::demo_state();
+		state.demo = false;
+		state.gateway_connected = true;
+		state.start_call(Id(25), false).unwrap();
+		let request = state.voice.active.as_ref().unwrap().request;
+		state.reconnect_call(request, 1, "Synthetic transport loss");
+		let mut manager = Voice::default();
+		// The socket closed before Discord reported the move, so the rejoin was scheduled for
+		// the channel this account has already left.
+		manager.rejoin = Some(Rejoin {
+			generation: state.generation,
+			channel: Id(25),
+			attempt: 1,
+			at: Some(Instant::now()),
+			recovered: None,
+			camera: true,
+			departed: true,
+			departure_confirmed: false,
+		});
+		let moved = || voice::Event::Moved {
+			from: Id(25),
+			channel: Id(37),
+			request,
+		};
+		let mut event = Event::Voice(moved());
+		assert!(manager.observe(&state, &mut event).is_none());
+		let rejoin = manager.rejoin.as_ref().expect("the move keeps the rejoin");
+		assert_eq!(rejoin.channel, Id(37));
+		assert!(!rejoin.departed && !rejoin.departure_confirmed);
+		assert!(!rejoin.camera, "the move ends the camera");
+		state.apply_voice(moved());
+		let command = manager.poll_rejoin(
+			&mut state,
+			&ui::MessagingUi::default(),
+			&egui::Context::default(),
+		);
+		assert!(
+			matches!(command, Some(Command::Voice(voice::Command::Leave { channel: Id(37), request: left })) if left == request),
+			"the rejoin leaves the destination instead of the channel left behind"
+		);
 	}
 
 	#[test]
