@@ -3545,6 +3545,10 @@ settings-chat-settings-channel-list = Lista kanałów
 settings-chat-settings-show-channels-you-cannot-currently-access = Pokaż kanały, do których aktualnie nie masz dostępu.
 # Context: chat_settings
 settings-chat-settings-show-hidden-channels = Pokaż ukryte kanały
+# Context: settings_navigation
+settings-advanced-toggle = Pokaż opcje zaawansowane
+# Context: settings_navigation
+settings-advanced-toggle-description = Sieć, aktualizacje, skróty klawiszowe, aktywność, przechowywanie i uprawnienia wiadomości.
 # Context: chat_settings
 settings-chat-settings-emoji = Emoji
 # Context: chat_settings
@@ -5372,34 +5376,6 @@ settings-cosmetics-gradient-names-description = Nazwy ról i użytkowników Nitr
 settings-cosmetics-clan-tags = Tagi serwerów
 settings-cosmetics-clan-tags-description = Tagi serwerów wyświetlane obok nazw użytkowników w profilach, na listach członków i w wiadomościach.
 typing-badge-typing = Pisze…
-setup-appearance-title = Dostosuj wygląd
-setup-appearance-body = Wybrany tryb i kolory są stosowane natychmiast
-setup-window-title = Przezroczystość okna
-setup-window-body = Pokaż pulpit przez panele Serein
-setup-window-transparency-description = Gdy efekt jest włączony, motywy mogą dostosowywać jego wygląd.
-setup-window-restart = Włączenie lub wyłączenie przezroczystości wymaga ponownego uruchomienia Serein. Twój wybór został zapisany.
-setup-desktop-title = Serein na pulpicie
-setup-desktop-body = Uruchamianie Serein wraz z komputerem, pasek tytułu i zasobnik systemowy
-setup-profiles-title = Ozdoby profilu
-setup-profiles-body = Ozdoby wyświetlane na tym urządzeniu przy awatarach, profilach i nazwach użytkowników
-setup-chat-title = Wygląd czatu
-setup-chat-body = Rozmiar tekstu, odstępy między wiadomościami i godziny ich wysłania
-setup-notifications-title = Powiadomienia
-setup-notifications-body = Co robi Serein, gdy otrzymujesz wiadomość podczas nieobecności
-setup-notifications-desktop-description = Banery powiadomień o wiadomościach prywatnych i wzmiankach. Ustawienia poszczególnych serwerów i kanałów możesz dostosować w ich menu.
-setup-notifications-sounds = Dźwięki powiadomień
-setup-notifications-sounds-description = Dźwięki wiadomości, połączeń i zdarzeń w rozmowach głosowych. Poszczególne dźwięki możesz wybrać w ustawieniach.
-setup-voice-title = Twój mikrofon
-setup-voice-body = Jakość dźwięku podczas rozmów. Urządzenia i poziomy głośności znajdziesz w ustawieniach.
-setup-voice-noise-description = Usuwaj dźwięki klawiatury, wentylatorów i otoczenia z sygnału mikrofonu przed jego wysłaniem.
-setup-later-in-settings = Wszystkie te opcje znajdziesz również w ustawieniach
-setup-back = Wstecz
-setup-skip = Pomiń
-setup-continue = Kontynuuj
-setup-done = Gotowe
-setup-run-again = Uruchom ponownie konfigurację początkową
-setup-run-again-description = Ponownie skonfiguruj wygląd, okno, integrację z pulpitem, ozdoby, czat, powiadomienia i rozmowy głosowe.
-setup-run-again-action = Rozpocznij
 mention-shortcut-silent = @silent — wyślij bez powiadomień push
 mention-shortcut-time = @time — wybierz znacznik czasu
 message-silent-indicator = Cicha wiadomość

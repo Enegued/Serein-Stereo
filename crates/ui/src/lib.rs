@@ -153,6 +153,7 @@ mod polls;
 mod profile_edit;
 mod reactions;
 mod reading;
+mod refresh_prompt;
 mod registered_games;
 pub mod screen;
 pub mod scroll;
@@ -174,7 +175,6 @@ mod server_roles;
 mod server_settings;
 mod server_stickers;
 mod settings;
-mod setup;
 mod shortcuts;
 mod skeleton;
 mod slowmode;
@@ -440,6 +440,9 @@ pub struct MessagingUi {
 	/// Server tags stay in profiles and lists; this only leaves them out of message headers.
 	pub hide_chat_server_tags: bool,
 	pub show_hidden_channels: bool,
+	/// Settings lists the advanced pages (network, updates, keybinds, activity, storage and
+	/// messaging permissions) while this is on; the device preference restores it.
+	pub show_advanced_settings: bool,
 	pub text_sizes: model::TextSizes,
 	/// Folds the home list's message requests away; the device preference restores it.
 	pub message_requests_collapsed: bool,
@@ -451,9 +454,6 @@ pub struct MessagingUi {
 	pub image_cache: model::CachePreferences,
 	/// Clock style for message times.
 	pub time_format: model::TimeFormat,
-	/// First-run setup still to show; the desktop restores and persists it.
-	pub setup_pending: bool,
-	setup_step: usize,
 	/// Latest disk use of the media and shared-artwork caches, once measured.
 	pub image_cache_usage: Option<[model::CacheUsage; 2]>,
 	/// An image cache partition the owner asked to empty; the desktop consumes it.
@@ -7350,11 +7350,7 @@ impl MessagingUi {
 			}
 		}
 		self.onboarding.show(&ctx, state, &mut commands);
-		if self.setup_pending {
-			self.show_setup(&ctx);
-		} else {
-			self.show_steady_refresh_prompt(&ctx);
-		}
+		self.show_steady_refresh_prompt(&ctx);
 		self.scroll.clear_if_unbound(&ctx);
 		self.scroll.paint(&ctx);
 		for (level, text) in self.extensions.take_notices() {

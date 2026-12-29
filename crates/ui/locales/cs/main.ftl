@@ -3665,6 +3665,10 @@ settings-chat-settings-channel-list = Seznam kanálů
 settings-chat-settings-show-channels-you-cannot-currently-access = Zobrazit kanály, ke kterým momentálně nemáte přístup.
 # Context: chat_settings
 settings-chat-settings-show-hidden-channels = Zobrazit skryté kanály
+# Context: settings_navigation
+settings-advanced-toggle = Zobrazit pokročilé možnosti
+# Context: settings_navigation
+settings-advanced-toggle-description = Síť, aktualizace, klávesové zkratky, aktivita, úložiště a oprávnění zpráv.
 # Context: chat_settings
 settings-chat-settings-emoji = Emoji
 # Context: chat_settings
@@ -5278,34 +5282,6 @@ new-message-hint = Přidejte přátele a začněte přímou zprávu nebo skupinu
 new-message-no-people-found = Nikdo neodpovídá hledání.
 new-message-create = Vytvořit zprávu
 new-message-cancel = Zrušit
-setup-appearance-title = Přizpůsobte si ho
-setup-appearance-body = Režim a barvy se projeví hned při výběru
-setup-window-title = Průhledné okno
-setup-window-body = Nechte plochu prosvítat za panely Serein
-setup-window-transparency-description = Motivy mohou efekt doladit, dokud je zapnutý.
-setup-window-restart = Zapnutí nebo vypnutí průhlednosti vyžaduje restart Serein. Vaše volba je už uložena.
-setup-desktop-title = Na vaší ploše
-setup-desktop-body = Zda se Serein spouští s počítačem, jeho záhlaví okna a oznamovací oblast
-setup-profiles-title = Kosmetika profilu
-setup-profiles-body = Co toto zařízení vykresluje kolem lidí a jejich jmen
-setup-chat-title = Jak se chat čte
-setup-chat-body = Velikost textu, rozestupy zpráv a čas u každé zprávy
-setup-notifications-title = Co se k vám dostane
-setup-notifications-body = Co Serein udělá, když přijde zpráva, zatímco jste jinde
-setup-notifications-desktop-description = Bannery pro přímé zprávy a zmínky. Servery a kanály doladíte v jejich nabídkách.
-setup-notifications-sounds = Zvuky oznámení
-setup-notifications-sounds-description = Zvuky zpráv, hovorů a hlasu. Jednotlivé zvuky vyberete v Nastavení.
-setup-voice-title = Váš mikrofon
-setup-voice-body = Jak zníte v hovorech. Zařízení a úrovně najdete v Nastavení.
-setup-voice-noise-description = Odfiltruje klávesnici, ventilátory a hluk místnosti dřív, než opustí váš mikrofon.
-setup-later-in-settings = Vše najdete i později v Nastavení
-setup-back = Zpět
-setup-skip = Přeskočit
-setup-continue = Pokračovat
-setup-done = Hotovo
-setup-run-again = Znovu spustit úvodní nastavení
-setup-run-again-description = Projděte znovu vzhled, okno, plochu, kosmetiku, chat, oznámení a hlas.
-setup-run-again-action = Spustit
 
 ## Zkratky pro oznámení a časové značky v editoru zpráv
 mention-shortcut-silent = @silent — odeslat bez push oznámení

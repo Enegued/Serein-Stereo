@@ -2112,8 +2112,6 @@ impl Desktop {
 		}
 		#[cfg(feature = "demo")]
 		if demo {
-			// Fixtures never show first-run setup unless a capture asks for it.
-			messaging.setup_pending = false;
 			// After app_settings.apply, which restores the saved push-to-talk preference:
 			// the voice-ptt fixture holds push-to-talk so the local ring renders offline.
 			if demo_voice_ptt {
@@ -2121,12 +2119,6 @@ impl Desktop {
 			}
 			messaging.reading_preferences.compact_messages =
 				std::env::args().any(|arg| arg == "--demo-compact");
-			if let Some(step) = std::env::args().find_map(|arg| {
-				arg.strip_prefix("--demo-setup")
-					.map(|rest| rest.trim_start_matches('=').parse().unwrap_or(0))
-			}) {
-				messaging.preview_setup(step);
-			}
 			messaging.transparency_blur = transparency_available;
 			// Robin stays pinned on home. #getting-started is the guild Favorites row.
 			let _ = messaging

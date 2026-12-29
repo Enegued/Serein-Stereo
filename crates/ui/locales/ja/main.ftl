@@ -3548,6 +3548,10 @@ settings-chat-settings-channel-list = チャンネルリスト
 settings-chat-settings-show-channels-you-cannot-currently-access = 現在アクセスできないチャンネルを表示します。
 # Context: chat_settings
 settings-chat-settings-show-hidden-channels = 隠しチャンネルを表示する
+# Context: settings_navigation
+settings-advanced-toggle = 詳細オプションを表示
+# Context: settings_navigation
+settings-advanced-toggle-description = ネットワーク、更新、キー割り当て、アクティビティ、ストレージ、メッセージ権限。
 # Context: chat_settings
 settings-chat-settings-emoji = 絵文字
 # Context: chat_settings
@@ -5377,34 +5381,6 @@ settings-cosmetics-gradient-names-description = 複数の色を組み合わせ�
 settings-cosmetics-clan-tags = サーバータグ
 settings-cosmetics-clan-tags-description = プロフィール、メンバー一覧、メッセージ内のユーザー名の横にサーバータグを表示します。
 typing-badge-typing = 入力中…
-setup-appearance-title = 外観をカスタマイズ
-setup-appearance-body = 選んだテーマや色はすぐに反映されます
-setup-window-title = ウィンドウの透過
-setup-window-body = Sereinのパネルの背後にデスクトップを表示します
-setup-window-transparency-description = 有効なときは、テーマで効果を調整できます。
-setup-window-restart = 透過の有効・無効を切り替えるにはSereinの再起動が必要です。設定は今すぐ保存されます。
-setup-desktop-title = デスクトップ設定
-setup-desktop-body = 自動起動、タイトルバー、システムトレイの設定
-setup-profiles-title = プロフィールの装飾
-setup-profiles-body = ユーザー名やプロフィールの周囲に表示する装飾を設定します
-setup-chat-title = チャットの表示
-setup-chat-body = 文字サイズ、メッセージの間隔、時刻の表示を設定します
-setup-notifications-title = 通知設定
-setup-notifications-body = 別の作業中にメッセージが届いたときの動作を設定します
-setup-notifications-desktop-description = DMやメンションのバナー通知です。サーバーやチャンネルごとのメニューで細かく設定できます。
-setup-notifications-sounds = 通知音
-setup-notifications-sounds-description = メッセージ、通話、ボイスの通知音です。個別の音は設定から選択できます。
-setup-voice-title = マイク設定
-setup-voice-body = 通話時の音声を調整します。デバイスや音量は設定から変更できます。
-setup-voice-noise-description = キーボードやファン、室内のノイズをマイク音声から除去します。
-setup-later-in-settings = すべての項目は後から設定で変更できます
-setup-back = 戻る
-setup-skip = スキップ
-setup-continue = 続ける
-setup-done = 完了
-setup-run-again = 初期設定をやり直す
-setup-run-again-description = 外観、ウィンドウ、デスクトップ、装飾、チャット、通知、音声の設定をもう一度行います。
-setup-run-again-action = 開始
 mention-shortcut-silent = @silent — プッシュ通知なしで送信
 mention-shortcut-time = @time — タイムスタンプを選択
 message-silent-indicator = サイレント

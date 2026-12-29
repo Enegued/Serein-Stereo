@@ -3653,6 +3653,10 @@ settings-chat-settings-channel-list = Liste des chaînes
 settings-chat-settings-show-channels-you-cannot-currently-access = Afficher les chaînes auxquelles vous ne pouvez pas accéder actuellement.
 # Context: chat_settings
 settings-chat-settings-show-hidden-channels = Afficher les chaînes masquées
+# Context: settings_navigation
+settings-advanced-toggle = Afficher les options avancées
+# Context: settings_navigation
+settings-advanced-toggle-description = Réseau, mises à jour, raccourcis, activité, stockage et permissions de messagerie.
 # Context: chat_settings
 settings-chat-settings-emoji = Émojis
 # Context: chat_settings
@@ -5271,34 +5275,6 @@ new-message-hint = Ajoutez des amis pour démarrer un message privé ou un group
 new-message-no-people-found = Personne ne correspond à cette recherche.
 new-message-create = Créer un message
 new-message-cancel = Annuler
-setup-appearance-title = À votre image
-setup-appearance-body = Le mode et les couleurs s'appliquent dès que vous les choisissez
-setup-window-title = Voir à travers la fenêtre
-setup-window-body = Laissez votre bureau apparaître derrière les panneaux de Serein
-setup-window-transparency-description = Les thèmes peuvent ajuster l'effet tant qu'il est activé.
-setup-window-restart = Serein doit redémarrer pour activer ou désactiver la transparence. Votre choix est déjà enregistré.
-setup-desktop-title = Sur votre bureau
-setup-desktop-body = Lancement de Serein au démarrage de l'ordinateur, barre de titre et zone de notification
-setup-profiles-title = Cosmétiques de profil
-setup-profiles-body = Ce que cet appareil affiche autour des personnes et de leurs noms
-setup-chat-title = Lecture du chat
-setup-chat-body = Taille du texte, espacement des messages et heure sur chaque message
-setup-notifications-title = Ce qui vous parvient
-setup-notifications-body = Ce que fait Serein lorsqu'un message arrive pendant que vous êtes ailleurs
-setup-notifications-desktop-description = Bannières pour les messages privés et les mentions. Affinez les serveurs et les salons depuis leurs menus.
-setup-notifications-sounds = Sons de notification
-setup-notifications-sounds-description = Sons des messages, des appels et du vocal. Choisissez-les un par un dans les Paramètres.
-setup-voice-title = Votre micro
-setup-voice-body = Comment on vous entend en appel. Les périphériques et les niveaux se trouvent dans les Paramètres.
-setup-voice-noise-description = Filtre les claviers, les ventilateurs et les bruits de la pièce avant qu'ils ne quittent votre micro.
-setup-later-in-settings = Tout cela reste disponible dans les Paramètres
-setup-back = Retour
-setup-skip = Passer
-setup-continue = Continuer
-setup-done = Terminé
-setup-run-again = Relancer la configuration initiale
-setup-run-again-description = Parcourez à nouveau l'apparence, la fenêtre, le bureau, les cosmétiques, le chat, les notifications et la voix.
-setup-run-again-action = Commencer
 mention-shortcut-silent = @silent — envoyer sans notifications push
 mention-shortcut-time = @time — choisir un horodatage
 message-silent-indicator = Silencieux

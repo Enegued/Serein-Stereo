@@ -2481,6 +2481,80 @@ pub fn blur_control(ui: &mut egui::Ui, label: &str, hint: &str, blur: &mut u8) -
 	response
 }
 
+/// Row filter for the Settings search. While a query is active, rows whose own words do not
+/// match it are skipped, and `group` draws the surviving rows flat instead of in cards.
+const SETTINGS_FILTER: &str = "settings-row-filter";
+/// How many rows the active Settings search has drawn so far on the open page.
+const SETTINGS_ROWS: &str = "settings-row-count";
+
+/// Starts a Settings page's row count; the search reads it to tell an empty page from a full one.
+pub fn reset_settings_rows(ui: &egui::Ui) {
+	ui.ctx()
+		.data_mut(|data| data.insert_temp(egui::Id::unique(SETTINGS_ROWS), 0usize));
+}
+
+/// Rows the active Settings search has drawn on the open page.
+pub fn settings_rows(ui: &egui::Ui) -> usize {
+	ui.ctx().data(|data| {
+		data.get_temp::<usize>(egui::Id::unique(SETTINGS_ROWS))
+			.unwrap_or(0)
+	})
+}
+
+fn count_row(ui: &egui::Ui) {
+	if settings_filter(ui).is_none() {
+		return;
+	}
+	ui.ctx().data_mut(|data| {
+		let count = data
+			.get_temp::<usize>(egui::Id::unique(SETTINGS_ROWS))
+			.unwrap_or(0);
+		data.insert_temp(egui::Id::unique(SETTINGS_ROWS), count + 1);
+	});
+}
+
+/// Sets or clears the Settings search query for the rows drawn from now on.
+pub fn set_settings_filter(ui: &egui::Ui, query: Option<&str>) {
+	let id = egui::Id::unique(SETTINGS_FILTER);
+	match query.map(str::trim).filter(|query| !query.is_empty()) {
+		Some(query) => {
+			ui.ctx()
+				.data_mut(|data| data.insert_temp(id, query.to_lowercase()));
+		}
+		None => {
+			ui.ctx().data_mut(|data| data.remove_temp::<String>(id));
+		}
+	}
+}
+
+fn settings_filter(ui: &egui::Ui) -> Option<String> {
+	ui.ctx()
+		.data(|data| data.get_temp::<String>(egui::Id::unique(SETTINGS_FILTER)))
+}
+
+/// Whether a row's own words match the active Settings query, if any.
+fn row_matches(ui: &egui::Ui, label: &str, detail: Option<&str>) -> bool {
+	let Some(query) = settings_filter(ui) else {
+		return true;
+	};
+	let words = format!("{label} {}", detail.unwrap_or_default()).to_lowercase();
+	query.split_whitespace().all(|word| words.contains(word))
+}
+
+/// Paints the accent outline around a row the Settings search matched, so the found row stands out.
+fn mark_match(ui: &egui::Ui, rect: egui::Rect) {
+	if settings_filter(ui).is_none() {
+		return;
+	}
+	let p = palette(ui);
+	ui.painter().rect_stroke(
+		rect.expand(4.0),
+		8,
+		Stroke::new(1.0, p.accent),
+		egui::StrokeKind::Outside,
+	);
+}
+
 pub fn switch(
 	ui: &mut egui::Ui,
 	label: &str,
@@ -2489,6 +2563,10 @@ pub fn switch(
 ) -> egui::Response {
 	let label = crate::i18n::translate_if_key(label);
 	let description = description.map(crate::i18n::translate_if_key);
+	if !row_matches(ui, &label, description.as_deref()) {
+		return ui.allocate_response(egui::Vec2::ZERO, egui::Sense::hover());
+	}
+	count_row(ui);
 	let p = palette(ui);
 	let width = ui.available_width();
 	let text_width = (width - 64.0).max(80.0);
@@ -2560,6 +2638,7 @@ pub fn switch(
 			egui::StrokeKind::Outside,
 		);
 	}
+	mark_match(ui, rect);
 	response
 }
 
@@ -2676,6 +2755,9 @@ pub fn label(ui: &mut egui::Ui, text: &str) -> egui::Response {
 /// Small muted explanation under a form control.
 pub fn hint(ui: &mut egui::Ui, text: &str) {
 	let text = crate::i18n::translate_if_key(text);
+	if !row_matches(ui, &text, None) {
+		return;
+	}
 	let colors = palette(ui);
 	ui.add_space(4.0);
 	ui.add(egui::Label::new(RichText::new(text).size(12.0).color(colors.muted)).wrap());
@@ -2717,6 +2799,9 @@ pub enum Level {
 /// coloured labels these dialogs used to print.
 pub fn notice(ui: &mut egui::Ui, level: Level, text: &str) {
 	let text = crate::i18n::translate_if_key(text);
+	if !row_matches(ui, &text, None) {
+		return;
+	}
 	let colors = palette(ui);
 	let (tint, icon) = match level {
 		Level::Info => (colors.accent, crate::icons::Icon::Help),
@@ -2812,6 +2897,11 @@ pub fn list_height(ui: &egui::Ui, reserved: f32) -> f32 {
 
 /// Rounded settings card that groups related rows on the raised surface.
 pub fn card<R>(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
+	if settings_filter(ui).is_some() {
+		// Searching Settings draws the surviving rows flat, so a card with no matching row
+		// takes no space and leaves no empty frame behind.
+		return add(ui);
+	}
 	let p = palette(ui);
 	egui::Frame::new()
 		.fill(p.raised)
@@ -2905,6 +2995,10 @@ pub fn segmented(ui: &mut egui::Ui, labels: &[&str], selected: usize) -> Option<
 		.iter()
 		.map(|label| crate::i18n::translate_if_key(label))
 		.collect();
+	if !row_matches(ui, &labels.join(" "), None) {
+		return None;
+	}
+	count_row(ui);
 	let p = palette(ui);
 	let font = FontId::new(13.0, medium_family(ui.ctx()));
 	let widths: Vec<f32> = labels
@@ -3250,15 +3344,19 @@ pub fn row<R>(
 	title: &str,
 	detail: Option<&str>,
 	control: impl FnOnce(&mut egui::Ui) -> R,
-) -> R {
+) -> Option<R> {
 	let title = crate::i18n::translate_if_key(title);
 	let detail = detail.map(crate::i18n::translate_if_key);
+	if !row_matches(ui, &title, detail.as_deref()) {
+		return None;
+	}
+	count_row(ui);
 	let p = palette(ui);
 	let width = ui.available_width();
 	// Too narrow for text and control side by side: a pair of buttons would overlap the text.
 	if width < NARROW_ROW {
-		return ui
-			.vertical(|ui| {
+		return Some(
+			ui.vertical(|ui| {
 				ui.spacing_mut().item_spacing.y = 8.0;
 				ui.add(egui::Label::new(medium(ui, &title, 15.0).color(p.text_strong)).wrap());
 				if let Some(detail) = detail {
@@ -3272,28 +3370,32 @@ pub fn row<R>(
 				})
 				.inner
 			})
-			.inner;
+			.inner,
+		);
 	}
 	let text_width = (width * 0.55).max(120.0);
-	ui.horizontal(|ui| {
-		ui.spacing_mut().item_spacing.x = 12.0;
-		ui.allocate_ui_with_layout(
-			egui::vec2(text_width, 0.0),
-			egui::Layout::top_down(egui::Align::Min),
-			|ui| {
-				ui.spacing_mut().item_spacing.y = 2.0;
-				ui.add(egui::Label::new(medium(ui, &title, 15.0).color(p.text_strong)).wrap());
-				if let Some(detail) = detail {
-					ui.add(
-						egui::Label::new(RichText::new(detail).size(13.0).color(p.muted)).wrap(),
-					);
-				}
-			},
-		);
-		ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), control)
-			.inner
-	})
-	.inner
+	Some(
+		ui.horizontal(|ui| {
+			ui.spacing_mut().item_spacing.x = 12.0;
+			ui.allocate_ui_with_layout(
+				egui::vec2(text_width, 0.0),
+				egui::Layout::top_down(egui::Align::Min),
+				|ui| {
+					ui.spacing_mut().item_spacing.y = 2.0;
+					ui.add(egui::Label::new(medium(ui, &title, 15.0).color(p.text_strong)).wrap());
+					if let Some(detail) = detail {
+						ui.add(
+							egui::Label::new(RichText::new(detail).size(13.0).color(p.muted))
+								.wrap(),
+						);
+					}
+				},
+			);
+			ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), control)
+				.inner
+		})
+		.inner,
+	)
 }
 
 /// Quiet inline action for secondary verbs such as "Reset" or "Try again": muted text that
@@ -3636,17 +3738,27 @@ pub fn slider_row<T: egui::emath::Numeric>(
 ) -> egui::Response {
 	let title = crate::i18n::translate_if_key(title);
 	let detail = detail.map(crate::i18n::translate_if_key);
+	if !row_matches(ui, &title, detail.as_deref()) {
+		return ui.allocate_response(egui::Vec2::ZERO, egui::Sense::hover());
+	}
+	count_row(ui);
 	let p = palette(ui);
 	ui.spacing_mut().item_spacing.y = 4.0;
 	ui.add(egui::Label::new(medium(ui, &title, 15.0).color(p.text_strong)).wrap());
 	if let Some(detail) = detail {
 		ui.add(egui::Label::new(RichText::new(detail).size(13.0).color(p.muted)).wrap());
 	}
-	slider(ui, value, range, suffix)
+	let response = slider(ui, value, range, suffix);
+	mark_match(ui, response.rect);
+	response
 }
 
 /// Hairline between rows inside a [`card`], with the card's vertical rhythm.
 pub fn card_divider(ui: &mut egui::Ui) {
+	if settings_filter(ui).is_some() {
+		// Searching Settings lists matching rows flat, so a separator between them says nothing.
+		return;
+	}
 	let p = palette(ui);
 	ui.add_space(6.0);
 	let (rect, _) =
@@ -3659,6 +3771,21 @@ pub fn card_divider(ui: &mut egui::Ui) {
 /// Card body with a group title above it, the way every settings page introduces a group.
 pub fn group<R>(ui: &mut egui::Ui, title: &str, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
 	let title = crate::i18n::translate_if_key(title);
+	if let Some(query) = settings_filter(ui) {
+		// While searching, each group draws its surviving rows flat: no title, no card, and a
+		// group that matches nothing takes no space at all.
+		if query
+			.split_whitespace()
+			.all(|word| title.to_lowercase().contains(word))
+		{
+			// The group's own name matched: show every row it holds.
+			set_settings_filter(ui, None);
+			let result = add(ui);
+			set_settings_filter(ui, Some(&query));
+			return result;
+		}
+		return add(ui);
+	}
 	let p = palette(ui);
 	ui.add_space(4.0);
 	ui.label(eyebrow(ui, title, p.muted));
@@ -3773,5 +3900,32 @@ mod sign_in_widget_tests {
 			.drop_without_applying_deltas();
 		}
 		set_extension_theme(None);
+	}
+
+	#[test]
+	fn settings_search_matches_a_row_by_its_words() {
+		let ctx = egui::Context::default();
+		let matches = |query: Option<&str>| {
+			let mut result = false;
+			ctx.run_ui(egui::RawInput::default(), |ui| {
+				set_settings_filter(ui, query);
+				result = row_matches(
+					ui,
+					"Fake deafen",
+					Some("Stay audible while shown as deafened"),
+				);
+				set_settings_filter(ui, None);
+			})
+			.drop_without_applying_deltas();
+			result
+		};
+		assert!(matches(None), "no query shows every row");
+		assert!(matches(Some("deafen")));
+		assert!(matches(Some("AUDIBLE deafened")), "every word must match");
+		assert!(!matches(Some("microphone")));
+		assert!(
+			!matches(Some("audible microphone")),
+			"one missing word hides the row"
+		);
 	}
 }

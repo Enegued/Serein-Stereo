@@ -3714,6 +3714,10 @@ settings-chat-settings-channel-list = Channel list
 settings-chat-settings-show-channels-you-cannot-currently-access = Show channels you cannot currently access.
 # Context: chat_settings
 settings-chat-settings-show-hidden-channels = Show hidden channels
+# Context: settings_navigation
+settings-advanced-toggle = Show advanced options
+# Context: settings_navigation
+settings-advanced-toggle-description = Network, updates, keybinds, activity, storage and messaging permissions.
 # Context: chat_settings
 settings-chat-settings-emoji = Emoji
 # Context: chat_settings
@@ -5340,34 +5344,6 @@ new-message-create = Create Message
 new-message-cancel = Cancel
 
 ## crates/ui/src/setup.rs
-setup-appearance-title = Make it yours
-setup-appearance-body = Mode and colours apply as you pick them
-setup-window-title = See through the window
-setup-window-body = Let your desktop show behind Serein's panels
-setup-window-transparency-description = Themes can tune the effect while it is on.
-setup-window-restart = Serein needs a restart before transparency turns on or off. Your choice is saved now.
-setup-desktop-title = On your desktop
-setup-desktop-body = Whether Serein opens with your computer, its title bar and the tray
-setup-profiles-title = Profile cosmetics
-setup-profiles-body = What this device draws around people and their names
-setup-chat-title = How chat reads
-setup-chat-body = Text size, message spacing and the clock on every message
-setup-notifications-title = What reaches you
-setup-notifications-body = What Serein does when a message arrives while you are elsewhere
-setup-notifications-desktop-description = Banners for direct messages and mentions. Fine-tune servers and channels from their menus.
-setup-notifications-sounds = Notification sounds
-setup-notifications-sounds-description = Message, call and voice sounds. Pick individual ones in Settings.
-setup-voice-title = Your microphone
-setup-voice-body = How you sound in calls. Devices and levels are in Settings.
-setup-voice-noise-description = Filter keyboards, fans and room noise before it leaves your microphone.
-setup-later-in-settings = All of this stays in Settings
-setup-back = Back
-setup-skip = Skip
-setup-continue = Continue
-setup-done = Done
-setup-run-again = Run first-time setup again
-setup-run-again-description = Walk through appearance, window, desktop, cosmetics, chat, notifications and voice again.
-setup-run-again-action = Start
 
 ## Composer notification and timestamp shortcuts
 mention-shortcut-silent = @silent — send without push notifications

@@ -3611,6 +3611,10 @@ settings-chat-settings-channel-list = 채널 목록
 settings-chat-settings-show-channels-you-cannot-currently-access = 현재 접근할 수 없는 채널을 표시합니다.
 # Context: chat_settings
 settings-chat-settings-show-hidden-channels = 숨겨진 채널 표시
+# Context: settings_navigation
+settings-advanced-toggle = 고급 옵션 표시
+# Context: settings_navigation
+settings-advanced-toggle-description = 네트워크, 업데이트, 키 바인드, 활동, 저장소 및 메시지 권한.
 # Context: chat_settings
 settings-chat-settings-emoji = 이모지
 # Context: chat_settings
@@ -5200,34 +5204,6 @@ new-message-create = 메시지 만들기
 new-message-cancel = 취소
 
 ## crates/ui/src/setup.rs
-setup-appearance-title = 나만의 스타일로
-setup-appearance-body = 모드와 색상은 선택하는 즉시 적용됩니다
-setup-window-title = 투명한 창
-setup-window-body = Serein 패널 뒤로 바탕 화면이 보이도록 합니다
-setup-window-transparency-description = 효과가 켜져 있는 동안 테마에서 조절할 수 있습니다.
-setup-window-restart = 투명도를 켜거나 끄려면 Serein을 다시 시작해야 합니다. 선택 사항은 지금 저장됩니다.
-setup-desktop-title = 데스크톱에서
-setup-desktop-body = 컴퓨터 시작 시 실행, 제목 표시줄, 트레이 설정입니다
-setup-profiles-title = 프로필 꾸미기
-setup-profiles-body = 이 기기에서 사람과 이름 주변에 표시할 요소입니다
-setup-chat-title = 편안한 채팅
-setup-chat-body = 글자 크기, 메시지 간격, 메시지마다 표시되는 시간입니다
-setup-notifications-title = 알림 받기
-setup-notifications-body = 다른 작업을 할 때 메시지가 도착하면 Serein이 수행할 동작입니다
-setup-notifications-desktop-description = 다이렉트 메시지와 멘션 배너입니다. 서버와 채널은 각 메뉴에서 세부 조정하세요.
-setup-notifications-sounds = 알림음
-setup-notifications-sounds-description = 메시지, 통화, 음성 소리입니다. 개별 소리는 설정에서 선택하세요.
-setup-voice-title = 내 마이크
-setup-voice-body = 통화에서 들리는 내 목소리입니다. 장치와 레벨은 설정에서 조절하세요.
-setup-voice-noise-description = 마이크에서 전송되기 전에 키보드, 팬, 실내 잡음을 걸러냅니다.
-setup-later-in-settings = 이 항목들은 모두 설정에서 변경할 수 있습니다
-setup-back = 뒤로
-setup-skip = 건너뛰기
-setup-continue = 계속
-setup-done = 완료
-setup-run-again = 초기 설정 다시 실행
-setup-run-again-description = 외관, 창, 데스크톱, 꾸미기, 채팅, 알림, 음성 설정을 다시 진행합니다.
-setup-run-again-action = 시작
 
 ## Composer notification and timestamp shortcuts
 mention-shortcut-silent = @silent — 푸시 알림 없이 보내기

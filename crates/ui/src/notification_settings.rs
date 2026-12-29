@@ -386,7 +386,7 @@ impl MessagingUi {
 					)
 				},
 			)
-			.clicked()
+			.is_some_and(|response| response.clicked())
 			{
 				self.open_voice_settings();
 			}

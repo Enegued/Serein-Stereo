@@ -52,6 +52,7 @@ impl Settings {
 			update_nightly: ui.updates.nightly,
 			notification_options: ui.notification_options,
 			show_hidden_channels: ui.show_hidden_channels,
+			show_advanced_settings: ui.show_advanced_settings,
 			text_sizes: ui.text_sizes,
 			hide_nitro_emojis: ui.hide_nitro_emojis,
 			convert_emoticons: ui.convert_emoticons,
@@ -93,7 +94,6 @@ impl Settings {
 			image_cache: ui.image_cache,
 			time_format: ui.time_format,
 			diagnostics_log: ui.diagnostics_log,
-			setup_done: !ui.setup_pending,
 			network_bypass: ui.network_bypass.clone(),
 			grouped_plugins: ui.extensions.grouped().iter().cloned().collect(),
 			plugin_bar_left: ui.extensions.bar_left,
@@ -117,6 +117,7 @@ impl Settings {
 		ui.updates.nightly = value.update_nightly;
 		ui.notification_options = value.notification_options;
 		ui.show_hidden_channels = value.show_hidden_channels;
+		ui.show_advanced_settings = value.show_advanced_settings;
 		ui.text_sizes = value.text_sizes;
 		ui.hide_nitro_emojis = value.hide_nitro_emojis;
 		ui.convert_emoticons = value.convert_emoticons;
@@ -132,7 +133,7 @@ impl Settings {
 		ui.gpu_preference = value.gpu_preference;
 		ui.graphics_api = value.graphics_api;
 		ui.steady_refresh_rate = value.steady_refresh_rate;
-		// Like setup below: unreadable preferences must not ask again on every launch.
+		// Unreadable preferences must not ask again on every launch.
 		ui.steady_refresh_prompted = !self.loaded || value.steady_refresh_prompted;
 		ui.primary_color = value.primary_color;
 		ui.transparency_blur = value.transparency_blur;
@@ -164,8 +165,6 @@ impl Settings {
 		ui.extensions
 			.set_grouped(value.grouped_plugins.iter().cloned().collect());
 		ui.extensions.bar_left = value.plugin_bar_left;
-		// Unreadable preferences fall back to defaults; never nag with setup on every launch.
-		ui.setup_pending = self.loaded && !value.setup_done;
 		ui::local_time::set_format(ui.time_format, ui.language);
 	}
 }
@@ -737,7 +736,6 @@ mod tests {
 		ui.preload_on_hover = defaults.preload_on_hover;
 		ui.auto_idle = defaults.auto_idle;
 		ui.custom_title_bar = defaults.custom_title_bar;
-		ui.setup_pending = !defaults.setup_done;
 		settings.observe(&ui);
 		assert!(
 			!settings.state.touched,
