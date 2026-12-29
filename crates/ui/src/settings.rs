@@ -3,6 +3,13 @@
 use crate::{MessagingUi, design, i18n::Language, icons};
 use client_core::State;
 use egui::RichText;
+use std::collections::HashMap;
+use std::sync::{LazyLock, Mutex};
+
+/// Lower-case text of each page's rows for one language, filled the first time the search
+/// reads that page and kept afterwards, keyed by the resolved language and page index.
+static PAGE_SEARCH_TEXT: LazyLock<Mutex<HashMap<(u8, u8), String>>> =
+	LazyLock::new(|| Mutex::new(HashMap::new()));
 
 #[derive(Default)]
 pub(super) struct Settings {
@@ -162,6 +169,58 @@ impl Page {
 	fn description(self, language: Language) -> String {
 		language.text(self.description_key())
 	}
+	/// Fluent key prefixes of the messages this page draws: the search reads their text so
+	/// a row is found by the words the user reads, in whatever language the app is set to.
+	fn key_prefixes(self) -> &'static [&'static str] {
+		match self {
+			Self::Account => &["settings-account-page-"],
+			Self::Profile => &["profile-edit-"],
+			Self::General => &["general-"],
+			Self::Network => &["network-"],
+			Self::LanguageTime => &["language-", "time-format-"],
+			Self::Appearance => &[
+				"settings-appearance-settings-",
+				"settings-cosmetics",
+				"settings-colour-preset-settings-",
+				"settings-text-size",
+				"reading-layout-settings-",
+				"reading-zoom-row-",
+				"fonts-show-",
+			],
+			Self::Chat => &[
+				"settings-chat-settings-",
+				"settings-chat-box",
+				"settings-convert-emoticons",
+				"settings-preload-on-hover",
+				"reading-chat-reading-settings-",
+			],
+			Self::MessagingPermissions => &["messaging-permissions-"],
+			Self::Notifications => &[
+				"notification-settings-",
+				"settings-auto-idle",
+				"settings-idle-after",
+			],
+			Self::Activity => &["settings-activity-"],
+			Self::Voice => &["voice-"],
+			Self::Keybinds => &["keybinds-"],
+			Self::Storage => &["settings-storage-page-", "settings-image-cache-"],
+			Self::Updates => &["updates-update-settings-"],
+			Self::Extensions => &["extensions-ui-"],
+			Self::Themes => &["theme-editor-"],
+		}
+	}
+	/// Whether the page's own rows match `query` in `language`. The page text is built once
+	/// per language, so a search costs a substring test rather than a catalog walk.
+	fn rows_match(self, query: &str, language: Language) -> bool {
+		let key = (language.resolved() as u8, self as u8);
+		let mut cache = PAGE_SEARCH_TEXT
+			.lock()
+			.unwrap_or_else(|poisoned| poisoned.into_inner());
+		let text = cache
+			.entry(key)
+			.or_insert_with(|| language.searchable_text(self.key_prefixes()));
+		query.split_whitespace().all(|word| text.contains(word))
+	}
 	fn matches(self, query: &str, language: Language) -> bool {
 		let keywords = match self {
 			Self::Account => "my account profile logout",
@@ -206,6 +265,7 @@ impl Page {
 		keywords.contains(query)
 			|| self.label(language).to_lowercase().contains(query)
 			|| self.description(language).to_lowercase().contains(query)
+			|| self.rows_match(query, language)
 	}
 }
 
@@ -2304,5 +2364,18 @@ mod page_tests {
 		assert!(!Page::Updates.listed(true, false, false));
 		assert!(Page::Updates.listed(true, true, false));
 		assert!(Page::Appearance.listed(true, false, false));
+	}
+
+	#[test]
+	fn search_finds_a_page_by_the_words_its_rows_show_in_the_app_language() {
+		let french = Language::French;
+		// French row words no English keyword or page name carries: the row is what the user reads.
+		assert!(Page::Voice.matches("bruit", french));
+		assert!(Page::Chat.matches("émoticônes", french));
+		assert!(!Page::Voice.matches("émoticônes", french));
+		// The same holds in English: a row word the keyword list does not hold still finds the page.
+		assert!(Page::Appearance.matches("chat", Language::English));
+		// The English keywords keep working whatever the app language.
+		assert!(Page::Voice.matches("deafen", french));
 	}
 }
