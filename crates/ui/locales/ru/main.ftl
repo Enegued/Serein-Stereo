@@ -3681,6 +3681,10 @@ settings-chat-settings-channel-list = Список каналов
 settings-chat-settings-show-channels-you-cannot-currently-access = Показывать каналы, к которым у вас сейчас нет доступа.
 # Context: chat_settings
 settings-chat-settings-show-hidden-channels = Показывать скрытые каналы
+# Context: settings_navigation
+settings-advanced-toggle = Показать дополнительные параметры
+# Context: settings_navigation
+settings-advanced-toggle-description = Сеть, обновления, горячие клавиши, активность, хранилище и разрешения для сообщений.
 # Context: chat_settings
 settings-chat-settings-emoji = Эмодзи
 # Context: chat_settings
@@ -5297,34 +5301,6 @@ new-message-hint = Добавьте друзей, чтобы начать лич
 new-message-no-people-found = Никто не найден.
 new-message-create = Создать сообщение
 new-message-cancel = Отмена
-setup-appearance-title = Сделайте по-своему
-setup-appearance-body = Режим и цвета применяются сразу после выбора
-setup-window-title = Прозрачное окно
-setup-window-body = Пусть рабочий стол просвечивает сквозь панели Serein
-setup-window-transparency-description = Пока эффект включён, темы могут его настраивать.
-setup-window-restart = Чтобы включить или выключить прозрачность, нужно перезапустить Serein. Ваш выбор уже сохранён.
-setup-desktop-title = На рабочем столе
-setup-desktop-body = Запускать ли Serein вместе с компьютером, заголовок окна и трей
-setup-profiles-title = Оформление профилей
-setup-profiles-body = Что это устройство отображает вокруг людей и их имён
-setup-chat-title = Как выглядит чат
-setup-chat-body = Размер текста, интервалы между сообщениями и время у каждого сообщения
-setup-notifications-title = Что до вас доходит
-setup-notifications-body = Что делает Serein, когда приходит сообщение, а вы заняты другим
-setup-notifications-desktop-description = Баннеры для личных сообщений и упоминаний. Серверы и каналы можно настроить через их меню.
-setup-notifications-sounds = Звуки уведомлений
-setup-notifications-sounds-description = Звуки сообщений, звонков и голосового чата. Отдельные звуки выбираются в настройках.
-setup-voice-title = Ваш микрофон
-setup-voice-body = Как вас слышно в звонках. Устройства и уровни — в настройках.
-setup-voice-noise-description = Убирать шум клавиатуры, вентиляторов и комнаты, прежде чем звук уйдёт с микрофона.
-setup-later-in-settings = Всё это можно изменить в настройках
-setup-back = Назад
-setup-skip = Пропустить
-setup-continue = Продолжить
-setup-done = Готово
-setup-run-again = Пройти начальную настройку снова
-setup-run-again-description = Снова пройти шаги: оформление, окно, рабочий стол, оформление профилей, чат, уведомления и голос.
-setup-run-again-action = Начать
 mention-shortcut-silent = @silent — отправить без push-уведомлений
 mention-shortcut-time = @time — выбрать метку времени
 message-silent-indicator = Без звука

@@ -202,6 +202,15 @@ measurement rather than leaving blank space. Unknown relationship state stays vi
 messages are unchanged, and unread/read behavior is not rewritten. Both choices are device-local
 and survive restart; no new endpoint, account list, per-message ID store or server write exists.
 
+The app opens straight into its normal screen: the first-run walkthrough is gone, since every
+choice it offered lives in Settings. Settings lists ten pages by default; Network, Updates,
+Keybinds, Activity, Storage and Messaging Permissions stay behind a "Show advanced options"
+switch that the device preference restores, and a search always reaches them. The search box
+filters the page list and, once a page is open, its rows: a row whose own title and description
+miss the query is not drawn, a match gets the accent outline, and a page with no matching row
+says so. Rows drawn flat while searching drop their cards and group titles so nothing empty
+remains on screen.
+
 With the preference off, consecutive messages from known blocked (or ignored) authors fold into
 one Discord-style row: an eye-slash glyph in the avatar column, muted "N Blocked Messages" text,
 an em dash and a link-colored "Show messages" action that becomes "Hide messages" while the run

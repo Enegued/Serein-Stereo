@@ -3675,6 +3675,10 @@ settings-chat-settings-channel-list = 频道列表
 settings-chat-settings-show-channels-you-cannot-currently-access = 显示你目前无法访问的频道。
 # Context: chat_settings
 settings-chat-settings-show-hidden-channels = 显示隐藏的频道
+# Context: settings_navigation
+settings-advanced-toggle = 显示高级选项
+# Context: settings_navigation
+settings-advanced-toggle-description = 网络、更新、快捷键、活动、存储和消息权限。
 # Context: chat_settings
 settings-chat-settings-emoji = 表情符号
 
@@ -5284,34 +5288,6 @@ new-message-hint = 添加好友以开始私信或群组。
 new-message-no-people-found = 没有匹配的结果。
 new-message-create = 创建消息
 new-message-cancel = 取消
-setup-appearance-title = 打造你的风格
-setup-appearance-body = 模式和颜色在选择时立即生效
-setup-window-title = 透明窗口
-setup-window-body = 让桌面透过 Serein 的面板显示出来
-setup-window-transparency-description = 开启期间，主题可以调整这个效果。
-setup-window-restart = 开启或关闭透明效果需要重启 Serein。你的选择已保存。
-setup-desktop-title = 桌面集成
-setup-desktop-body = Serein 是否随电脑启动，以及标题栏和系统托盘
-setup-profiles-title = 个人资料装饰
-setup-profiles-body = 此设备在用户及其名称周围显示哪些装饰
-setup-chat-title = 聊天显示
-setup-chat-body = 文字大小、消息间距和每条消息上的时间
-setup-notifications-title = 通知方式
-setup-notifications-body = 你不在 Serein 时收到消息，Serein 该如何提醒你
-setup-notifications-desktop-description = 私信和提及会显示横幅通知。可在服务器和频道的菜单中进一步调整。
-setup-notifications-sounds = 通知音效
-setup-notifications-sounds-description = 消息、通话和语音音效。可在设置中逐一选择。
-setup-voice-title = 你的麦克风
-setup-voice-body = 你在通话中的声音效果。设备和音量可在设置中调整。
-setup-voice-noise-description = 在声音传出麦克风前过滤键盘、风扇和室内噪音。
-setup-later-in-settings = 以上内容都可以在设置中修改
-setup-back = 返回
-setup-skip = 跳过
-setup-continue = 继续
-setup-done = 完成
-setup-run-again = 重新运行首次设置
-setup-run-again-description = 再次设置外观、窗口、桌面、装饰、聊天、通知和语音。
-setup-run-again-action = 开始
 mention-shortcut-silent = @silent — 发送时不推送通知
 mention-shortcut-time = @time — 选择时间戳
 message-silent-indicator = 静默

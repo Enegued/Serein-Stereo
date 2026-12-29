@@ -3653,6 +3653,10 @@ settings-chat-settings-channel-list = Kanalliste
 settings-chat-settings-show-channels-you-cannot-currently-access = Zeigt Kanäle an, auf die Sie derzeit nicht zugreifen können.
 # Context: chat_settings
 settings-chat-settings-show-hidden-channels = Versteckte Kanäle anzeigen
+# Context: settings_navigation
+settings-advanced-toggle = Erweiterte Optionen anzeigen
+# Context: settings_navigation
+settings-advanced-toggle-description = Netzwerk, Updates, Tastenbelegungen, Aktivität, Speicher und Nachrichtenberechtigungen.
 # Context: chat_settings
 settings-chat-settings-emoji = Emoji
 # Context: chat_settings
@@ -5271,34 +5275,6 @@ new-message-hint = Fügen Sie Freunde hinzu, um eine Direktnachricht oder eine G
 new-message-no-people-found = Niemand entspricht dieser Suche.
 new-message-create = Nachricht erstellen
 new-message-cancel = Abbrechen
-setup-appearance-title = Ganz nach Ihrem Geschmack
-setup-appearance-body = Modus und Farben werden direkt bei der Auswahl übernommen
-setup-window-title = Durch das Fenster sehen
-setup-window-body = Lassen Sie Ihren Desktop hinter Sereins Bereichen durchscheinen
-setup-window-transparency-description = Designs können den Effekt anpassen, solange er aktiv ist.
-setup-window-restart = Serein muss neu gestartet werden, damit die Transparenz ein- oder ausgeschaltet wird. Ihre Auswahl wird jetzt gespeichert.
-setup-desktop-title = Auf Ihrem Desktop
-setup-desktop-body = Ob Serein mit Ihrem Computer startet, seine Titelleiste und die Taskleiste
-setup-profiles-title = Profil-Kosmetik
-setup-profiles-body = Was dieses Gerät rund um Personen und ihre Namen anzeigt
-setup-chat-title = So liest sich der Chat
-setup-chat-body = Textgröße, Nachrichtenabstand und die Uhrzeit an jeder Nachricht
-setup-notifications-title = Was Sie erreicht
-setup-notifications-body = Was Serein tut, wenn eine Nachricht eintrifft, während Sie woanders sind
-setup-notifications-desktop-description = Banner für Direktnachrichten und Erwähnungen. Server und Kanäle passen Sie über deren Menüs genauer an.
-setup-notifications-sounds = Benachrichtigungstöne
-setup-notifications-sounds-description = Nachrichten-, Anruf- und Sprachtöne. Einzelne Töne wählen Sie in den Einstellungen.
-setup-voice-title = Ihr Mikrofon
-setup-voice-body = Wie Sie in Anrufen klingen. Geräte und Pegel finden Sie in den Einstellungen.
-setup-voice-noise-description = Filtert Tastatur-, Lüfter- und Raumgeräusche, bevor sie Ihr Mikrofon verlassen.
-setup-later-in-settings = All das finden Sie auch in den Einstellungen
-setup-back = Zurück
-setup-skip = Überspringen
-setup-continue = Weiter
-setup-done = Fertig
-setup-run-again = Ersteinrichtung erneut ausführen
-setup-run-again-description = Aussehen, Fenster, Desktop, Kosmetik, Chat, Benachrichtigungen und Sprachchat erneut durchgehen.
-setup-run-again-action = Starten
 mention-shortcut-silent = @silent — ohne Push-Benachrichtigungen senden
 mention-shortcut-time = @time — einen Zeitstempel wählen
 message-silent-indicator = Lautlos

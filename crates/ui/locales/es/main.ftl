@@ -3653,6 +3653,10 @@ settings-chat-settings-channel-list = lista de canales
 settings-chat-settings-show-channels-you-cannot-currently-access = Muestra canales a los que no puedes acceder actualmente.
 # Context: chat_settings
 settings-chat-settings-show-hidden-channels = Mostrar canales ocultos
+# Context: settings_navigation
+settings-advanced-toggle = Mostrar opciones avanzadas
+# Context: settings_navigation
+settings-advanced-toggle-description = Red, actualizaciones, atajos, actividad, almacenamiento y permisos de mensajería.
 # Context: chat_settings
 settings-chat-settings-emoji = Emojis
 # Context: chat_settings
@@ -5274,34 +5278,6 @@ new-message-hint = Añade amigos para iniciar un mensaje directo o un grupo.
 new-message-no-people-found = Nadie coincide con esa búsqueda.
 new-message-create = Crear mensaje
 new-message-cancel = Cancelar
-setup-appearance-title = Hazlo tuyo
-setup-appearance-body = El modo y los colores se aplican en cuanto los eliges
-setup-window-title = Mira a través de la ventana
-setup-window-body = Deja que tu escritorio se vea detrás de los paneles de Serein
-setup-window-transparency-description = Los temas pueden ajustar el efecto mientras está activado.
-setup-window-restart = Serein necesita reiniciarse para activar o desactivar la transparencia. Tu elección ya está guardada.
-setup-desktop-title = En tu escritorio
-setup-desktop-body = Si Serein se abre al iniciar tu equipo, su barra de título y la bandeja
-setup-profiles-title = Cosméticos del perfil
-setup-profiles-body = Lo que este dispositivo dibuja alrededor de las personas y sus nombres
-setup-chat-title = Cómo se lee el chat
-setup-chat-body = Tamaño del texto, espaciado entre mensajes y la hora en cada mensaje
-setup-notifications-title = Qué te llega
-setup-notifications-body = Lo que hace Serein cuando llega un mensaje mientras estás en otra parte
-setup-notifications-desktop-description = Avisos de mensajes directos y menciones. Ajusta los servidores y canales desde sus menús.
-setup-notifications-sounds = Sonidos de notificación
-setup-notifications-sounds-description = Sonidos de mensajes, llamadas y voz. Elige cada uno en Ajustes.
-setup-voice-title = Tu micrófono
-setup-voice-body = Cómo suenas en las llamadas. Los dispositivos y niveles están en Ajustes.
-setup-voice-noise-description = Filtra teclados, ventiladores y el ruido de la sala antes de que salga de tu micrófono.
-setup-later-in-settings = Todo esto sigue disponible en Ajustes
-setup-back = Atrás
-setup-skip = Omitir
-setup-continue = Continuar
-setup-done = Listo
-setup-run-again = Volver a ejecutar la configuración inicial
-setup-run-again-description = Repasa de nuevo la apariencia, la ventana, el escritorio, los cosméticos, el chat, las notificaciones y la voz.
-setup-run-again-action = Empezar
 mention-shortcut-silent = @silent — enviar sin notificaciones push
 mention-shortcut-time = @time — elegir una marca de tiempo
 message-silent-indicator = Silencioso

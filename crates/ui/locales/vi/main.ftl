@@ -3712,6 +3712,10 @@ settings-chat-settings-channel-list = Danh sách kênh
 settings-chat-settings-show-channels-you-cannot-currently-access = Hiển thị các kênh mà bạn hiện không thể truy cập.
 # Context: chat_settings
 settings-chat-settings-show-hidden-channels = Hiển thị các kênh ẩn
+# Context: settings_navigation
+settings-advanced-toggle = Hiển thị tùy chọn nâng cao
+# Context: settings_navigation
+settings-advanced-toggle-description = Mạng, cập nhật, phím tắt, hoạt động, lưu trữ và quyền nhắn tin.
 # Context: chat_settings
 settings-chat-settings-emoji = Biểu tượng cảm xúc
 # Context: chat_settings
@@ -5324,34 +5328,6 @@ new-message-create = Tạo tin nhắn
 new-message-cancel = Hủy bỏ
 
 ## crates/ui/src/setup.rs
-setup-appearance-title = Biến nó thành của bạn
-setup-appearance-body = Chế độ và màu sắc áp dụng khi bạn chọn chúng
-setup-window-title = Nhìn qua cửa sổ
-setup-window-body = Hãy để màn hình của bạn hiển thị phía sau bảng điều khiển của Serein
-setup-window-transparency-description = Chủ đề có thể điều chỉnh hiệu ứng khi nó được bật.
-setup-window-restart = Serein cần khởi động lại trước khi bật hoặc tắt độ trong suốt. Sự lựa chọn của bạn bây giờ đã được lưu.
-setup-desktop-title = Trên máy tính để bàn của bạn
-setup-desktop-body = Serein có mở bằng máy tính của bạn, thanh tiêu đề và khay hay không
-setup-profiles-title = Hồ sơ mỹ phẩm
-setup-profiles-body = Thiết bị này thu hút những gì về mọi người và tên của họ
-setup-chat-title = Cách trò chuyện đọc
-setup-chat-body = Kích thước văn bản, khoảng cách tin nhắn và đồng hồ trên mỗi tin nhắn
-setup-notifications-title = Điều gì đến với bạn
-setup-notifications-body = Serein làm gì khi có tin nhắn đến khi bạn đang ở nơi khác
-setup-notifications-desktop-description = Biểu ngữ cho tin nhắn trực tiếp và đề cập. Tinh chỉnh các máy chủ và kênh từ menu của chúng.
-setup-notifications-sounds = Âm thanh thông báo
-setup-notifications-sounds-description = Âm thanh tin nhắn, cuộc gọi và giọng nói. Chọn từng cái riêng lẻ trong Cài đặt.
-setup-voice-title = Micrô của bạn
-setup-voice-body = Âm thanh của bạn trong cuộc gọi như thế nào. Thiết bị và cấp độ nằm trong Cài đặt.
-setup-voice-noise-description = Lọc bàn phím, quạt và tiếng ồn trong phòng trước khi nó rời khỏi micrô của bạn.
-setup-later-in-settings = Tất cả điều này vẫn ở trong Cài đặt
-setup-back = Quay lại
-setup-skip = Bỏ qua
-setup-continue = Tiếp tục
-setup-done = Xong
-setup-run-again = Chạy lại thiết lập lần đầu
-setup-run-again-description = Đi qua giao diện, cửa sổ, máy tính để bàn, mỹ phẩm, trò chuyện, thông báo và giọng nói một lần nữa.
-setup-run-again-action = Bắt đầu
 
 ## Composer notification and timestamp shortcuts
 mention-shortcut-silent = @silent - gửi mà không có thông báo đẩy

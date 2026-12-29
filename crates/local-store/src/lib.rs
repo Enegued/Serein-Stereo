@@ -95,6 +95,10 @@ pub struct AppPreferences {
 	pub update_nightly: bool,
 	pub notification_options: model::notification_preferences::Device,
 	pub show_hidden_channels: bool,
+	/// Settings lists the pages holding options most people never change; absent in older
+	/// preferences, so they stay hidden until the switch is turned on.
+	#[serde(default)]
+	pub show_advanced_settings: bool,
 	pub text_sizes: model::TextSizes,
 	/// Keep custom emoji that need Nitro out of suggestions and lock them in the picker.
 	pub hide_nitro_emojis: bool,
@@ -168,9 +172,6 @@ pub struct AppPreferences {
 	pub time_format: model::TimeFormat,
 	/// Owner opt-in diagnostic log; older preferences deserialize with logging off.
 	pub diagnostics_log: diagnostics::Level,
-	/// First-run setup finished or skipped; absent in older preferences, so existing installs
-	/// see it once too.
-	pub setup_done: bool,
 	/// Settings > Network: device-local proxy and DPI bypass routing. Absent in older
 	/// preferences, which therefore stay Direct. Proxy credentials live in the OS store.
 	#[serde(default)]
@@ -192,6 +193,7 @@ impl Default for AppPreferences {
 			update_nightly: true,
 			notification_options: Default::default(),
 			show_hidden_channels: false,
+			show_advanced_settings: false,
 			text_sizes: model::TextSizes::default(),
 			hide_nitro_emojis: false,
 			convert_emoticons: false,
@@ -232,7 +234,6 @@ impl Default for AppPreferences {
 			image_cache: Default::default(),
 			time_format: Default::default(),
 			diagnostics_log: diagnostics::Level::Off,
-			setup_done: false,
 			network_bypass: Default::default(),
 			grouped_plugins: Vec::new(),
 			plugin_bar_left: false,
@@ -2478,7 +2479,6 @@ mod tests {
 		assert!(!legacy.hide_blocked_messages && !legacy.hide_ignored_messages);
 		// Preferences saved before the chat switch existed keep server tags in messages.
 		assert!(!legacy.hide_chat_server_tags);
-		assert!(!legacy.setup_done);
 		// Older preferences leave every plugin's entries where the plugin placed them.
 		assert!(legacy.grouped_plugins.is_empty() && !legacy.plugin_bar_left);
 		// Existing serialized bindings omit the newly optional diagnostics shortcut.

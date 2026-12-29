@@ -3675,6 +3675,10 @@ settings-chat-settings-channel-list = 頻道清單
 settings-chat-settings-show-channels-you-cannot-currently-access = 顯示你目前無法存取的頻道。
 # Context: chat_settings
 settings-chat-settings-show-hidden-channels = 顯示隱藏的頻道
+# Context: settings_navigation
+settings-advanced-toggle = 顯示進階選項
+# Context: settings_navigation
+settings-advanced-toggle-description = 網路、更新、快速鍵、活動、儲存空間和訊息權限。
 # Context: chat_settings
 settings-chat-settings-emoji = 表情符號
 
@@ -5284,34 +5288,6 @@ new-message-hint = 新增好友以開始私訊或群組。
 new-message-no-people-found = 沒有符合的結果。
 new-message-create = 建立訊息
 new-message-cancel = 取消
-setup-appearance-title = 打造你的風格
-setup-appearance-body = 選擇的模式與顏色會立即套用
-setup-window-title = 透視視窗
-setup-window-body = 讓桌面透過 Serein 的面板顯示出來
-setup-window-transparency-description = 開啟時，主題可以調整這個效果。
-setup-window-restart = 要重新啟動 Serein，透明度的開關才會生效。你的選擇已經儲存。
-setup-desktop-title = 在你的桌面上
-setup-desktop-body = Serein 是否隨電腦啟動，以及它的標題列與系統匣
-setup-profiles-title = 個人檔案裝飾
-setup-profiles-body = 這台裝置在使用者及其名字周圍顯示的內容
-setup-chat-title = 聊天的閱讀方式
-setup-chat-body = 文字大小、訊息間距，以及每則訊息上的時間
-setup-notifications-title = 哪些通知會找到你
-setup-notifications-body = 你在別處時收到訊息，Serein 會怎麼做
-setup-notifications-desktop-description = 私訊與提及會顯示橫幅通知。伺服器與頻道可從各自的選單微調。
-setup-notifications-sounds = 通知音效
-setup-notifications-sounds-description = 訊息、通話與語音音效。可在設定中個別挑選。
-setup-voice-title = 你的麥克風
-setup-voice-body = 你在通話中的聲音。裝置與音量位於設定中。
-setup-voice-noise-description = 在聲音離開麥克風之前，過濾鍵盤、風扇與室內噪音。
-setup-later-in-settings = 這些都能在設定中再次調整
-setup-back = 上一步
-setup-skip = 略過
-setup-continue = 繼續
-setup-done = 完成
-setup-run-again = 再次執行初次設定
-setup-run-again-description = 重新設定外觀、視窗、桌面、裝飾、聊天、通知與語音。
-setup-run-again-action = 開始
 mention-shortcut-silent = @silent — 傳送時不發推播通知
 mention-shortcut-time = @time — 選擇時間戳記
 message-silent-indicator = 靜音

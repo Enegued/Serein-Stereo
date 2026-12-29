@@ -99,6 +99,23 @@ impl Page {
 	fn offered(self, signed_out: bool) -> bool {
 		!signed_out || self.signed_out()
 	}
+	/// Whether the page holds options most people never change; it stays behind the
+	/// "Show advanced options" switch unless the search names it.
+	fn advanced(self) -> bool {
+		matches!(
+			self,
+			Self::MessagingPermissions
+				| Self::Storage
+				| Self::Keybinds
+				| Self::Activity
+				| Self::Network
+				| Self::Updates
+		)
+	}
+	/// Whether the page is listed: offered, and not hidden as advanced.
+	fn listed(self, signed_out: bool, advanced: bool, searching: bool) -> bool {
+		self.offered(signed_out) && (advanced || searching || !self.advanced())
+	}
 	fn label_key(self) -> &'static str {
 		match self {
 			Self::Account => "page-account",
@@ -159,7 +176,7 @@ impl Page {
 				"appearance customization font typography import ttf otf primary accent hex window effects transparency blur gradient names cosmetics decorations theme dark light system mode zoom scale layout sidebar width people members member list reset colour color preset"
 			}
 			Self::Chat => {
-				"chat messages media reading animate animated gifs autoplay hide image links confirm confirmation external browser smooth scrolling scroll speed motion trackpad wheel hidden channels channel list reset emoji emojis nitro fake suggestions autocomplete locked emoticons chat box automatically convert"
+				"chat messages media reading animate animated gifs autoplay hide image links confirm confirmation external browser smooth scrolling scroll speed motion trackpad wheel hidden channels channel list reset emoji emojis nitro fake suggestions autocomplete locked emoticons chat box automatically convert deleted messages keep"
 			}
 			Self::MessagingPermissions => {
 				"messaging permissions spam filters direct messages dm friend requests personalized connected games"
@@ -171,7 +188,7 @@ impl Page {
 				"game activity playing osu status presence sharing registered games added current game detection detected process program executable rename wrong add hide last played"
 			}
 			Self::Voice => {
-				"voice video camera preview audio microphone speakers devices volume gain noise suppression push to talk confirm switch switching calls call leave join"
+				"voice video camera preview audio microphone speakers devices volume gain noise suppression push to talk confirm switch switching calls call leave join deaf deafen mute headphones ear moved"
 			}
 			Self::LanguageTime => {
 				"language time clock 12 hour 24 hour am pm format locale translation"
@@ -498,16 +515,18 @@ impl MessagingUi {
 						if !wide {
 							ui.add_space(8.0);
 							self.settings_search(ui, signed_out);
+							let query = self.settings.query.to_lowercase();
 							crate::design::Select::from_id_salt("settings-page")
 								.selected_text(self.settings.page.label(self.language))
 								.width(ui.available_width())
 								.show_ui(ui, |ui| {
 									for page in Page::ALL {
-										if page.offered(signed_out)
-											&& page.matches(
-												&self.settings.query.to_lowercase(),
-												self.language,
-											) {
+										if page.listed(
+											signed_out,
+											self.show_advanced_settings,
+											!query.trim().is_empty(),
+										) && page.matches(&query, self.language)
+										{
 											ui.selectable_value(
 												&mut self.settings.page,
 												page,
@@ -545,6 +564,18 @@ impl MessagingUi {
 								ui.set_width((ui.available_width() - scroll_padding).min(720.0));
 								ui.spacing_mut().item_spacing.y = 12.0;
 								let query = self.settings.query.to_lowercase();
+								let searching = !query.trim().is_empty();
+								// A typed query names a page, or the row on the page being read: leave a page that
+								// the query cannot match for the first one it names.
+								if searching
+									&& !(self.settings.page.offered(signed_out)
+										&& self.settings.page.matches(&query, self.language))
+									&& let Some(page) = Page::ALL.into_iter().find(|page| {
+										page.offered(signed_out)
+											&& page.matches(&query, self.language)
+									}) {
+									self.settings.page = page;
+								}
 								if !Page::ALL.into_iter().any(|p| {
 									p.offered(signed_out) && p.matches(&query, self.language)
 								}) {
@@ -559,10 +590,14 @@ impl MessagingUi {
 									ui.weak(self.language.text("search-suggestion"));
 									return;
 								}
+								// The query filters the rows of the page being read, not only the page list.
+								design::reset_settings_rows(ui);
+								design::set_settings_filter(
+									ui,
+									searching.then_some(query.as_str()),
+								);
 								match self.settings.page {
-									Page::General => {
-										self.general_settings(ui, state.demo, signed_out)
-									}
+									Page::General => self.general_settings(ui, state.demo),
 									Page::Network => self.network_settings(ui),
 									Page::LanguageTime => self.language_time_settings(ui),
 									Page::Account => self.account_page(ui, state),
@@ -601,6 +636,25 @@ impl MessagingUi {
 										self.extensions.settings(ui, state);
 									}
 								}
+								design::set_settings_filter(ui, None);
+								// A page whose own widgets do not take the row filter has no count to trust.
+								if searching
+									&& !matches!(
+										self.settings.page,
+										Page::Extensions | Page::Themes | Page::Keybinds
+									)
+									&& design::settings_rows(ui) == 0
+								{
+									ui.label(
+										design::semibold(
+											ui,
+											self.language.text("no-settings-found"),
+											16.0,
+										)
+										.color(colors.text_strong),
+									);
+									ui.weak(self.language.text("search-suggestion"));
+								}
 								if state.demo {
 									ui.add_space(20.0);
 									design::hint(ui, &self.language.text("offline-preview"));
@@ -636,11 +690,15 @@ impl MessagingUi {
 				self.settings_search(ui, signed_out);
 				ui.add_space(12.0);
 				let query = self.settings.query.to_lowercase();
+				let searching = !query.trim().is_empty();
 				for (heading, pages) in Page::SECTIONS {
 					let visible: Vec<Page> = pages
 						.iter()
 						.copied()
-						.filter(|page| page.offered(signed_out) && page.matches(&query, language))
+						.filter(|page| {
+							page.listed(signed_out, self.show_advanced_settings, searching)
+								&& page.matches(&query, language)
+						})
 						.collect();
 					if visible.is_empty() {
 						continue;
@@ -697,6 +755,15 @@ impl MessagingUi {
 				ui.add_space(8.0);
 				ui.separator();
 				ui.add_space(4.0);
+				design::switch(
+					ui,
+					"settings-advanced-toggle",
+					Some("settings-advanced-toggle-description"),
+					&mut self.show_advanced_settings,
+				);
+				if !self.show_advanced_settings && self.settings.page.advanced() {
+					self.settings.page = Page::Appearance;
+				}
 				if !signed_out {
 					self.settings_logout(ui, state.demo);
 				}
@@ -913,7 +980,7 @@ impl MessagingUi {
 					}),
 					|ui| design::button(ui, label, design::ButtonKind::Danger),
 				)
-				.clicked()
+				.is_some_and(|response| response.clicked())
 				{
 					self.logout_requested = true;
 					self.settings.open = false;
@@ -1057,7 +1124,7 @@ impl MessagingUi {
 		}
 	}
 
-	fn general_settings(&mut self, ui: &mut egui::Ui, _demo: bool, signed_out: bool) {
+	fn general_settings(&mut self, ui: &mut egui::Ui, _demo: bool) {
 		let language = self.language;
 		let title = language.text("general-startup");
 		design::group(ui, &title, |ui| self.startup_switches(ui));
@@ -1130,24 +1197,6 @@ impl MessagingUi {
 				&mut self.steady_refresh_rate,
 			);
 		});
-		// The setup walkthrough runs inside the signed-in app.
-		if !signed_out {
-			design::card(ui, |ui| {
-				design::row(
-					ui,
-					"setup-run-again",
-					Some("setup-run-again-description"),
-					|ui| {
-						if design::button(ui, "setup-run-again-action", design::ButtonKind::Outline)
-							.clicked()
-						{
-							self.preview_setup(0);
-							self.settings.open = false;
-						}
-					},
-				);
-			});
-		}
 	}
 
 	fn network_settings(&mut self, ui: &mut egui::Ui) {
@@ -2232,5 +2281,28 @@ mod keybind_tests {
 				assert!(view.settings.query.is_empty());
 			}
 		}
+	}
+}
+
+#[cfg(test)]
+mod page_tests {
+	use super::*;
+
+	#[test]
+	fn advanced_pages_stay_hidden_until_the_switch_or_a_search_names_them() {
+		assert!(Page::Network.advanced() && Page::Storage.advanced());
+		assert!(Page::Updates.advanced() && Page::Keybinds.advanced());
+		assert!(Page::Activity.advanced() && Page::MessagingPermissions.advanced());
+		assert!(!Page::Appearance.advanced() && !Page::Voice.advanced());
+		// Hidden while the switch is off, listed once it is on or a search is running.
+		assert!(!Page::Network.listed(false, false, false));
+		assert!(Page::Network.listed(false, true, false));
+		assert!(Page::Network.listed(false, false, true));
+		// Signing out never lists an account page, even with the switch on.
+		assert!(!Page::Storage.listed(true, true, false));
+		// Network and Updates stay available signed out, but still hide as advanced.
+		assert!(!Page::Updates.listed(true, false, false));
+		assert!(Page::Updates.listed(true, true, false));
+		assert!(Page::Appearance.listed(true, false, false));
 	}
 }

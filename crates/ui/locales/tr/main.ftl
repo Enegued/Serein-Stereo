@@ -3654,6 +3654,10 @@ settings-chat-settings-channel-list = Kanal listesi
 settings-chat-settings-show-channels-you-cannot-currently-access = Şu anda erişemediğiniz kanalları gösterin.
 # Context: chat_settings
 settings-chat-settings-show-hidden-channels = Gizli kanalları göster
+# Context: settings_navigation
+settings-advanced-toggle = Gelişmiş seçenekleri göster
+# Context: settings_navigation
+settings-advanced-toggle-description = Ağ, güncellemeler, tuş kısayolları, etkinlik, depolama ve mesaj izinleri.
 # Context: chat_settings
 settings-chat-settings-emoji = Emoji
 # Context: chat_settings
@@ -5257,34 +5261,6 @@ new-message-hint = Bir doğrudan mesaj veya grup başlatmak için arkadaş ekley
 new-message-no-people-found = Bu aramayla eşleşen kimse yok.
 new-message-create = Mesaj Oluştur
 new-message-cancel = İptal
-setup-appearance-title = Kendinize göre ayarlayın
-setup-appearance-body = Mod ve renkler seçtiğiniz anda uygulanır
-setup-window-title = Pencerenin ardını görün
-setup-window-body = Masaüstünüz Serein'in panellerinin arkasından görünsün
-setup-window-transparency-description = Bu açıkken temalar efekti ayarlayabilir.
-setup-window-restart = Şeffaflığın açılması veya kapanması için Serein'in yeniden başlatılması gerekir. Seçiminiz şimdiden kaydedildi.
-setup-desktop-title = Masaüstünüzde
-setup-desktop-body = Serein'in bilgisayarınızla birlikte açılıp açılmayacağı, başlık çubuğu ve tepsi
-setup-profiles-title = Profil kozmetikleri
-setup-profiles-body = Bu cihazın kişilerin ve adlarının çevresinde neler göstereceği
-setup-chat-title = Sohbetin görünümü
-setup-chat-body = Metin boyutu, mesaj aralığı ve her mesajdaki saat
-setup-notifications-title = Size neler ulaşsın
-setup-notifications-body = Siz başka bir yerdeyken mesaj geldiğinde Serein'in ne yapacağı
-setup-notifications-desktop-description = Doğrudan mesajlar ve bahsetmeler için bildirim başlıkları. Sunucuları ve kanalları kendi menülerinden ince ayarlayın.
-setup-notifications-sounds = Bildirim sesleri
-setup-notifications-sounds-description = Mesaj, arama ve ses sohbeti sesleri. Tek tek seçmek için Ayarlar'a gidin.
-setup-voice-title = Mikrofonunuz
-setup-voice-body = Aramalarda sesinizin nasıl duyulacağı. Cihazlar ve seviyeler Ayarlar'da.
-setup-voice-noise-description = Klavye, fan ve oda gürültüsünü mikrofonunuzdan çıkmadan önce filtreleyin.
-setup-later-in-settings = Bunların hepsi Ayarlar'da kalır
-setup-back = Geri
-setup-skip = Atla
-setup-continue = Devam
-setup-done = Bitti
-setup-run-again = İlk kurulumu yeniden çalıştır
-setup-run-again-description = Görünüm, pencere, masaüstü, kozmetikler, sohbet, bildirimler ve ses adımlarını yeniden gözden geçirin.
-setup-run-again-action = Başlat
 mention-shortcut-silent = @silent — anlık bildirim olmadan gönder
 mention-shortcut-time = @time — bir zaman damgası seç
 message-silent-indicator = Sessiz
